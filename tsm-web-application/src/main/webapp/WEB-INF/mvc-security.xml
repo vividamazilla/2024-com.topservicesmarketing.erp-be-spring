@@ -1,0 +1,122 @@
+<beans:beans xmlns="http://www.springframework.org/schema/security"
+             xmlns:beans="http://www.springframework.org/schema/beans"
+             xmlns:context="http://www.springframework.org/schema/context"
+             xmlns:oauth="http://www.springframework.org/schema/security/oauth2"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/security
+           http://www.springframework.org/schema/security/spring-security.xsd
+           http://www.springframework.org/schema/security/oauth2
+           http://www.springframework.org/schema/security/spring-security-oauth2.xsd
+           http://www.springframework.org/schema/security
+           http://www.springframework.org/schema/security/spring-security.xsd">
+
+    <context:component-scan base-package="com.topservicesmarketing.erp.service.security"/>
+
+    <!--<http pattern="/lookup/**" create-session="never"-->
+    <!--entry-point-ref="oauthAuthenticationEntryPoint" use-expressions="true" auto-config="true">-->
+    <!--<anonymous enabled="true"/>-->
+    <!--</http>-->
+
+    <http pattern="/oauth/**" create-session="stateless" authentication-manager-ref="clientAuthenticationManager">
+        <anonymous enabled="false"/>
+        <http-basic entry-point-ref="clientAuthenticationEntryPoint"/>
+        <access-denied-handler ref="oauthAccessDeniedHandler"/>
+        <custom-filter ref="clientCredentialsTokenEndpointFilter"
+                       after="BASIC_AUTH_FILTER"/>
+    </http>
+
+    <http pattern="/**" create-session="never"
+          entry-point-ref="oauthAuthenticationEntryPoint" use-expressions="true">
+        <anonymous enabled="true"/>
+        <custom-filter ref="resourceServerFilter" before="PRE_AUTH_FILTER"/>
+        <access-denied-handler ref="oauthAccessDeniedHandler"/>
+        <intercept-url pattern="/master-list/**" access="permitAll"/>
+        <!--<intercept-url pattern="/member/**" access="hasRole('ECM_ROLE_REGISTRANT')"/>-->
+    </http>
+
+    <!--<beans:bean id="clientDetailsService" class="org.springframework.security.oauth2.provider.client.JdbcClientDetailsService">-->
+    <beans:bean id="clientDetailsService" class="com.topservicesmarketing.erp.service.security.jdbc.TsmOAuth2JdbcClientDetailsService">
+        <beans:constructor-arg index="0" ref="dataSource"/>
+    </beans:bean>
+
+    <beans:bean id="userAuthenticationProvider"
+                class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <beans:property name="userDetailsService" ref="TsmKUserOAuth2Service"/>
+        <!--<beans:property name="saltSource" ref bean="saltSource"/>-->
+        <beans:property name="passwordEncoder" ref="passwordEncoder"/>
+    </beans:bean>
+
+    <beans:bean id="oauthAuthenticationEntryPoint"
+                class="org.springframework.security.oauth2.provider.error.OAuth2AuthenticationEntryPoint"/>
+
+    <beans:bean id="clientAuthenticationEntryPoint"
+                class="org.springframework.security.oauth2.provider.error.OAuth2AuthenticationEntryPoint"/>
+
+    <beans:bean id="oauthAccessDeniedHandler"
+                class="org.springframework.security.oauth2.provider.error.OAuth2AccessDeniedHandler"/>
+
+    <beans:bean id="oauthRequestMatcher" class="org.springframework.security.web.util.matcher.AntPathRequestMatcher">
+        <beans:constructor-arg value="/oauth/**"/>
+    </beans:bean>
+
+    <beans:bean id="tokenServices" class="org.springframework.security.oauth2.provider.token.DefaultTokenServices">
+        <beans:property name="tokenStore" ref="tokenStore"/>
+        <beans:property name="supportRefreshToken" value="true"/>
+        <beans:property name="clientDetailsService" ref="clientDetailsService"/>
+    </beans:bean>
+
+    <beans:bean id="clientCredentialsTokenEndpointFilter"
+                class="org.springframework.security.oauth2.provider.client.ClientCredentialsTokenEndpointFilter">
+        <beans:property name="authenticationManager" ref="clientAuthenticationManager"/>
+        <beans:property name="requiresAuthenticationRequestMatcher" ref="oauthRequestMatcher"/>
+    </beans:bean>
+
+    <beans:bean id="clientDetailsUserDetailsService"
+                class="org.springframework.security.oauth2.provider.client.ClientDetailsUserDetailsService">
+        <beans:constructor-arg ref="clientDetailsService"/>
+    </beans:bean>
+
+    <beans:bean id="passwordEncoder" class="org.springframework.security.crypto.password.StandardPasswordEncoder"/>
+    <!--<beans:bean id="passwordEncoder" class="org.springframework.security.crypto.password.NoOpPasswordEncoder"/>-->
+
+    <oauth:authorization-server client-details-service-ref="clientDetailsService" token-services-ref="tokenServices">
+        <oauth:authorization-code/>
+        <oauth:implicit/>
+        <oauth:refresh-token/>
+        <oauth:client-credentials/>
+        <oauth:password/>
+    </oauth:authorization-server>
+
+    <oauth:resource-server id="resourceServerFilter" token-services-ref="tokenServices"/>
+
+<!--    <oauth:client-details-service id="clientDetailsService">-->
+<!--        <oauth:client-->
+<!--                client-id="#{T(com.topservicesmarketing.erp.service.security.TsmOAuth2Const).TSM_CLIENT_ID}"-->
+<!--                secret="#{T(com.topservicesmarketing.erp.service.security.TsmOAuth2Const).TSM_SECRET}"-->
+<!--                authorized-grant-types="password,refresh_token"-->
+<!--                scope="EC_MATCH"-->
+<!--                access-token-validity="5184000"-->
+<!--                refresh-token-validity="5184000"/>-->
+<!--    </oauth:client-details-service>-->
+
+    <oauth:expression-handler id="oauthExpressionHandler"/>
+
+    <oauth:web-expression-handler id="oauthWebExpressionHandler"/>
+
+    <authentication-manager id="clientAuthenticationManager">
+        <authentication-provider user-service-ref="clientDetailsUserDetailsService"/>
+    </authentication-manager>
+
+    <authentication-manager alias="userAuthenticationManager">
+        <authentication-provider ref="userAuthenticationProvider"/>
+    </authentication-manager>
+
+    <global-method-security secured-annotations="enabled" pre-post-annotations="enabled">
+        <expression-handler ref="oauthExpressionHandler"/>
+    </global-method-security>
+
+</beans:beans>

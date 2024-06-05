@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Context path="/tsm-web-application">
+    <ResourceLink name="springProfilesActive" global="tsm/ecmSpringProfilesActive" type="java.lang.String"/>
+</Context>
