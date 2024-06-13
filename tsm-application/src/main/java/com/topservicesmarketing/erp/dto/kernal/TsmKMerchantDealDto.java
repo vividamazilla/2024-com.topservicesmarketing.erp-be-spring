@@ -13,7 +13,7 @@ public class TsmKMerchantDealDto {
     @NotNull
     private Integer id;
     private String reference;
-    private Integer merchant;
+    private TsmKMerchantDto merchant;
     private String name;
     private String deal;
     private Date activeFrom;
@@ -22,7 +22,7 @@ public class TsmKMerchantDealDto {
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -39,11 +39,11 @@ public class TsmKMerchantDealDto {
         this.reference = reference;
     }
 
-    public Integer getMerchant() {
+    public TsmKMerchantDto getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantDto merchant) {
         this.merchant = merchant;
     }
 

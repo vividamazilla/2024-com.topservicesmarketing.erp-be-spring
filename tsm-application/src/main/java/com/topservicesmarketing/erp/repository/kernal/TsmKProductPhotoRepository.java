@@ -1,5 +1,6 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
@@ -20,7 +21,9 @@ public interface TsmKProductPhotoRepository extends TsmXJpaRangeRepository<TsmKP
 
     List<TsmKProductPhotoEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-    Page<TsmKProductPhotoEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
+//    Page<TsmKProductPhotoEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+//
+//    Page<TsmKProductPhotoEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
 
     Page<TsmKProductPhotoEntity> findAllByOrderByIdDesc(Example<TsmKProductPhotoEntity> example, Pageable pageable);
 

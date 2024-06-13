@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLProductTypeEntity;
+
 import javax.persistence.*;
 import java.math.BigDecimal;
 import java.sql.*;
@@ -29,8 +31,9 @@ public class TsmKProductEntity {
     private String name;
     private String information;
     private String photo;
-    private Integer productType;
-    private Integer productVendor;
+    private TsmLProductTypeEntity productType;
+    private TsmKClientEntity client;
+    private TsmKClientEntity clientAgent;
     private String barCode;
     private String sku;
     private BigDecimal price;
@@ -44,11 +47,12 @@ public class TsmKProductEntity {
     private Integer analyticsDetails;
     private Integer analyticsPurchaseAdd;
     private Integer analyticsPurchaseRemove;
+    private Integer readonly;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -99,24 +103,34 @@ public class TsmKProductEntity {
         this.photo = photo;
     }
 
-    @Basic
-    @Column(name = "product_type")
-    public Integer getProductType() {
+    @OneToOne
+    @JoinColumn(name = "product_type")
+    public TsmLProductTypeEntity getProductType() {
         return productType;
     }
 
-    public void setProductType(Integer productType) {
+    public void setProductType(TsmLProductTypeEntity productType) {
         this.productType = productType;
     }
 
-    @Basic
-    @Column(name = "product_vendor")
-    public Integer getProductVendor() {
-        return productVendor;
+    @OneToOne
+    @JoinColumn(name = "client")
+    public TsmKClientEntity getClient() {
+        return client;
     }
 
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
+    public void setClient(TsmKClientEntity client) {
+        this.client = client;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "client_agent")
+    public TsmKClientEntity getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientEntity clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     @Basic
@@ -250,6 +264,16 @@ public class TsmKProductEntity {
     }
 
     @Basic
+    @Column(name = "readonly")
+    public Integer getReadonly() {
+        return readonly;
+    }
+
+    public void setReadonly(Integer readonly) {
+        this.readonly = readonly;
+    }
+
+    @Basic
     @Column(name = "active")
     public Integer getActive() {
         return active;
@@ -301,7 +325,8 @@ public class TsmKProductEntity {
                 Objects.equals(information, that.information) &&
                 Objects.equals(photo, that.photo) &&
                 Objects.equals(productType, that.productType) &&
-                Objects.equals(productVendor, that.productVendor) &&
+                Objects.equals(client, that.client) &&
+                Objects.equals(clientAgent, that.clientAgent) &&
                 Objects.equals(barCode, that.barCode) &&
                 Objects.equals(sku, that.sku) &&
                 Objects.equals(price, that.price) &&
@@ -315,15 +340,16 @@ public class TsmKProductEntity {
                 Objects.equals(analyticsDetails, that.analyticsDetails) &&
                 Objects.equals(analyticsPurchaseAdd, that.analyticsPurchaseAdd) &&
                 Objects.equals(analyticsPurchaseRemove, that.analyticsPurchaseRemove) &&
+                Objects.equals(readonly, that.readonly) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
                 Objects.equals(purged, that.purged) &&
                 true;
-    }
+}
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, name, information, photo, productType, productVendor, barCode, sku, price, weight, weightClass, volumn, volumnClass, stockQuantity, stockStatus, analyticsClick, analyticsDetails, analyticsPurchaseAdd, analyticsPurchaseRemove, active, made, revised, purged);
+        return Objects.hash(id, reference, name, information, photo, productType, client, clientAgent, barCode, sku, price, weight, weightClass, volumn, volumnClass, stockQuantity, stockStatus, analyticsClick, analyticsDetails, analyticsPurchaseAdd, analyticsPurchaseRemove, readonly, active, made, revised, purged);
     }
 }

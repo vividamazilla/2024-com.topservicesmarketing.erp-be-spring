@@ -15,7 +15,12 @@ public class TsmKStaffAttendanceDto {
     @NotNull
     private Integer id;
     private String reference;
-    private Integer user;
+    private TsmKUserDto user;
+    private TsmKStaffRosterDto staffRoster;
+    private TsmKCampaignDto campaign;
+    private TsmKCampaignZoneDto campaignZone;
+    private Long clock;
+    private TsmKStaffAttendanceEntity.ClockType clockType;
     private BigDecimal geoLatitude;
     private BigDecimal geoLongitude;
     private TsmKStaffAttendanceEntity.GeoSystem geoSystem;
@@ -24,7 +29,7 @@ public class TsmKStaffAttendanceDto {
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -41,12 +46,52 @@ public class TsmKStaffAttendanceDto {
         this.reference = reference;
     }
 
-    public Integer getUser() {
+    public TsmKUserDto getUser() {
         return user;
     }
 
-    public void setUser(Integer user) {
+    public void setUser(TsmKUserDto user) {
         this.user = user;
+    }
+
+    public TsmKStaffRosterDto getStaffRoster() {
+        return staffRoster;
+    }
+
+    public void setStaffRoster(TsmKStaffRosterDto staffRoster) {
+        this.staffRoster = staffRoster;
+    }
+
+    public TsmKCampaignDto getCampaign() {
+        return campaign;
+    }
+
+    public void setCampaign(TsmKCampaignDto campaign) {
+        this.campaign = campaign;
+    }
+
+    public TsmKCampaignZoneDto getCampaignZone() {
+        return campaignZone;
+    }
+
+    public void setCampaignZone(TsmKCampaignZoneDto campaignZone) {
+        this.campaignZone = campaignZone;
+    }
+
+    public Long getClock() {
+        return clock;
+    }
+
+    public void setClock(Long clock) {
+        this.clock = clock;
+    }
+
+    public TsmKStaffAttendanceEntity.ClockType getClockType() {
+        return clockType;
+    }
+
+    public void setClockType(TsmKStaffAttendanceEntity.ClockType clockType) {
+        this.clockType = clockType;
     }
 
     public BigDecimal getGeoLatitude() {

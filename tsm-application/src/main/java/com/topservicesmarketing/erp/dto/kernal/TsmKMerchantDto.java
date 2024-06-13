@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLMerchantGradeDto;
+
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Time;
@@ -14,15 +16,15 @@ public class TsmKMerchantDto {
     private Integer id;
     private String reference;
     private String name;
-    private Integer salesReferrer;
-    private Integer salesFollowUp;
-    private Integer profile;
-    private Integer merchantGrade;
+    private TsmKUserDto salesReferrer;
+    private TsmKUserDto salesFollowUp;
+    private TsmKUserDto profile;
+    private TsmLMerchantGradeDto merchantGrade;
     private Integer active;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -47,35 +49,35 @@ public class TsmKMerchantDto {
         this.name = name;
     }
 
-    public Integer getSalesReferrer() {
+    public TsmKUserDto getSalesReferrer() {
         return salesReferrer;
     }
 
-    public void setSalesReferrer(Integer salesReferrer) {
+    public void setSalesReferrer(TsmKUserDto salesReferrer) {
         this.salesReferrer = salesReferrer;
     }
 
-    public Integer getSalesFollowUp() {
+    public TsmKUserDto getSalesFollowUp() {
         return salesFollowUp;
     }
 
-    public void setSalesFollowUp(Integer salesFollowUp) {
+    public void setSalesFollowUp(TsmKUserDto salesFollowUp) {
         this.salesFollowUp = salesFollowUp;
     }
 
-    public Integer getProfile() {
+    public TsmKUserDto getProfile() {
         return profile;
     }
 
-    public void setProfile(Integer profile) {
+    public void setProfile(TsmKUserDto profile) {
         this.profile = profile;
     }
 
-    public Integer getMerchantGrade() {
+    public TsmLMerchantGradeDto getMerchantGrade() {
         return merchantGrade;
     }
 
-    public void setMerchantGrade(Integer merchantGrade) {
+    public void setMerchantGrade(TsmLMerchantGradeDto merchantGrade) {
         this.merchantGrade = merchantGrade;
     }
 

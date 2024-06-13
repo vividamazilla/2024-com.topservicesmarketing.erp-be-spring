@@ -1,6 +1,6 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEnquiryEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEnquiryEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -12,16 +12,16 @@ import java.util.Set;
 /**
  * Created by Tree.Yip on 24/04/2024 06:08:09.
  */
-public interface TsmKMerchantStoreEnquiryRepository extends TsmXJpaRangeRepository<TsmKMerchantStoreEnquiryEntity, Integer> {
+public interface TsmKMerchantStoreEnquiryRepository extends TsmXJpaRangeRepository<TsmKStoreEnquiryEntity, Integer> {
 
-    TsmKMerchantStoreEnquiryEntity findByReference(String reference);
+    TsmKStoreEnquiryEntity findByReference(String reference);
 
-    List<TsmKMerchantStoreEnquiryEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStoreEnquiryEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
-    List<TsmKMerchantStoreEnquiryEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStoreEnquiryEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-    Page<TsmKMerchantStoreEnquiryEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+    Page<TsmKStoreEnquiryEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKMerchantStoreEnquiryEntity> findAllByOrderByIdDesc(Example<TsmKMerchantStoreEnquiryEntity> example, Pageable pageable);
+    Page<TsmKStoreEnquiryEntity> findAllByOrderByIdDesc(Example<TsmKStoreEnquiryEntity> example, Pageable pageable);
 
 }

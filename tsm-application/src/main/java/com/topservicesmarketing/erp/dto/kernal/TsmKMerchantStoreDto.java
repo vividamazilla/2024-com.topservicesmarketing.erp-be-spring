@@ -1,10 +1,8 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEntity;
 
 import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Time;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -24,7 +22,7 @@ public class TsmKMerchantStoreDto {
     private Integer salesFollowUp;
     private BigDecimal geoLatitude;
     private BigDecimal geoLongitude;
-    private TsmKMerchantStoreEntity.GeoSystem geoSystem;
+    private TsmKStoreEntity.GeoSystem geoSystem;
     private Integer geoPin;
     private Integer merchantStoreGrade;
     private Integer active;
@@ -120,11 +118,11 @@ public class TsmKMerchantStoreDto {
         this.geoLongitude = geoLongitude;
     }
 
-    public TsmKMerchantStoreEntity.GeoSystem getGeoSystem() {
+    public TsmKStoreEntity.GeoSystem getGeoSystem() {
         return geoSystem;
     }
 
-    public void setGeoSystem(TsmKMerchantStoreEntity.GeoSystem geoSystem) {
+    public void setGeoSystem(TsmKStoreEntity.GeoSystem geoSystem) {
         this.geoSystem = geoSystem;
     }
 

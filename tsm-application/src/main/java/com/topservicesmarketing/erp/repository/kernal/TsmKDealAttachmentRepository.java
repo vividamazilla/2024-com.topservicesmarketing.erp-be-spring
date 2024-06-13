@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKDealAttachmentEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantDealEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +22,8 @@ public interface TsmKDealAttachmentRepository extends TsmXJpaRangeRepository<Tsm
     List<TsmKDealAttachmentEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKDealAttachmentEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKDealAttachmentEntity> findAllByDealEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantDealEntity deal, Integer active, Pageable pageable);
 
     Page<TsmKDealAttachmentEntity> findAllByOrderByIdDesc(Example<TsmKDealAttachmentEntity> example, Pageable pageable);
 

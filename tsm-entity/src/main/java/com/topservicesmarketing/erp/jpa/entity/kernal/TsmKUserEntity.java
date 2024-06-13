@@ -12,7 +12,7 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "tsm_kUser")
-public class TsmKUserEntity implements TsmKUserVisitable {
+public class TsmKUserEntity {
 
     public enum Identity {
          ADMIN , STAFF , MERCHANT , DRIVER , SALES ;
@@ -23,18 +23,20 @@ public class TsmKUserEntity implements TsmKUserVisitable {
     private String identifier;
     private String password;
     private Identity identity;
-    private Integer merchant;
+    private TsmKClientEntity client;
     private String name;
     private String email;
-    private String mobile;
+    private String contact;
+    private Timestamp employedSince;
     private String locale;
     private Integer avatar;
     private Integer activated;
+    private String altText;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -76,7 +78,7 @@ public class TsmKUserEntity implements TsmKUserVisitable {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "identity", columnDefinition = "enum('ADMIN','STAFF','MERCHANT','DRIVER','SALES')")
+    @Column(name = "identity", columnDefinition = "enum('ADMIN','CLIENT','STAFF','SALES','DRIVER','WAREHOUSE','FM')")
     public Identity getIdentity() {
         return identity;
     }
@@ -85,14 +87,14 @@ public class TsmKUserEntity implements TsmKUserVisitable {
         this.identity = identity;
     }
 
-    @Basic
-    @Column(name = "merchant")
-    public Integer getMerchant() {
-        return merchant;
+    @OneToOne
+    @JoinColumn(name = "client")
+    public TsmKClientEntity getClient() {
+        return client;
     }
 
-    public void setMerchant(Integer merchant) {
-        this.merchant = merchant;
+    public void setClient(TsmKClientEntity client) {
+        this.client = client;
     }
 
     @Basic
@@ -116,13 +118,23 @@ public class TsmKUserEntity implements TsmKUserVisitable {
     }
 
     @Basic
-    @Column(name = "mobile")
-    public String getMobile() {
-        return mobile;
+    @Column(name = "contact")
+    public String getContact() {
+        return contact;
     }
 
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
+    @Basic
+    @Column(name = "employed_since")
+    public Timestamp getEmployedSince() {
+        return employedSince;
+    }
+
+    public void setEmployedSince(Timestamp employedSince) {
+        this.employedSince = employedSince;
     }
 
     @Basic
@@ -153,6 +165,16 @@ public class TsmKUserEntity implements TsmKUserVisitable {
 
     public void setActivated(Integer activated) {
         this.activated = activated;
+    }
+
+    @Basic
+    @Column(name = "alt_text")
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     @Basic
@@ -196,11 +218,6 @@ public class TsmKUserEntity implements TsmKUserVisitable {
     }
 
     @Override
-    public <R, E extends Throwable> R accept(TsmKUserVisitor<R, E> visitor) throws E {
-        return visitor.visit(this);
-    }
-
-    @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -211,22 +228,24 @@ public class TsmKUserEntity implements TsmKUserVisitable {
                 Objects.equals(identifier, that.identifier) &&
                 Objects.equals(password, that.password) &&
                 identity == that.identity &&
-                Objects.equals(merchant, that.merchant) &&
+                Objects.equals(client, that.client) &&
                 Objects.equals(name, that.name) &&
                 Objects.equals(email, that.email) &&
-                Objects.equals(mobile, that.mobile) &&
+                Objects.equals(contact, that.contact) &&
+                Objects.equals(employedSince, that.employedSince) &&
                 Objects.equals(locale, that.locale) &&
                 Objects.equals(avatar, that.avatar) &&
                 Objects.equals(activated, that.activated) &&
+                Objects.equals(altText, that.altText) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
                 Objects.equals(purged, that.purged) &&
                 true;
-    }
+}
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, identifier, password, identity, merchant, name, email, mobile, locale, avatar, activated, active, made, revised, purged);
+        return Objects.hash(id, reference, identifier, password, identity, client, name, email, contact, employedSince, locale, avatar, activated, altText, active, made, revised, purged);
     }
 }

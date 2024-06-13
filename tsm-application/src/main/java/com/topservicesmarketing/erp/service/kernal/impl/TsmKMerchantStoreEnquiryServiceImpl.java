@@ -1,7 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantStoreEnquiryDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEnquiryEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEnquiryEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKMerchantStoreEnquiryRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKMerchantStoreEnquiryService;
@@ -27,7 +27,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
     @Override
     public TsmKMerchantStoreEnquiryDto save(TsmKMerchantStoreEnquiryDto dto) {
         ModelMapper mapper = new ModelMapper();
-        TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+        TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
         mapper.map(dto, entity);
         mapper.map(repository.save(entity), dto);
         return dto;
@@ -35,7 +35,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public TsmKMerchantStoreEnquiryDto remove(Integer id) {
-        Optional<TsmKMerchantStoreEnquiryEntity> entity = repository.findById(id);
+        Optional<TsmKStoreEnquiryEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
             entity.get().setActive(0);
             entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
@@ -48,7 +48,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public TsmKMerchantStoreEnquiryDto remove(String reference) {
-        TsmKMerchantStoreEnquiryEntity entity = repository.findByReference(reference);
+        TsmKStoreEnquiryEntity entity = repository.findByReference(reference);
         entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         ModelMapper mapper = new ModelMapper();
@@ -59,7 +59,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public TsmKMerchantStoreEnquiryDto remove(TsmKMerchantStoreEnquiryDto dto) {
-        TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+        TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
         ModelMapper mapper = new ModelMapper();
         mapper.map(dto, entity);
         entity.setActive(0);
@@ -70,7 +70,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public TsmKMerchantStoreEnquiryDto find(String reference) {
-        TsmKMerchantStoreEnquiryEntity entity = repository.findByReference(reference);
+        TsmKStoreEnquiryEntity entity = repository.findByReference(reference);
         if (entity != null) {
             TsmKMerchantStoreEnquiryDto dto = new TsmKMerchantStoreEnquiryDto();
             new ModelMapper().map(entity, dto);
@@ -81,7 +81,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public TsmKMerchantStoreEnquiryDto find(Integer id) {
-        Optional<TsmKMerchantStoreEnquiryEntity> entity = repository.findById(id);
+        Optional<TsmKStoreEnquiryEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
             TsmKMerchantStoreEnquiryDto dto = new TsmKMerchantStoreEnquiryDto();
             new ModelMapper().map(entity.get(), dto);
@@ -92,7 +92,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
     @Override
     public List<TsmKMerchantStoreEnquiryDto> save(List<TsmKMerchantStoreEnquiryDto> dto) {
-        List<TsmKMerchantStoreEnquiryEntity> entity = mapReversed(dto);
+        List<TsmKStoreEnquiryEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
     }
 
@@ -102,7 +102,7 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
             i.setActive(0);
             i.setPurged(System.currentTimeMillis());
         }
-        List<TsmKMerchantStoreEnquiryEntity> entity = mapReversed(dto);
+        List<TsmKStoreEnquiryEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
     }
 
@@ -123,14 +123,14 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
 
       @Override
     public Page<TsmKMerchantStoreEnquiryDto> findByExampleOrderByIdDesc(TsmKMerchantStoreEnquiryDto tsmKMerchantStoreEnquiryDto, Integer page, Integer size) {
-        TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+        TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
         new ModelMapper().map(tsmKMerchantStoreEnquiryDto, entity);
         return map(repository.findAllByOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @Override
     public Page<TsmKMerchantStoreEnquiryDto> findByExampleOrderByIdDesc(TsmKMerchantStoreEnquiryDto tsmKMerchantStoreEnquiryDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException {
-        TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+        TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
         new ModelMapper().map(tsmKMerchantStoreEnquiryDto, entity);
         if (dateFrom == null) dateFrom = "1970-01-01";
         if (dateTo == null) dateTo = "2099-12-31";
@@ -140,10 +140,10 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
     }
 
     @Override
-    public List<TsmKMerchantStoreEnquiryDto> map(List<TsmKMerchantStoreEnquiryEntity> source) {
+    public List<TsmKMerchantStoreEnquiryDto> map(List<TsmKStoreEnquiryEntity> source) {
         ModelMapper mapper = new ModelMapper();
         ArrayList<TsmKMerchantStoreEnquiryDto> rtn = new ArrayList<>();
-        for (TsmKMerchantStoreEnquiryEntity entity: source) {
+        for (TsmKStoreEnquiryEntity entity: source) {
             TsmKMerchantStoreEnquiryDto dto = new TsmKMerchantStoreEnquiryDto();
             mapper.map(entity, dto);
             rtn.add(dto);
@@ -152,10 +152,10 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
     }
 
     @Override
-    public Page<TsmKMerchantStoreEnquiryDto> map(Page<TsmKMerchantStoreEnquiryEntity> source) {
+    public Page<TsmKMerchantStoreEnquiryDto> map(Page<TsmKStoreEnquiryEntity> source) {
         ModelMapper mapper = new ModelMapper();
         ArrayList<TsmKMerchantStoreEnquiryDto> rtn = new ArrayList<>();
-        for (TsmKMerchantStoreEnquiryEntity entity: source) {
+        for (TsmKStoreEnquiryEntity entity: source) {
             TsmKMerchantStoreEnquiryDto dto = new TsmKMerchantStoreEnquiryDto();
             mapper.map(entity, dto);
             rtn.add(dto);
@@ -164,11 +164,11 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
     }
 
     @Override
-    public List<TsmKMerchantStoreEnquiryEntity> mapReversed(List<TsmKMerchantStoreEnquiryDto> source) {
+    public List<TsmKStoreEnquiryEntity> mapReversed(List<TsmKMerchantStoreEnquiryDto> source) {
         ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKMerchantStoreEnquiryEntity> rtn = new ArrayList<>();
+        ArrayList<TsmKStoreEnquiryEntity> rtn = new ArrayList<>();
         for (TsmKMerchantStoreEnquiryDto dto: source) {
-            TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+            TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
             mapper.map(dto, entity);
             rtn.add(entity);
         }
@@ -176,11 +176,11 @@ public class TsmKMerchantStoreEnquiryServiceImpl implements TsmKMerchantStoreEnq
     }
 
     @Override
-    public Page<TsmKMerchantStoreEnquiryEntity> mapReversed(Page<TsmKMerchantStoreEnquiryDto> source) {
+    public Page<TsmKStoreEnquiryEntity> mapReversed(Page<TsmKMerchantStoreEnquiryDto> source) {
         ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKMerchantStoreEnquiryEntity> rtn = new ArrayList<>();
+        ArrayList<TsmKStoreEnquiryEntity> rtn = new ArrayList<>();
         for (TsmKMerchantStoreEnquiryDto dto: source) {
-            TsmKMerchantStoreEnquiryEntity entity = new TsmKMerchantStoreEnquiryEntity();
+            TsmKStoreEnquiryEntity entity = new TsmKStoreEnquiryEntity();
             mapper.map(dto, entity);
             rtn.add(entity);
         }

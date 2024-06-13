@@ -1,30 +1,28 @@
 package com.topservicesmarketing.erp.service.kernal.impl.user;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKUserDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKUserEntity;
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
 import com.topservicesmarketing.erp.repository.kernal.TsmKUserRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.user.TsmKUserService;
-import com.topservicesmarketing.erp.service.security.jdbc.TsmOAuth2JdbcTokenStore;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
-import javax.sql.DataSource;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:09:18.
+ * Created by Tree.Yip on 11/06/2024 08:45:59.
  */
 @Service
 public class TsmKUserServiceImpl implements TsmKUserService {
-
-    @Autowired
-    private DataSource dataSource;
 
     @Autowired
     private TsmKUserRepository repository;
@@ -70,13 +68,6 @@ public class TsmKUserServiceImpl implements TsmKUserService {
         entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         mapper.map(repository.save(entity), dto);
-        if(entity.getActivated()!=1||entity.getActive()!=1){
-            try {
-                TsmOAuth2JdbcTokenStore tsmOAuth2JdbcTokenStore =new TsmOAuth2JdbcTokenStore(dataSource);
-                Collection collection= tsmOAuth2JdbcTokenStore.findTokensByUserName(entity.getIdentifier());
-                tsmOAuth2JdbcTokenStore.removeAccessToken(String.valueOf(collection.toArray()[0]));
-            }catch (Exception e){}
-        }
         return dto;
     }
 
@@ -131,6 +122,13 @@ public class TsmKUserServiceImpl implements TsmKUserService {
     @Override
     public Page<TsmKUserDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKUserDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size) {
+        TsmKClientEntity entity = new TsmKClientEntity();
+        new ModelMapper().map(client, entity);
+        return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
       @Override
@@ -195,6 +193,35 @@ public class TsmKUserServiceImpl implements TsmKUserService {
             TsmKUserEntity entity = new TsmKUserEntity();
             mapper.map(dto, entity);
             rtn.add(entity);
+        }
+        return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
+    }
+
+
+    public TsmKUserReducedDto reduce(TsmKUserDto tsmKUserDto) {
+        TsmKUserReducedDto dto = new TsmKUserReducedDto();
+        new ModelMapper().map(tsmKUserDto, dto);
+        return dto;
+    }
+
+    public List<TsmKUserReducedDto> reduce(List<TsmKUserDto> source) {
+        ModelMapper mapper = new ModelMapper();
+        ArrayList<TsmKUserReducedDto> rtn = new ArrayList<>();
+        for (TsmKUserDto dto: source) {
+            TsmKUserReducedDto dtoReduced = new TsmKUserReducedDto();
+            mapper.map(dto, dtoReduced);
+            rtn.add(dtoReduced);
+        }
+        return rtn;
+    }
+
+    public Page<TsmKUserReducedDto> reduce(Page<TsmKUserDto> source) {
+        ModelMapper mapper = new ModelMapper();
+        ArrayList<TsmKUserReducedDto> rtn = new ArrayList<>();
+        for (TsmKUserDto dto: source) {
+            TsmKUserReducedDto dtoReduced = new TsmKUserReducedDto();
+            mapper.map(dto, dtoReduced);
+            rtn.add(dtoReduced);
         }
         return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
     }

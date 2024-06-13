@@ -37,6 +37,7 @@ public class TsmLL10nServiceImpl implements TsmLL10nService {
     public TsmLL10nDto remove(Integer id) {
         Optional<TsmLL10nEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
+//            entity.get().setActive(0);
             entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
             TsmLL10nDto dto = new TsmLL10nDto();
             new ModelMapper().map(repository.save(entity.get()), dto);
@@ -48,6 +49,7 @@ public class TsmLL10nServiceImpl implements TsmLL10nService {
     @Override
     public TsmLL10nDto remove(String reference) {
         TsmLL10nEntity entity = repository.findByReference(reference);
+//        entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         ModelMapper mapper = new ModelMapper();
         TsmLL10nDto dto = new TsmLL10nDto();
@@ -60,6 +62,7 @@ public class TsmLL10nServiceImpl implements TsmLL10nService {
         TsmLL10nEntity entity = new TsmLL10nEntity();
         ModelMapper mapper = new ModelMapper();
         mapper.map(dto, entity);
+//        entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         mapper.map(repository.save(entity), dto);
         return dto;
@@ -96,6 +99,7 @@ public class TsmLL10nServiceImpl implements TsmLL10nService {
     @Override
     public List<TsmLL10nDto> remove(List<TsmLL10nDto> dto) {
         for (TsmLL10nDto i:dto) {
+//            i.setActive(0);
             i.setPurged(System.currentTimeMillis());
         }
         List<TsmLL10nEntity> entity = mapReversed(dto);
@@ -112,12 +116,12 @@ public class TsmLL10nServiceImpl implements TsmLL10nService {
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
-    @Override
-    public Page<TsmLL10nDto> findAllByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
-        return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
-    }
+//    @Override
+//    public Page<TsmLL10nDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
+//        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
+//    }
 
-      @Override
+    @Override
     public Page<TsmLL10nDto> findByExampleOrderByIdDesc(TsmLL10nDto tsmLL10nDto, Integer page, Integer size) {
         TsmLL10nEntity entity = new TsmLL10nEntity();
         new ModelMapper().map(tsmLL10nDto, entity);

@@ -1,7 +1,11 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
+import com.topservicesmarketing.erp.dto.kernal.TsmKClientDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLProductTypeDto;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLProductTypeEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKProductRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKProductService;
@@ -121,7 +125,28 @@ public class TsmKProductServiceImpl implements TsmKProductService {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
+    public Page<TsmKProductDto> findByProductTypeActivePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer active, Integer page, Integer size) {
+        TsmLProductTypeEntity entity = new TsmLProductTypeEntity();
+        new ModelMapper().map(productType, entity);
+        return map(repository.findAllByProductTypeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKProductDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size) {
+        TsmKClientEntity entity = new TsmKClientEntity();
+        new ModelMapper().map(client, entity);
+        return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKProductDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size) {
+        TsmKClientEntity entity = new TsmKClientEntity();
+        new ModelMapper().map(clientAgent, entity);
+        return map(repository.findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
     public Page<TsmKProductDto> findByExampleOrderByIdDesc(TsmKProductDto tsmKProductDto, Integer page, Integer size) {
         TsmKProductEntity entity = new TsmKProductEntity();
         new ModelMapper().map(tsmKProductDto, entity);

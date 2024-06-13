@@ -1,8 +1,10 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignEntity;
-import com.topservicesmarketing.erp.repository.kernal.TsmKCampaignRepository;
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLRegionEntity;
+import com.topservicesmarketing.erp.repository.kernal.*;
+import com.topservicesmarketing.erp.dto.miscellaneous.*;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKCampaignService;
 import org.modelmapper.ModelMapper;
@@ -121,7 +123,42 @@ public class TsmKCampaignServiceImpl implements TsmKCampaignService {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
+    public Page<TsmKCampaignDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
+        TsmKProductEntity entity = new TsmKProductEntity();
+        new ModelMapper().map(product, entity);
+        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size) {
+        TsmKClientEntity entity = new TsmKClientEntity();
+        new ModelMapper().map(client, entity);
+        return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size) {
+        TsmKClientEntity entity = new TsmKClientEntity();
+        new ModelMapper().map(clientAgent, entity);
+        return map(repository.findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKCampaignDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size) {
+        TsmKMerchantEntity entity = new TsmKMerchantEntity();
+        new ModelMapper().map(merchant, entity);
+        return map(repository.findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKCampaignDto> findByTargetRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto targetRegion, Integer active, Integer page, Integer size) {
+        TsmLRegionEntity entity = new TsmLRegionEntity();
+        new ModelMapper().map(targetRegion, entity);
+        return map(repository.findAllByTargetRegionEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
     public Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, Integer page, Integer size) {
         TsmKCampaignEntity entity = new TsmKCampaignEntity();
         new ModelMapper().map(tsmKCampaignDto, entity);

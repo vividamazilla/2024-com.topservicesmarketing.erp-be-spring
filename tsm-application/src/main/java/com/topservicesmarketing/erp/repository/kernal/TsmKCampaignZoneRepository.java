@@ -1,7 +1,7 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignZoneEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -23,6 +23,21 @@ public interface TsmKCampaignZoneRepository extends TsmXJpaRangeRepository<TsmKC
 
     Page<TsmKCampaignZoneEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
+    Page<TsmKCampaignZoneEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity client, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignZoneEntity> findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity clientAgent, Integer active, Pageable pageable);
+
     Page<TsmKCampaignZoneEntity> findAllByOrderByIdDesc(Example<TsmKCampaignZoneEntity> example, Pageable pageable);
+
 
 }

@@ -1,10 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEnquiryEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEnquiryEntity;
 
-import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Time;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -15,7 +12,7 @@ public class TsmKMerchantStoreEnquiryDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKMerchantStoreEnquiryEntity.Direction direction;
+    private TsmKStoreEnquiryEntity.Direction direction;
     private Integer merchant;
     private Integer store;
     private String message;
@@ -43,11 +40,11 @@ public class TsmKMerchantStoreEnquiryDto {
         this.reference = reference;
     }
 
-    public TsmKMerchantStoreEnquiryEntity.Direction getDirection() {
+    public TsmKStoreEnquiryEntity.Direction getDirection() {
         return direction;
     }
 
-    public void setDirection(TsmKMerchantStoreEnquiryEntity.Direction direction) {
+    public void setDirection(TsmKStoreEnquiryEntity.Direction direction) {
         this.direction = direction;
     }
 

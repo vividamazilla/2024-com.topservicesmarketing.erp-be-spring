@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLRegionEntity;
+
 import javax.persistence.*;
 import java.math.BigDecimal;
 import java.sql.*;
@@ -15,21 +17,22 @@ public class TsmKCampaignEntity {
     private Integer id;
     private String reference;
     private String name;
-    private Integer productVendor;
-    private Integer product;
+    private TsmKProductEntity product;
+    private TsmKClientEntity client;
+    private TsmKClientEntity clientAgent;
     private Date activeFrom;
     private Date activeTil;
-    private Integer merchant;
-    private Integer merchantStoreGrade;
+    private TsmKMerchantEntity merchant;
     private Integer targetStores;
     private Integer targetSalesVol;
     private BigDecimal targetSalesValue;
-    private Integer targetRegion;
+    private TsmLRegionEntity targetRegion;
+    private String altText;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -60,24 +63,34 @@ public class TsmKCampaignEntity {
         this.name = name;
     }
 
-    @Basic
-    @Column(name = "product_vendor")
-    public Integer getProductVendor() {
-        return productVendor;
-    }
-
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
-    }
-
-    @Basic
-    @Column(name = "product")
-    public Integer getProduct() {
+    @OneToOne
+    @JoinColumn(name = "product")
+    public TsmKProductEntity getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductEntity product) {
         this.product = product;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "client")
+    public TsmKClientEntity getClient() {
+        return client;
+    }
+
+    public void setClient(TsmKClientEntity client) {
+        this.client = client;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "client_agent")
+    public TsmKClientEntity getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientEntity clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     @Basic
@@ -100,24 +113,14 @@ public class TsmKCampaignEntity {
         this.activeTil = activeTil;
     }
 
-    @Basic
-    @Column(name = "merchant")
-    public Integer getMerchant() {
+    @OneToOne
+    @JoinColumn(name = "merchant")
+    public TsmKMerchantEntity getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantEntity merchant) {
         this.merchant = merchant;
-    }
-
-    @Basic
-    @Column(name = "merchant_store_grade")
-    public Integer getMerchantStoreGrade() {
-        return merchantStoreGrade;
-    }
-
-    public void setMerchantStoreGrade(Integer merchantStoreGrade) {
-        this.merchantStoreGrade = merchantStoreGrade;
     }
 
     @Basic
@@ -150,14 +153,24 @@ public class TsmKCampaignEntity {
         this.targetSalesValue = targetSalesValue;
     }
 
-    @Basic
-    @Column(name = "target_region")
-    public Integer getTargetRegion() {
+    @OneToOne
+    @JoinColumn(name = "target_region")
+    public TsmLRegionEntity getTargetRegion() {
         return targetRegion;
     }
 
-    public void setTargetRegion(Integer targetRegion) {
+    public void setTargetRegion(TsmLRegionEntity targetRegion) {
         this.targetRegion = targetRegion;
+    }
+
+    @Basic
+    @Column(name = "alt_text")
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     @Basic
@@ -207,27 +220,28 @@ public class TsmKCampaignEntity {
         TsmKCampaignEntity that = (TsmKCampaignEntity) o;
         return
                 Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(productVendor, that.productVendor) &&
-                Objects.equals(product, that.product) &&
-                Objects.equals(activeFrom, that.activeFrom) &&
-                Objects.equals(activeTil, that.activeTil) &&
-                Objects.equals(merchant, that.merchant) &&
-                Objects.equals(merchantStoreGrade, that.merchantStoreGrade) &&
-                Objects.equals(targetStores, that.targetStores) &&
-                Objects.equals(targetSalesVol, that.targetSalesVol) &&
-                Objects.equals(targetSalesValue, that.targetSalesValue) &&
-                Objects.equals(targetRegion, that.targetRegion) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+                        Objects.equals(reference, that.reference) &&
+                        Objects.equals(name, that.name) &&
+                        Objects.equals(product, that.product) &&
+                        Objects.equals(client, that.client) &&
+                        Objects.equals(clientAgent, that.clientAgent) &&
+                        Objects.equals(activeFrom, that.activeFrom) &&
+                        Objects.equals(activeTil, that.activeTil) &&
+                        Objects.equals(merchant, that.merchant) &&
+                        Objects.equals(targetStores, that.targetStores) &&
+                        Objects.equals(targetSalesVol, that.targetSalesVol) &&
+                        Objects.equals(targetSalesValue, that.targetSalesValue) &&
+                        Objects.equals(targetRegion, that.targetRegion) &&
+                        Objects.equals(altText, that.altText) &&
+                        Objects.equals(active, that.active) &&
+                        Objects.equals(made, that.made) &&
+                        Objects.equals(revised, that.revised) &&
+                        Objects.equals(purged, that.purged) &&
+                        true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, name, productVendor, product, activeFrom, activeTil, merchant, merchantStoreGrade, targetStores, targetSalesVol, targetSalesValue, targetRegion, active, made, revised, purged);
+        return Objects.hash(id, reference, name, product, client, clientAgent, activeFrom, activeTil, merchant, targetStores, targetSalesVol, targetSalesValue, targetRegion, altText, active, made, revised, purged);
     }
 }

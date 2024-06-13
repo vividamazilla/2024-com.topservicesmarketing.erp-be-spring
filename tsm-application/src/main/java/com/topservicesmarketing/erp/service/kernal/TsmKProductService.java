@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal;
 
+import com.topservicesmarketing.erp.dto.kernal.TsmKClientDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLProductTypeDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import org.springframework.data.domain.Page;
 
@@ -34,6 +36,12 @@ public interface TsmKProductService {
       List<TsmKProductDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKProductDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKProductDto> findByProductTypeActivePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer active, Integer page, Integer size);
+
+      Page<TsmKProductDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+
+      Page<TsmKProductDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
 
       Page<TsmKProductDto> findByExampleOrderByIdDesc(TsmKProductDto tsmKProductDto, Integer page, Integer size);
 

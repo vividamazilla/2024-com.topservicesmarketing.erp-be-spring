@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLProductTypeEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +23,12 @@ public interface TsmKProductRepository extends TsmXJpaRangeRepository<TsmKProduc
     List<TsmKProductEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKProductEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKProductEntity> findAllByProductTypeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLProductTypeEntity productType, Integer active, Pageable pageable);
+
+    Page<TsmKProductEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity client, Integer active, Pageable pageable);
+
+    Page<TsmKProductEntity> findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity clientAgent, Integer active, Pageable pageable);
 
     Page<TsmKProductEntity> findAllByOrderByIdDesc(Example<TsmKProductEntity> example, Pageable pageable);
 

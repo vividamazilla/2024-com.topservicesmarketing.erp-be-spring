@@ -13,13 +13,14 @@ public class TsmKDealAttachmentEntity {
 
     private Integer id;
     private String reference;
-    private Integer deal;
+    private TsmKMerchantDealEntity deal;
     private String attachment;
+    private String altText;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -40,13 +41,13 @@ public class TsmKDealAttachmentEntity {
         this.reference = reference;
     }
 
-    @Basic
-    @Column(name = "deal")
-    public Integer getDeal() {
+    @OneToOne
+    @JoinColumn(name = "deal")
+    public TsmKMerchantDealEntity getDeal() {
         return deal;
     }
 
-    public void setDeal(Integer deal) {
+    public void setDeal(TsmKMerchantDealEntity deal) {
         this.deal = deal;
     }
 
@@ -58,6 +59,16 @@ public class TsmKDealAttachmentEntity {
 
     public void setAttachment(String attachment) {
         this.attachment = attachment;
+    }
+
+    @Basic
+    @Column(name = "alt_text")
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     @Basic
@@ -107,18 +118,19 @@ public class TsmKDealAttachmentEntity {
         TsmKDealAttachmentEntity that = (TsmKDealAttachmentEntity) o;
         return
                 Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(deal, that.deal) &&
-                Objects.equals(attachment, that.attachment) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+                        Objects.equals(reference, that.reference) &&
+                        Objects.equals(deal, that.deal) &&
+                        Objects.equals(attachment, that.attachment) &&
+                        Objects.equals(altText, that.altText) &&
+                        Objects.equals(active, that.active) &&
+                        Objects.equals(made, that.made) &&
+                        Objects.equals(revised, that.revised) &&
+                        Objects.equals(purged, that.purged) &&
+                        true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, deal, attachment, active, made, revised, purged);
+        return Objects.hash(id, reference, deal, attachment, altText, active, made, revised, purged);
     }
 }

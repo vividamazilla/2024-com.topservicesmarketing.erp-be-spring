@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
+import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKProductPhotoDto;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKProductPhotoRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
@@ -13,10 +15,13 @@ import org.springframework.stereotype.Service;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:09:18.
+ * Created by Tree.Yip on 11/06/2024 08:45:59.
  */
 @Service
 public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
@@ -37,6 +42,7 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     public TsmKProductPhotoDto remove(Integer id) {
         Optional<TsmKProductPhotoEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
+//            entity.get().setActive(0);
             entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
             TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
             new ModelMapper().map(repository.save(entity.get()), dto);
@@ -48,6 +54,7 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     @Override
     public TsmKProductPhotoDto remove(String reference) {
         TsmKProductPhotoEntity entity = repository.findByReference(reference);
+        // entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         ModelMapper mapper = new ModelMapper();
         TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
@@ -60,6 +67,7 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
         TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
         ModelMapper mapper = new ModelMapper();
         mapper.map(dto, entity);
+//        entity.setActive(0);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         mapper.map(repository.save(entity), dto);
         return dto;
@@ -96,6 +104,7 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     @Override
     public List<TsmKProductPhotoDto> remove(List<TsmKProductPhotoDto> dto) {
         for (TsmKProductPhotoDto i:dto) {
+//            i.setActive(0);
             i.setPurged(System.currentTimeMillis());
         }
         List<TsmKProductPhotoEntity> entity = mapReversed(dto);
@@ -112,10 +121,17 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
-    @Override
-    public Page<TsmKProductPhotoDto> findAllByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
-        return map(repository.findAllByPurgedIsNullOrderByIdDesc( new PageRequest(page, size)));
-    }
+//    @Override
+//    public Page<TsmKProductPhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
+//        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
+//    }
+
+//    @Override
+//    public Page<TsmKProductPhotoDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
+//        TsmKProductEntity entity = new TsmKProductEntity();
+//        new ModelMapper().map(product, entity);
+//        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+//    }
 
       @Override
     public Page<TsmKProductPhotoDto> findByExampleOrderByIdDesc(TsmKProductPhotoDto tsmKProductPhotoDto, Integer page, Integer size) {

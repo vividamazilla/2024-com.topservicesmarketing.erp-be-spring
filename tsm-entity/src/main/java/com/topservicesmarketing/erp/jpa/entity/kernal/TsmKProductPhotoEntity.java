@@ -13,12 +13,12 @@ public class TsmKProductPhotoEntity {
 
     private Integer id;
     private String reference;
-    private Integer product;
+    private TsmKProductEntity product;
     private String photo;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -39,13 +39,13 @@ public class TsmKProductPhotoEntity {
         this.reference = reference;
     }
 
-    @Basic
-    @Column(name = "product")
-    public Integer getProduct() {
+    @OneToOne
+    @JoinColumn(name = "product")
+    public TsmKProductEntity getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductEntity product) {
         this.product = product;
     }
 

@@ -13,13 +13,14 @@ public class TsmKDealAttachmentDto {
     @NotNull
     private Integer id;
     private String reference;
-    private Integer deal;
+    private TsmKMerchantDealDto deal;
     private String attachment;
+    private String altText;
     private Integer active;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -36,11 +37,11 @@ public class TsmKDealAttachmentDto {
         this.reference = reference;
     }
 
-    public Integer getDeal() {
+    public TsmKMerchantDealDto getDeal() {
         return deal;
     }
 
-    public void setDeal(Integer deal) {
+    public void setDeal(TsmKMerchantDealDto deal) {
         this.deal = deal;
     }
 
@@ -50,6 +51,14 @@ public class TsmKDealAttachmentDto {
 
     public void setAttachment(String attachment) {
         this.attachment = attachment;
+    }
+
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     public Integer getActive() {

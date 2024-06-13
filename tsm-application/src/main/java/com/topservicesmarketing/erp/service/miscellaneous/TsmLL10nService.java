@@ -33,7 +33,7 @@ public interface TsmLL10nService {
 
       List<TsmLL10nDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLL10nDto> findAllByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+//      Page<TsmLL10nDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
       Page<TsmLL10nDto> findByExampleOrderByIdDesc(TsmLL10nDto tsmLL10nDto, Integer page, Integer size);
 

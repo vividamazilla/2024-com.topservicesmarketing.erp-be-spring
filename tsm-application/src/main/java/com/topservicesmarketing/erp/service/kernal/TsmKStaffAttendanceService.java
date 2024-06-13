@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendanceDto;
+import com.topservicesmarketing.erp.dto.kernal.*;
+
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
 import org.springframework.data.domain.Page;
 
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:08:40.
+ * Created by Tree.Yip on 11/06/2024 08:46:18.
  */
 public interface TsmKStaffAttendanceService {
 
@@ -34,6 +35,14 @@ public interface TsmKStaffAttendanceService {
       List<TsmKStaffAttendanceDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKStaffAttendanceDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKStaffAttendanceDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
+
+      Page<TsmKStaffAttendanceDto> findByStaffRosterActivePurgedIsNullOrderByIdDesc(TsmKStaffRosterDto staffRoster, Integer active, Integer page, Integer size);
+
+      Page<TsmKStaffAttendanceDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+
+      Page<TsmKStaffAttendanceDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size);
 
       Page<TsmKStaffAttendanceDto> findByExampleOrderByIdDesc(TsmKStaffAttendanceDto tsmKStaffAttendanceDto, Integer page, Integer size);
 

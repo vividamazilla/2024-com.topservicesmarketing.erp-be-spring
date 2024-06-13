@@ -30,8 +30,8 @@ public class TsmLMiscellaneousEndpoint {
     @Autowired
     TsmLMerchantGradeService tsmLMerchantGradeService;
 
-    @Autowired
-    TsmLMerchantStoreGradeService tsmLMerchantStoreGradeService;
+//    @Autowired
+//    TsmLMerchantStoreGradeService tsmLMerchantStoreGradeService;
 
     @Autowired
     TsmLPaymentStatusService tsmLPaymentStatusService;
@@ -126,32 +126,32 @@ public class TsmLMiscellaneousEndpoint {
         return dtoPage;
     }
 
-    @RequestMapping(value = "/merchant/store/grade", method = RequestMethod.POST)
-    @ApiOperation("Find the TsmLMerchantStoreGrade")
-    public TsmLMerchantStoreGradeDto findMerchantStoreGrade(@RequestBody TsmLMerchantStoreGradeDto dto) {
-        if (dto.getId() != null) {
-            TsmLMerchantStoreGradeDto that = tsmLMerchantStoreGradeService.find(dto.getId());
-            if (that == null) {
-                throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
-            }
-            return that;
-        }
-        if (dto.getReference() != null) {
-            TsmLMerchantStoreGradeDto that = tsmLMerchantStoreGradeService.find(dto.getReference());
-            if (that == null) {
-                throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
-            }
-            return that;
-        }
-        throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
-    }
+//    @RequestMapping(value = "/merchant/store/grade", method = RequestMethod.POST)
+//    @ApiOperation("Find the TsmLMerchantStoreGrade")
+//    public TsmLMerchantStoreGradeDto findMerchantStoreGrade(@RequestBody TsmLMerchantStoreGradeDto dto) {
+//        if (dto.getId() != null) {
+//            TsmLMerchantStoreGradeDto that = tsmLMerchantStoreGradeService.find(dto.getId());
+//            if (that == null) {
+//                throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+//            }
+//            return that;
+//        }
+//        if (dto.getReference() != null) {
+//            TsmLMerchantStoreGradeDto that = tsmLMerchantStoreGradeService.find(dto.getReference());
+//            if (that == null) {
+//                throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+//            }
+//            return that;
+//        }
+//        throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+//    }
 
-    @RequestMapping(value = "/merchant/store/grade/{page}/{size}", method = RequestMethod.GET)
-    @ApiOperation("Fetch the TsmLMerchantStoreGrade list")
-    public Page<TsmLMerchantStoreGradeDto> fetchMerchantStoreGrade(@PathVariable Integer page, @PathVariable Integer size) {
-        Page<TsmLMerchantStoreGradeDto> dtoPage = tsmLMerchantStoreGradeService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
-        return dtoPage;
-    }
+//    @RequestMapping(value = "/merchant/store/grade/{page}/{size}", method = RequestMethod.GET)
+//    @ApiOperation("Fetch the TsmLMerchantStoreGrade list")
+//    public Page<TsmLMerchantStoreGradeDto> fetchMerchantStoreGrade(@PathVariable Integer page, @PathVariable Integer size) {
+//        Page<TsmLMerchantStoreGradeDto> dtoPage = tsmLMerchantStoreGradeService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
+//        return dtoPage;
+//    }
 
     @RequestMapping(value = "/payment/status", method = RequestMethod.POST)
     @ApiOperation("Find the TsmLPaymentStatus")

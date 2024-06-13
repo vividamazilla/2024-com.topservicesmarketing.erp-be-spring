@@ -1,9 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
-import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Time;
 import javax.validation.constraints.NotNull;
+import java.sql.Date;
 
 /**
  * Created by Tree.Yip on 24/04/2024 06:07:27.
@@ -13,12 +11,14 @@ public class TsmKCampaignZoneDto {
     @NotNull
     private Integer id;
     private String reference;
-    private Integer campaign;
+    private TsmKCampaignDto campaign;
     private String name;
-    private Integer merchant;
-    private Integer merchantStore;
-    private Integer productVendor;
-    private Integer product;
+    private TsmKMerchantDto merchant;
+    private TsmKStoreDto store;
+    private TsmKStoreZoneDto storeZone;
+    private TsmKProductDto product;
+    private TsmKClientDto client;
+    private TsmKClientDto clientAgent;
     private Date activeFrom;
     private Date activeTil;
     private String photo;
@@ -27,7 +27,7 @@ public class TsmKCampaignZoneDto {
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -44,11 +44,11 @@ public class TsmKCampaignZoneDto {
         this.reference = reference;
     }
 
-    public Integer getCampaign() {
+    public TsmKCampaignDto getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(Integer campaign) {
+    public void setCampaign(TsmKCampaignDto campaign) {
         this.campaign = campaign;
     }
 
@@ -60,36 +60,52 @@ public class TsmKCampaignZoneDto {
         this.name = name;
     }
 
-    public Integer getMerchant() {
+    public TsmKMerchantDto getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantDto merchant) {
         this.merchant = merchant;
     }
 
-    public Integer getMerchantStore() {
-        return merchantStore;
+    public TsmKStoreDto getStore() {
+        return store;
     }
 
-    public void setMerchantStore(Integer merchantStore) {
-        this.merchantStore = merchantStore;
+    public void setStore(TsmKStoreDto store) {
+        this.store = store;
     }
 
-    public Integer getProductVendor() {
-        return productVendor;
+    public TsmKStoreZoneDto getStoreZone() {
+        return storeZone;
     }
 
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
+    public void setStoreZone(TsmKStoreZoneDto storeZone) {
+        this.storeZone = storeZone;
     }
 
-    public Integer getProduct() {
+    public TsmKProductDto getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductDto product) {
         this.product = product;
+    }
+
+    public TsmKClientDto getClient() {
+        return client;
+    }
+
+    public void setClient(TsmKClientDto client) {
+        this.client = client;
+    }
+
+    public TsmKClientDto getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientDto clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     public Date getActiveFrom() {

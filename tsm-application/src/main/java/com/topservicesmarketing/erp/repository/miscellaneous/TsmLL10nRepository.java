@@ -20,7 +20,7 @@ public interface TsmLL10nRepository extends TsmXJpaRangeRepository<TsmLL10nEntit
 
     List<TsmLL10nEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-    Page<TsmLL10nEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
+//    Page<TsmLL10nEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLL10nEntity> findAllByOrderByIdDesc(Example<TsmLL10nEntity> example, Pageable pageable);
 

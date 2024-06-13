@@ -1,7 +1,10 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
+
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLMerchantGradeDto;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLMerchantGradeEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKMerchantRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKMerchantService;
@@ -13,10 +16,13 @@ import org.springframework.stereotype.Service;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:09:18.
+ * Created by Tree.Yip on 11/06/2024 08:45:59.
  */
 @Service
 public class TsmKMerchantServiceImpl implements TsmKMerchantService {
@@ -119,6 +125,27 @@ public class TsmKMerchantServiceImpl implements TsmKMerchantService {
     @Override
     public Page<TsmKMerchantDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKMerchantDto> findBySalesReferrerActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesReferrer, Integer active, Integer page, Integer size) {
+        TsmKUserEntity entity = new TsmKUserEntity();
+        new ModelMapper().map(salesReferrer, entity);
+        return map(repository.findAllBySalesReferrerEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKMerchantDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size) {
+        TsmKUserEntity entity = new TsmKUserEntity();
+        new ModelMapper().map(salesFollowUp, entity);
+        return map(repository.findAllBySalesFollowUpEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKMerchantDto> findByMerchantGradeActivePurgedIsNullOrderByIdDesc(TsmLMerchantGradeDto merchantGrade, Integer active, Integer page, Integer size) {
+        TsmLMerchantGradeEntity entity = new TsmLMerchantGradeEntity();
+        new ModelMapper().map(merchantGrade, entity);
+        return map(repository.findAllByMerchantGradeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
       @Override

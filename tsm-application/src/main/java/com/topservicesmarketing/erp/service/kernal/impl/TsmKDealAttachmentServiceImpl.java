@@ -1,7 +1,9 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKDealAttachmentDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDealDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKDealAttachmentEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantDealEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKDealAttachmentRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKDealAttachmentService;
@@ -121,7 +123,14 @@ public class TsmKDealAttachmentServiceImpl implements TsmKDealAttachmentService 
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
+    public Page<TsmKDealAttachmentDto> findByDealActivePurgedIsNullOrderByIdDesc(TsmKMerchantDealDto deal, Integer active, Integer page, Integer size) {
+        TsmKMerchantDealEntity entity = new TsmKMerchantDealEntity();
+        new ModelMapper().map(deal, entity);
+        return map(repository.findAllByDealEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
     public Page<TsmKDealAttachmentDto> findByExampleOrderByIdDesc(TsmKDealAttachmentDto tsmKDealAttachmentDto, Integer page, Integer size) {
         TsmKDealAttachmentEntity entity = new TsmKDealAttachmentEntity();
         new ModelMapper().map(tsmKDealAttachmentDto, entity);

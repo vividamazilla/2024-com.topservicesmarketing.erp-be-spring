@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantDealEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +22,8 @@ public interface TsmKMerchantDealRepository extends TsmXJpaRangeRepository<TsmKM
     List<TsmKMerchantDealEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKMerchantDealEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKMerchantDealEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
 
     Page<TsmKMerchantDealEntity> findAllByOrderByIdDesc(Example<TsmKMerchantDealEntity> example, Pageable pageable);
 

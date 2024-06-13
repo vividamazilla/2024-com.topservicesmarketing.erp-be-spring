@@ -21,7 +21,7 @@
               auth="Container"
               type="javax.sql.DataSource"
               username="root"
-              password=""
+              password="123456"
               driverClassName="com.mysql.jdbc.Driver"
               url="jdbc:mysql://127.0.0.1/app_24__tsm_erp?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=true&amp;serverTimezone=GMT%2B8"
               maxTotal="100"

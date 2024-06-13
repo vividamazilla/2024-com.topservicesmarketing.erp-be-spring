@@ -1,6 +1,6 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +21,14 @@ public interface TsmKStaffAttendanceRepository extends TsmXJpaRangeRepository<Ts
     List<TsmKStaffAttendanceEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKStaffAttendanceEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKStaffAttendanceEntity> findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, Integer active, Pageable pageable);
+
+    Page<TsmKStaffAttendanceEntity> findAllByStaffRosterEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStaffRosterEntity staffRoster, Integer active, Pageable pageable);
+
+    Page<TsmKStaffAttendanceEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
+
+    Page<TsmKStaffAttendanceEntity> findAllByCampaignZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignZoneEntity campaignZone, Integer active, Pageable pageable);
 
     Page<TsmKStaffAttendanceEntity> findAllByOrderByIdDesc(Example<TsmKStaffAttendanceEntity> example, Pageable pageable);
 

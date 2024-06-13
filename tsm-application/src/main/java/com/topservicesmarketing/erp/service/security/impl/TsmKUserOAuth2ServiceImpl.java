@@ -38,24 +38,26 @@ public class TsmKUserOAuth2ServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
-        HttpServletRequest request  = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
-        String sms = request.getHeader("Sms-Authorization");
-        TsmKUserVisitable visitable = tsmKUserRepository.findByIdentifier(identifier);
-        if (visitable == null) {
-            throw new UsernameNotFoundException(identifier);
-        }
-        if (sms != null) {
-            // Check sms
-            TsmKUserEntity userEntity = (TsmKUserEntity) visitable;
-            TsmKUserDto userDto = new TsmKUserDto();
-            ModelMapper mapper = new ModelMapper();
-            mapper.map(userEntity,userDto);
-            boolean sms_valid = tsmVerifyService.checkVerificationCodeByIdentifier(userDto, userDto.getIdentifier(), sms);
-            if (!sms_valid) {
-                throw new InvalidGrantException("Bad credentials SMS");
-            }
-        }
-        return visitable.accept(tsmKUserVisitor);
+//        HttpServletRequest request  = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
+//        String sms = request.getHeader("Sms-Authorization");
+//        TsmKUserVisitable visitable = tsmKUserRepository.findByIdentifier(identifier);
+//        if (visitable == null) {
+//            throw new UsernameNotFoundException(identifier);
+//        }
+//        if (sms != null) {
+//            // Check sms
+//            TsmKUserEntity userEntity = (TsmKUserEntity) visitable;
+//            TsmKUserDto userDto = new TsmKUserDto();
+//            ModelMapper mapper = new ModelMapper();
+//            mapper.map(userEntity,userDto);
+//            boolean sms_valid = tsmVerifyService.checkVerificationCodeByIdentifier(userDto, userDto.getIdentifier(), sms);
+//            if (!sms_valid) {
+//                throw new InvalidGrantException("Bad credentials SMS");
+//            }
+//        }
+//        return visitable.accept(tsmKUserVisitor);
+
+        return null;
     }
 
 }

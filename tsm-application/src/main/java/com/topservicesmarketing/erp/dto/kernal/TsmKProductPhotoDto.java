@@ -13,12 +13,12 @@ public class TsmKProductPhotoDto {
     @NotNull
     private Integer id;
     private String reference;
-    private Integer product;
+    private TsmKProductDto product;
     private String photo;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -35,11 +35,11 @@ public class TsmKProductPhotoDto {
         this.reference = reference;
     }
 
-    public Integer getProduct() {
+    public TsmKProductDto getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductDto product) {
         this.product = product;
     }
 

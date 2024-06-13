@@ -2,6 +2,7 @@ package com.topservicesmarketing.erp.jpa.entity.xtras;
 
 import javax.persistence.*;
 import java.sql.Timestamp;
+import java.util.Objects;
 
 /**
  * Created by Tree.Yip on 06/09/2023 16:22:18.
@@ -11,7 +12,7 @@ import java.sql.Timestamp;
 public class TsmXExceptionEntity {
 
     public enum Severity {
-        MINOR, MAJOR;
+        MINOR , MAJOR ;
     }
 
     private Integer id;
@@ -26,13 +27,12 @@ public class TsmXExceptionEntity {
     private String query;
     private String dto;
     private String remote;
-//    private Integer purge;
+    private Integer purge;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
 
     @Id
-    @Column(name = "id")
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
         return id;
@@ -53,7 +53,7 @@ public class TsmXExceptionEntity {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", columnDefinition = "ENUM('MINOR', 'MAJOR')")
+    @Column(name = "severity", columnDefinition = "enum('MINOR','MAJOR')")
     public Severity getSeverity() {
         return severity;
     }
@@ -152,15 +152,15 @@ public class TsmXExceptionEntity {
         this.remote = remote;
     }
 
-//    @Basic
-//    @Column(name = "purge")
-//    public Integer getPurge() {
-//        return purge != null ? purge : 0;
-//    }
-//
-//    public void setPurge(Integer purge) {
-//        this.purge = purge;
-//    }
+    @Basic
+    @Column(name = "purge")
+    public Integer getPurge() {
+        return purge;
+    }
+
+    public void setPurge(Integer purge) {
+        this.purge = purge;
+    }
 
     @Basic
     @Column(name = "made")
@@ -196,45 +196,29 @@ public class TsmXExceptionEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-
         TsmXExceptionEntity that = (TsmXExceptionEntity) o;
-
-        if (id != null ? !id.equals(that.id) : that.id != null) return false;
-        if (reference != null ? !reference.equals(that.reference) : that.reference != null) return false;
-        if (code != null ? !code.equals(that.code) : that.code != null) return false;
-        if (message != null ? !message.equals(that.message) : that.message != null) return false;
-        if (localized != null ? !localized.equals(that.localized) : that.localized != null) return false;
-        if (stacktrace != null ? !stacktrace.equals(that.stacktrace) : that.stacktrace != null) return false;
-        if (endpoint != null ? !endpoint.equals(that.endpoint) : that.endpoint != null) return false;
-        if (header != null ? !header.equals(that.header) : that.header != null) return false;
-        if (query != null ? !query.equals(that.query) : that.query != null) return false;
-        if (dto != null ? !dto.equals(that.dto) : that.dto != null) return false;
-        if (remote != null ? !remote.equals(that.remote) : that.remote != null) return false;
-//        if (purge != null ? !purge.equals(that.purge) : that.purge != null) return false;
-        if (made != null ? !made.equals(that.made) : that.made != null) return false;
-        if (revised != null ? !revised.equals(that.revised) : that.revised != null) return false;
-        if (purged != null ? !purged.equals(that.purged) : that.purged != null) return false;
-
-        return true;
+        return
+                Objects.equals(id, that.id) &&
+                Objects.equals(reference, that.reference) &&
+                severity == that.severity &&
+                Objects.equals(code, that.code) &&
+                Objects.equals(message, that.message) &&
+                Objects.equals(localized, that.localized) &&
+                Objects.equals(stacktrace, that.stacktrace) &&
+                Objects.equals(endpoint, that.endpoint) &&
+                Objects.equals(header, that.header) &&
+                Objects.equals(query, that.query) &&
+                Objects.equals(dto, that.dto) &&
+                Objects.equals(remote, that.remote) &&
+                Objects.equals(purge, that.purge) &&
+                Objects.equals(made, that.made) &&
+                Objects.equals(revised, that.revised) &&
+                Objects.equals(purged, that.purged) &&
+                true;
     }
 
     @Override
     public int hashCode() {
-        int result = id != null ? id.hashCode() : 0;
-        result = 31 * result + (reference != null ? reference.hashCode() : 0);
-        result = 31 * result + (code != null ? code.hashCode() : 0);
-        result = 31 * result + (message != null ? message.hashCode() : 0);
-        result = 31 * result + (localized != null ? localized.hashCode() : 0);
-        result = 31 * result + (stacktrace != null ? stacktrace.hashCode() : 0);
-        result = 31 * result + (endpoint != null ? endpoint.hashCode() : 0);
-        result = 31 * result + (header != null ? header.hashCode() : 0);
-        result = 31 * result + (query != null ? query.hashCode() : 0);
-        result = 31 * result + (dto != null ? dto.hashCode() : 0);
-        result = 31 * result + (remote != null ? remote.hashCode() : 0);
-//        result = 31 * result + (purge != null ? purge.hashCode() : 0);
-        result = 31 * result + (made != null ? made.hashCode() : 0);
-        result = 31 * result + (revised != null ? revised.hashCode() : 0);
-        result = 31 * result + (purged != null ? purged.hashCode() : 0);
-        return result;
+        return Objects.hash(id, reference, severity, code, message, localized, stacktrace, endpoint, header, query, dto, remote, purge, made, revised, purged);
     }
 }

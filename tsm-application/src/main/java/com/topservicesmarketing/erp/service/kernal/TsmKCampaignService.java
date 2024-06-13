@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignDto;
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLRegionDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignEntity;
 import org.springframework.data.domain.Page;
 
@@ -34,6 +35,16 @@ public interface TsmKCampaignService {
       List<TsmKCampaignDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKCampaignDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignDto> findByTargetRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto targetRegion, Integer active, Integer page, Integer size);
 
       Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, Integer page, Integer size);
 

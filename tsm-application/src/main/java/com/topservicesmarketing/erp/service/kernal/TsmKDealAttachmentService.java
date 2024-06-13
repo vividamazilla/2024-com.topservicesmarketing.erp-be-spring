@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKDealAttachmentDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDealDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKDealAttachmentEntity;
 import org.springframework.data.domain.Page;
 
@@ -34,6 +35,8 @@ public interface TsmKDealAttachmentService {
       List<TsmKDealAttachmentDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKDealAttachmentDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKDealAttachmentDto> findByDealActivePurgedIsNullOrderByIdDesc(TsmKMerchantDealDto deal, Integer active, Integer page, Integer size);
 
       Page<TsmKDealAttachmentDto> findByExampleOrderByIdDesc(TsmKDealAttachmentDto tsmKDealAttachmentDto, Integer page, Integer size);
 

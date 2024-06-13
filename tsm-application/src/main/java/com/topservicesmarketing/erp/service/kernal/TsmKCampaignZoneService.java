@@ -1,6 +1,6 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignZoneDto;
+import com.topservicesmarketing.erp.dto.kernal.*;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignZoneEntity;
 import org.springframework.data.domain.Page;
 
@@ -34,6 +34,20 @@ public interface TsmKCampaignZoneService {
       List<TsmKCampaignZoneDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKCampaignZoneDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+
+      Page<TsmKCampaignZoneDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
 
       Page<TsmKCampaignZoneDto> findByExampleOrderByIdDesc(TsmKCampaignZoneDto tsmKCampaignZoneDto, Integer page, Integer size);
 

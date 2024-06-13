@@ -13,12 +13,14 @@ public class TsmKCampaignZoneEntity {
 
     private Integer id;
     private String reference;
-    private Integer campaign;
+    private TsmKCampaignEntity campaign;
     private String name;
-    private Integer merchant;
-    private Integer merchantStore;
-    private Integer productVendor;
-    private Integer product;
+    private TsmKMerchantEntity merchant;
+    private TsmKStoreEntity store;
+    private TsmKStoreZoneEntity storeZone;
+    private TsmKProductEntity product;
+    private TsmKClientEntity client;
+    private TsmKClientEntity clientAgent;
     private Date activeFrom;
     private Date activeTil;
     private String photo;
@@ -27,7 +29,7 @@ public class TsmKCampaignZoneEntity {
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -48,13 +50,13 @@ public class TsmKCampaignZoneEntity {
         this.reference = reference;
     }
 
-    @Basic
-    @Column(name = "campaign")
-    public Integer getCampaign() {
+    @OneToOne
+    @JoinColumn(name = "campaign")
+    public TsmKCampaignEntity getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(Integer campaign) {
+    public void setCampaign(TsmKCampaignEntity campaign) {
         this.campaign = campaign;
     }
 
@@ -68,44 +70,64 @@ public class TsmKCampaignZoneEntity {
         this.name = name;
     }
 
-    @Basic
-    @Column(name = "merchant")
-    public Integer getMerchant() {
+    @OneToOne
+    @JoinColumn(name = "merchant")
+    public TsmKMerchantEntity getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantEntity merchant) {
         this.merchant = merchant;
     }
 
-    @Basic
-    @Column(name = "merchant_store")
-    public Integer getMerchantStore() {
-        return merchantStore;
+    @OneToOne
+    @JoinColumn(name = "store")
+    public TsmKStoreEntity getStore() {
+        return store;
     }
 
-    public void setMerchantStore(Integer merchantStore) {
-        this.merchantStore = merchantStore;
+    public void setStore(TsmKStoreEntity store) {
+        this.store = store;
     }
 
-    @Basic
-    @Column(name = "product_vendor")
-    public Integer getProductVendor() {
-        return productVendor;
+    @OneToOne
+    @JoinColumn(name = "store_zone")
+    public TsmKStoreZoneEntity getStoreZone() {
+        return storeZone;
     }
 
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
+    public void setStoreZone(TsmKStoreZoneEntity storeZone) {
+        this.storeZone = storeZone;
     }
 
-    @Basic
-    @Column(name = "product")
-    public Integer getProduct() {
+    @OneToOne
+    @JoinColumn(name = "product")
+    public TsmKProductEntity getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductEntity product) {
         this.product = product;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "client")
+    public TsmKClientEntity getClient() {
+        return client;
+    }
+
+    public void setClient(TsmKClientEntity client) {
+        this.client = client;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "client_agent")
+    public TsmKClientEntity getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientEntity clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     @Basic
@@ -199,9 +221,11 @@ public class TsmKCampaignZoneEntity {
                 Objects.equals(campaign, that.campaign) &&
                 Objects.equals(name, that.name) &&
                 Objects.equals(merchant, that.merchant) &&
-                Objects.equals(merchantStore, that.merchantStore) &&
-                Objects.equals(productVendor, that.productVendor) &&
+                Objects.equals(store, that.store) &&
+                Objects.equals(storeZone, that.storeZone) &&
                 Objects.equals(product, that.product) &&
+                Objects.equals(client, that.client) &&
+                Objects.equals(clientAgent, that.clientAgent) &&
                 Objects.equals(activeFrom, that.activeFrom) &&
                 Objects.equals(activeTil, that.activeTil) &&
                 Objects.equals(photo, that.photo) &&
@@ -211,10 +235,10 @@ public class TsmKCampaignZoneEntity {
                 Objects.equals(revised, that.revised) &&
                 Objects.equals(purged, that.purged) &&
                 true;
-    }
+}
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, campaign, name, merchant, merchantStore, productVendor, product, activeFrom, activeTil, photo, altText, active, made, revised, purged);
+        return Objects.hash(id, reference, campaign, name, merchant, store, storeZone, product, client, clientAgent, activeFrom, activeTil, photo, altText, active, made, revised, purged);
     }
 }

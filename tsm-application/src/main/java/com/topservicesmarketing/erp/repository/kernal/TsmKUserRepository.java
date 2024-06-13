@@ -1,5 +1,6 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKUserEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
@@ -16,13 +17,13 @@ public interface TsmKUserRepository extends TsmXJpaRangeRepository<TsmKUserEntit
 
     TsmKUserEntity findByReference(String reference);
 
-    TsmKUserEntity findByIdentifier(String identifier);
-
     List<TsmKUserEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKUserEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKUserEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKUserEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity client, Integer active, Pageable pageable);
 
     Page<TsmKUserEntity> findAllByOrderByIdDesc(Example<TsmKUserEntity> example, Pageable pageable);
 

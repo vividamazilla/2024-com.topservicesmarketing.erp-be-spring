@@ -1,7 +1,9 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDealDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantDealEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKMerchantDealRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKMerchantDealService;
@@ -121,7 +123,14 @@ public class TsmKMerchantDealServiceImpl implements TsmKMerchantDealService {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
+    public Page<TsmKMerchantDealDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size) {
+        TsmKMerchantEntity entity = new TsmKMerchantEntity();
+        new ModelMapper().map(merchant, entity);
+        return map(repository.findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+    @Override
     public Page<TsmKMerchantDealDto> findByExampleOrderByIdDesc(TsmKMerchantDealDto tsmKMerchantDealDto, Integer page, Integer size) {
         TsmKMerchantDealEntity entity = new TsmKMerchantDealEntity();
         new ModelMapper().map(tsmKMerchantDealDto, entity);

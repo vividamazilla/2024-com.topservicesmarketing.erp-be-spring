@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKUserEntity;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLMerchantGradeEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +23,12 @@ public interface TsmKMerchantRepository extends TsmXJpaRangeRepository<TsmKMerch
     List<TsmKMerchantEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKMerchantEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKMerchantEntity> findAllBySalesReferrerEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity salesReferrer, Integer active, Pageable pageable);
+
+    Page<TsmKMerchantEntity> findAllBySalesFollowUpEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity salesFollowUp, Integer active, Pageable pageable);
+
+    Page<TsmKMerchantEntity> findAllByMerchantGradeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLMerchantGradeEntity merchantGrade, Integer active, Pageable pageable);
 
     Page<TsmKMerchantEntity> findAllByOrderByIdDesc(Example<TsmKMerchantEntity> example, Pageable pageable);
 

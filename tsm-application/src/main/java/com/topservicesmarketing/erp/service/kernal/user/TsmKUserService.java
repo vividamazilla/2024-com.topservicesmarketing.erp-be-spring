@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal.user;
 
+import com.topservicesmarketing.erp.dto.kernal.TsmKClientDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKUserDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKUserReducedDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKUserEntity;
 import org.springframework.data.domain.Page;
 
@@ -25,6 +27,10 @@ public interface TsmKUserService {
 
       TsmKUserDto find(String reference);
 
+//      TsmKUserReducedDto find(Integer id);
+//
+//      TsmKUserReducedDto find(String reference);
+
       List<TsmKUserDto> save(List<TsmKUserDto> dto);
 
       List<TsmKUserDto> remove(List<TsmKUserDto> dto);
@@ -35,9 +41,23 @@ public interface TsmKUserService {
 
       Page<TsmKUserDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
+      Page<TsmKUserDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+
       Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, Integer page, Integer size);
 
       Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+
+//      List<TsmKUserReducedDto> findByIdInOrderByIdDesc(Set<Integer> set);
+//
+//      List<TsmKUserReducedDto> findByReferenceInOrderByIdDesc(Set<String> set);
+//
+//      Page<TsmKUserReducedDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+//
+//      Page<TsmKUserReducedDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+//
+//      Page<TsmKUserReducedDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, Integer page, Integer size);
+//
+//      Page<TsmKUserReducedDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
       List<TsmKUserDto> map(List<TsmKUserEntity> source);
 
@@ -46,5 +66,13 @@ public interface TsmKUserService {
       List<TsmKUserEntity> mapReversed(List<TsmKUserDto> source);
 
       Page<TsmKUserEntity> mapReversed(Page<TsmKUserDto> source);
+
+      TsmKUserReducedDto reduce(TsmKUserDto tsmKUserDto);
+
+      List<TsmKUserReducedDto> reduce(List<TsmKUserDto> source);
+
+      Page<TsmKUserReducedDto> reduce(Page<TsmKUserDto> source);
+
+
 
 }

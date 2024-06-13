@@ -1,7 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantStoreDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEntity;
 import org.springframework.data.domain.Page;
 
 import java.text.ParseException;
@@ -39,12 +39,12 @@ public interface TsmKMerchantStoreService {
 
       Page<TsmKMerchantStoreDto> findByExampleOrderByIdDesc(TsmKMerchantStoreDto tsmKMerchantStoreDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKMerchantStoreDto> map(List<TsmKMerchantStoreEntity> source);
+      List<TsmKMerchantStoreDto> map(List<TsmKStoreEntity> source);
 
-      Page<TsmKMerchantStoreDto> map(Page<TsmKMerchantStoreEntity> source);
+      Page<TsmKMerchantStoreDto> map(Page<TsmKStoreEntity> source);
 
-      List<TsmKMerchantStoreEntity> mapReversed(List<TsmKMerchantStoreDto> source);
+      List<TsmKStoreEntity> mapReversed(List<TsmKMerchantStoreDto> source);
 
-      Page<TsmKMerchantStoreEntity> mapReversed(Page<TsmKMerchantStoreDto> source);
+      Page<TsmKStoreEntity> mapReversed(Page<TsmKMerchantStoreDto> source);
 
 }

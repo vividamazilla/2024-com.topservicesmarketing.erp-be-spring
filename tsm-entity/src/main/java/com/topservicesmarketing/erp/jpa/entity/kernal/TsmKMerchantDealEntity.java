@@ -13,7 +13,7 @@ public class TsmKMerchantDealEntity {
 
     private Integer id;
     private String reference;
-    private Integer merchant;
+    private TsmKMerchantEntity merchant;
     private String name;
     private String deal;
     private Date activeFrom;
@@ -22,7 +22,7 @@ public class TsmKMerchantDealEntity {
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -43,13 +43,13 @@ public class TsmKMerchantDealEntity {
         this.reference = reference;
     }
 
-    @Basic
-    @Column(name = "merchant")
-    public Integer getMerchant() {
+    @OneToOne
+    @JoinColumn(name = "merchant")
+    public TsmKMerchantEntity getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantEntity merchant) {
         this.merchant = merchant;
     }
 

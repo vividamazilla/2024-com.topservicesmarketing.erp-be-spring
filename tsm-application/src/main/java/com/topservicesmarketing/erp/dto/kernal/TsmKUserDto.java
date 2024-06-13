@@ -18,18 +18,20 @@ public class TsmKUserDto {
     private String identifier;
     private String password;
     private TsmKUserEntity.Identity identity;
-    private Integer merchant;
+    private TsmKClientDto client;
     private String name;
     private String email;
-    private String mobile;
+    private String contact;
+    private Long employedSince;
     private String locale;
     private Integer avatar;
     private Integer activated;
+    private String altText;
     private Integer active;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -70,12 +72,12 @@ public class TsmKUserDto {
         this.identity = identity;
     }
 
-    public Integer getMerchant() {
-        return merchant;
+    public TsmKClientDto getClient() {
+        return client;
     }
 
-    public void setMerchant(Integer merchant) {
-        this.merchant = merchant;
+    public void setClient(TsmKClientDto client) {
+        this.client = client;
     }
 
     public String getName() {
@@ -94,12 +96,20 @@ public class TsmKUserDto {
         this.email = email;
     }
 
-    public String getMobile() {
-        return mobile;
+    public String getContact() {
+        return contact;
     }
 
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
+    public Long getEmployedSince() {
+        return employedSince;
+    }
+
+    public void setEmployedSince(Long employedSince) {
+        this.employedSince = employedSince;
     }
 
     public String getLocale() {
@@ -124,6 +134,14 @@ public class TsmKUserDto {
 
     public void setActivated(Integer activated) {
         this.activated = activated;
+    }
+
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     public Integer getActive() {

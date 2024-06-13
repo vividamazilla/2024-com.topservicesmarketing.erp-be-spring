@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLRegionDto;
+
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Time;
@@ -14,21 +16,22 @@ public class TsmKCampaignDto {
     private Integer id;
     private String reference;
     private String name;
-    private Integer productVendor;
-    private Integer product;
+    private TsmKProductDto product;
+    private TsmKClientDto client;
+    private TsmKClientDto clientAgent;
     private Date activeFrom;
     private Date activeTil;
-    private Integer merchant;
-    private Integer merchantStoreGrade;
+    private TsmKMerchantDto merchant;
     private Integer targetStores;
     private Integer targetSalesVol;
     private BigDecimal targetSalesValue;
-    private Integer targetRegion;
+    private TsmLRegionDto targetRegion;
+    private String altText;
     private Integer active;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -53,20 +56,28 @@ public class TsmKCampaignDto {
         this.name = name;
     }
 
-    public Integer getProductVendor() {
-        return productVendor;
-    }
-
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
-    }
-
-    public Integer getProduct() {
+    public TsmKProductDto getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductDto product) {
         this.product = product;
+    }
+
+    public TsmKClientDto getClient() {
+        return client;
+    }
+
+    public void setClient(TsmKClientDto client) {
+        this.client = client;
+    }
+
+    public TsmKClientDto getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientDto clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     public Date getActiveFrom() {
@@ -85,20 +96,12 @@ public class TsmKCampaignDto {
         this.activeTil = activeTil;
     }
 
-    public Integer getMerchant() {
+    public TsmKMerchantDto getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(Integer merchant) {
+    public void setMerchant(TsmKMerchantDto merchant) {
         this.merchant = merchant;
-    }
-
-    public Integer getMerchantStoreGrade() {
-        return merchantStoreGrade;
-    }
-
-    public void setMerchantStoreGrade(Integer merchantStoreGrade) {
-        this.merchantStoreGrade = merchantStoreGrade;
     }
 
     public Integer getTargetStores() {
@@ -125,12 +128,20 @@ public class TsmKCampaignDto {
         this.targetSalesValue = targetSalesValue;
     }
 
-    public Integer getTargetRegion() {
+    public TsmLRegionDto getTargetRegion() {
         return targetRegion;
     }
 
-    public void setTargetRegion(Integer targetRegion) {
+    public void setTargetRegion(TsmLRegionDto targetRegion) {
         this.targetRegion = targetRegion;
+    }
+
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     public Integer getActive() {

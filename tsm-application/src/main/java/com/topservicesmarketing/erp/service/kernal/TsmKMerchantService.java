@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKUserDto;
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLMerchantGradeDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
 import org.springframework.data.domain.Page;
 
@@ -9,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:08:40.
+ * Created by Tree.Yip on 11/06/2024 08:46:18.
  */
 public interface TsmKMerchantService {
 
@@ -34,6 +36,12 @@ public interface TsmKMerchantService {
       List<TsmKMerchantDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
       Page<TsmKMerchantDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKMerchantDto> findBySalesReferrerActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesReferrer, Integer active, Integer page, Integer size);
+
+      Page<TsmKMerchantDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size);
+
+      Page<TsmKMerchantDto> findByMerchantGradeActivePurgedIsNullOrderByIdDesc(TsmLMerchantGradeDto merchantGrade, Integer active, Integer page, Integer size);
 
       Page<TsmKMerchantDto> findByExampleOrderByIdDesc(TsmKMerchantDto tsmKMerchantDto, Integer page, Integer size);
 

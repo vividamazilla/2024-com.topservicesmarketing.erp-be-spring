@@ -1,7 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantStorePhotoDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStorePhotoEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreZonePhotoEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKMerchantStorePhotoRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKMerchantStorePhotoService;
@@ -27,7 +27,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
     @Override
     public TsmKMerchantStorePhotoDto save(TsmKMerchantStorePhotoDto dto) {
         ModelMapper mapper = new ModelMapper();
-        TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
         mapper.map(dto, entity);
         mapper.map(repository.save(entity), dto);
         return dto;
@@ -35,7 +35,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public TsmKMerchantStorePhotoDto remove(Integer id) {
-        Optional<TsmKMerchantStorePhotoEntity> entity = repository.findById(id);
+        Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
             entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
             TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
@@ -47,7 +47,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public TsmKMerchantStorePhotoDto remove(String reference) {
-        TsmKMerchantStorePhotoEntity entity = repository.findByReference(reference);
+        TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
         ModelMapper mapper = new ModelMapper();
         TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
@@ -57,7 +57,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public TsmKMerchantStorePhotoDto remove(TsmKMerchantStorePhotoDto dto) {
-        TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
         ModelMapper mapper = new ModelMapper();
         mapper.map(dto, entity);
         entity.setPurged(new Timestamp(System.currentTimeMillis()));
@@ -67,7 +67,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public TsmKMerchantStorePhotoDto find(String reference) {
-        TsmKMerchantStorePhotoEntity entity = repository.findByReference(reference);
+        TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
         if (entity != null) {
             TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
             new ModelMapper().map(entity, dto);
@@ -78,7 +78,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public TsmKMerchantStorePhotoDto find(Integer id) {
-        Optional<TsmKMerchantStorePhotoEntity> entity = repository.findById(id);
+        Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
         if (entity.orElse(null) != null) {
             TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
             new ModelMapper().map(entity.get(), dto);
@@ -89,7 +89,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
     @Override
     public List<TsmKMerchantStorePhotoDto> save(List<TsmKMerchantStorePhotoDto> dto) {
-        List<TsmKMerchantStorePhotoEntity> entity = mapReversed(dto);
+        List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
     }
 
@@ -98,7 +98,7 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
         for (TsmKMerchantStorePhotoDto i:dto) {
             i.setPurged(System.currentTimeMillis());
         }
-        List<TsmKMerchantStorePhotoEntity> entity = mapReversed(dto);
+        List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
     }
 
@@ -119,14 +119,14 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
 
       @Override
     public Page<TsmKMerchantStorePhotoDto> findByExampleOrderByIdDesc(TsmKMerchantStorePhotoDto tsmKMerchantStorePhotoDto, Integer page, Integer size) {
-        TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
         new ModelMapper().map(tsmKMerchantStorePhotoDto, entity);
         return map(repository.findAllByOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @Override
     public Page<TsmKMerchantStorePhotoDto> findByExampleOrderByIdDesc(TsmKMerchantStorePhotoDto tsmKMerchantStorePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException {
-        TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
         new ModelMapper().map(tsmKMerchantStorePhotoDto, entity);
         if (dateFrom == null) dateFrom = "1970-01-01";
         if (dateTo == null) dateTo = "2099-12-31";
@@ -136,10 +136,10 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
     }
 
     @Override
-    public List<TsmKMerchantStorePhotoDto> map(List<TsmKMerchantStorePhotoEntity> source) {
+    public List<TsmKMerchantStorePhotoDto> map(List<TsmKStoreZonePhotoEntity> source) {
         ModelMapper mapper = new ModelMapper();
         ArrayList<TsmKMerchantStorePhotoDto> rtn = new ArrayList<>();
-        for (TsmKMerchantStorePhotoEntity entity: source) {
+        for (TsmKStoreZonePhotoEntity entity: source) {
             TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
             mapper.map(entity, dto);
             rtn.add(dto);
@@ -148,10 +148,10 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
     }
 
     @Override
-    public Page<TsmKMerchantStorePhotoDto> map(Page<TsmKMerchantStorePhotoEntity> source) {
+    public Page<TsmKMerchantStorePhotoDto> map(Page<TsmKStoreZonePhotoEntity> source) {
         ModelMapper mapper = new ModelMapper();
         ArrayList<TsmKMerchantStorePhotoDto> rtn = new ArrayList<>();
-        for (TsmKMerchantStorePhotoEntity entity: source) {
+        for (TsmKStoreZonePhotoEntity entity: source) {
             TsmKMerchantStorePhotoDto dto = new TsmKMerchantStorePhotoDto();
             mapper.map(entity, dto);
             rtn.add(dto);
@@ -160,11 +160,11 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
     }
 
     @Override
-    public List<TsmKMerchantStorePhotoEntity> mapReversed(List<TsmKMerchantStorePhotoDto> source) {
+    public List<TsmKStoreZonePhotoEntity> mapReversed(List<TsmKMerchantStorePhotoDto> source) {
         ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKMerchantStorePhotoEntity> rtn = new ArrayList<>();
+        ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
         for (TsmKMerchantStorePhotoDto dto: source) {
-            TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+            TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
             mapper.map(dto, entity);
             rtn.add(entity);
         }
@@ -172,11 +172,11 @@ public class TsmKMerchantStorePhotoServiceImpl implements TsmKMerchantStorePhoto
     }
 
     @Override
-    public Page<TsmKMerchantStorePhotoEntity> mapReversed(Page<TsmKMerchantStorePhotoDto> source) {
+    public Page<TsmKStoreZonePhotoEntity> mapReversed(Page<TsmKMerchantStorePhotoDto> source) {
         ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKMerchantStorePhotoEntity> rtn = new ArrayList<>();
+        ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
         for (TsmKMerchantStorePhotoDto dto: source) {
-            TsmKMerchantStorePhotoEntity entity = new TsmKMerchantStorePhotoEntity();
+            TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
             mapper.map(dto, entity);
             rtn.add(entity);
         }

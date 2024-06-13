@@ -12,13 +12,22 @@ import java.util.Objects;
 @Table(name = "tsm_kStaffAttendance")
 public class TsmKStaffAttendanceEntity {
 
+    public enum ClockType {
+        CLOCK_IN , CLOCK_OUT ;
+    }
+
     public enum GeoSystem {
-         GOOGLE , BAIDU , AUTONAVI ;
+        GOOGLE , BAIDU , AUTONAVI ;
     }
 
     private Integer id;
     private String reference;
-    private Integer user;
+    private TsmKUserEntity user;
+    private TsmKStaffRosterEntity staffRoster;
+    private TsmKCampaignEntity campaign;
+    private TsmKCampaignZoneEntity campaignZone;
+    private Timestamp clock;
+    private ClockType clockType;
     private BigDecimal geoLatitude;
     private BigDecimal geoLongitude;
     private GeoSystem geoSystem;
@@ -27,7 +36,7 @@ public class TsmKStaffAttendanceEntity {
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -48,14 +57,64 @@ public class TsmKStaffAttendanceEntity {
         this.reference = reference;
     }
 
-    @Basic
-    @Column(name = "user")
-    public Integer getUser() {
+    @OneToOne
+    @JoinColumn(name = "user")
+    public TsmKUserEntity getUser() {
         return user;
     }
 
-    public void setUser(Integer user) {
+    public void setUser(TsmKUserEntity user) {
         this.user = user;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "staff_roster")
+    public TsmKStaffRosterEntity getStaffRoster() {
+        return staffRoster;
+    }
+
+    public void setStaffRoster(TsmKStaffRosterEntity staffRoster) {
+        this.staffRoster = staffRoster;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "campaign")
+    public TsmKCampaignEntity getCampaign() {
+        return campaign;
+    }
+
+    public void setCampaign(TsmKCampaignEntity campaign) {
+        this.campaign = campaign;
+    }
+
+    @OneToOne
+    @JoinColumn(name = "campaign_zone")
+    public TsmKCampaignZoneEntity getCampaignZone() {
+        return campaignZone;
+    }
+
+    public void setCampaignZone(TsmKCampaignZoneEntity campaignZone) {
+        this.campaignZone = campaignZone;
+    }
+
+    @Basic
+    @Column(name = "clock")
+    public Timestamp getClock() {
+        return clock;
+    }
+
+    public void setClock(Timestamp clock) {
+        this.clock = clock;
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "clock_type", columnDefinition = "enum('CLOCK_IN','CLOCK_OUT')")
+    public ClockType getClockType() {
+        return clockType;
+    }
+
+    public void setClockType(ClockType clockType) {
+        this.clockType = clockType;
     }
 
     @Basic
@@ -147,6 +206,11 @@ public class TsmKStaffAttendanceEntity {
                 Objects.equals(id, that.id) &&
                 Objects.equals(reference, that.reference) &&
                 Objects.equals(user, that.user) &&
+                Objects.equals(staffRoster, that.staffRoster) &&
+                Objects.equals(campaign, that.campaign) &&
+                Objects.equals(campaignZone, that.campaignZone) &&
+                Objects.equals(clock, that.clock) &&
+                clockType == that.clockType &&
                 Objects.equals(geoLatitude, that.geoLatitude) &&
                 Objects.equals(geoLongitude, that.geoLongitude) &&
                 geoSystem == that.geoSystem &&
@@ -156,10 +220,10 @@ public class TsmKStaffAttendanceEntity {
                 Objects.equals(revised, that.revised) &&
                 Objects.equals(purged, that.purged) &&
                 true;
-    }
+}
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, user, geoLatitude, geoLongitude, geoSystem, photo, active, made, revised, purged);
+        return Objects.hash(id, reference, user, staffRoster, campaign, campaignZone, clock, clockType, geoLatitude, geoLongitude, geoSystem, photo, active, made, revised, purged);
     }
 }

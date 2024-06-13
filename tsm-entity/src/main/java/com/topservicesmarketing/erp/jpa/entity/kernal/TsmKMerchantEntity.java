@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLMerchantGradeEntity;
+
 import javax.persistence.*;
 import java.sql.*;
 import java.util.Objects;
@@ -14,15 +16,15 @@ public class TsmKMerchantEntity {
     private Integer id;
     private String reference;
     private String name;
-    private Integer salesReferrer;
-    private Integer salesFollowUp;
+    private TsmKUserEntity salesReferrer;
+    private TsmKUserEntity salesFollowUp;
     private String profile;
-    private Integer merchantGrade;
+    private TsmLMerchantGradeEntity merchantGrade;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
-    
+
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
@@ -53,23 +55,23 @@ public class TsmKMerchantEntity {
         this.name = name;
     }
 
-    @Basic
-    @Column(name = "sales_referrer")
-    public Integer getSalesReferrer() {
+    @OneToOne
+    @JoinColumn(name = "sales_referrer")
+    public TsmKUserEntity getSalesReferrer() {
         return salesReferrer;
     }
 
-    public void setSalesReferrer(Integer salesReferrer) {
+    public void setSalesReferrer(TsmKUserEntity salesReferrer) {
         this.salesReferrer = salesReferrer;
     }
 
-    @Basic
-    @Column(name = "sales_follow_up")
-    public Integer getSalesFollowUp() {
+    @OneToOne
+    @JoinColumn(name = "sales_follow_up")
+    public TsmKUserEntity getSalesFollowUp() {
         return salesFollowUp;
     }
 
-    public void setSalesFollowUp(Integer salesFollowUp) {
+    public void setSalesFollowUp(TsmKUserEntity salesFollowUp) {
         this.salesFollowUp = salesFollowUp;
     }
 
@@ -83,13 +85,13 @@ public class TsmKMerchantEntity {
         this.profile = profile;
     }
 
-    @Basic
-    @Column(name = "merchant_grade")
-    public Integer getMerchantGrade() {
+    @OneToOne
+    @JoinColumn(name = "merchant_grade")
+    public TsmLMerchantGradeEntity getMerchantGrade() {
         return merchantGrade;
     }
 
-    public void setMerchantGrade(Integer merchantGrade) {
+    public void setMerchantGrade(TsmLMerchantGradeEntity merchantGrade) {
         this.merchantGrade = merchantGrade;
     }
 
@@ -140,17 +142,17 @@ public class TsmKMerchantEntity {
         TsmKMerchantEntity that = (TsmKMerchantEntity) o;
         return
                 Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(salesReferrer, that.salesReferrer) &&
-                Objects.equals(salesFollowUp, that.salesFollowUp) &&
-                Objects.equals(profile, that.profile) &&
-                Objects.equals(merchantGrade, that.merchantGrade) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+                        Objects.equals(reference, that.reference) &&
+                        Objects.equals(name, that.name) &&
+                        Objects.equals(salesReferrer, that.salesReferrer) &&
+                        Objects.equals(salesFollowUp, that.salesFollowUp) &&
+                        Objects.equals(profile, that.profile) &&
+                        Objects.equals(merchantGrade, that.merchantGrade) &&
+                        Objects.equals(active, that.active) &&
+                        Objects.equals(made, that.made) &&
+                        Objects.equals(revised, that.revised) &&
+                        Objects.equals(purged, that.purged) &&
+                        true;
     }
 
     @Override

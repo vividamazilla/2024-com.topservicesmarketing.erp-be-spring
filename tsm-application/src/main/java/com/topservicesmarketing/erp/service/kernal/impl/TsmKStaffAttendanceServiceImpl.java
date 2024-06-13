@@ -1,7 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendanceDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
+
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.jpa.entity.kernal.*;
 import com.topservicesmarketing.erp.repository.kernal.TsmKStaffAttendanceRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
 import com.topservicesmarketing.erp.service.kernal.TsmKStaffAttendanceService;
@@ -13,10 +14,13 @@ import org.springframework.stereotype.Service;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:09:18.
+ * Created by Tree.Yip on 11/06/2024 08:45:59.
  */
 @Service
 public class TsmKStaffAttendanceServiceImpl implements TsmKStaffAttendanceService {
@@ -119,6 +123,34 @@ public class TsmKStaffAttendanceServiceImpl implements TsmKStaffAttendanceServic
     @Override
     public Page<TsmKStaffAttendanceDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKStaffAttendanceDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size) {
+        TsmKUserEntity entity = new TsmKUserEntity();
+        new ModelMapper().map(user, entity);
+        return map(repository.findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKStaffAttendanceDto> findByStaffRosterActivePurgedIsNullOrderByIdDesc(TsmKStaffRosterDto staffRoster, Integer active, Integer page, Integer size) {
+        TsmKStaffRosterEntity entity = new TsmKStaffRosterEntity();
+        new ModelMapper().map(staffRoster, entity);
+        return map(repository.findAllByStaffRosterEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKStaffAttendanceDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size) {
+        TsmKCampaignEntity entity = new TsmKCampaignEntity();
+        new ModelMapper().map(campaign, entity);
+        return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    }
+
+      @Override
+    public Page<TsmKStaffAttendanceDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size) {
+        TsmKCampaignZoneEntity entity = new TsmKCampaignZoneEntity();
+        new ModelMapper().map(campaignZone, entity);
+        return map(repository.findAllByCampaignZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
       @Override

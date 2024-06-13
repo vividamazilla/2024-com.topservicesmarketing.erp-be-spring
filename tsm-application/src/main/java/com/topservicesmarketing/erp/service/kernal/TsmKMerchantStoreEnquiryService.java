@@ -1,7 +1,7 @@
 package com.topservicesmarketing.erp.service.kernal;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKMerchantStoreEnquiryDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantStoreEnquiryEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStoreEnquiryEntity;
 import org.springframework.data.domain.Page;
 
 import java.text.ParseException;
@@ -39,12 +39,12 @@ public interface TsmKMerchantStoreEnquiryService {
 
       Page<TsmKMerchantStoreEnquiryDto> findByExampleOrderByIdDesc(TsmKMerchantStoreEnquiryDto tsmKMerchantStoreEnquiryDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKMerchantStoreEnquiryDto> map(List<TsmKMerchantStoreEnquiryEntity> source);
+      List<TsmKMerchantStoreEnquiryDto> map(List<TsmKStoreEnquiryEntity> source);
 
-      Page<TsmKMerchantStoreEnquiryDto> map(Page<TsmKMerchantStoreEnquiryEntity> source);
+      Page<TsmKMerchantStoreEnquiryDto> map(Page<TsmKStoreEnquiryEntity> source);
 
-      List<TsmKMerchantStoreEnquiryEntity> mapReversed(List<TsmKMerchantStoreEnquiryDto> source);
+      List<TsmKStoreEnquiryEntity> mapReversed(List<TsmKMerchantStoreEnquiryDto> source);
 
-      Page<TsmKMerchantStoreEnquiryEntity> mapReversed(Page<TsmKMerchantStoreEnquiryDto> source);
+      Page<TsmKStoreEnquiryEntity> mapReversed(Page<TsmKMerchantStoreEnquiryDto> source);
 
 }

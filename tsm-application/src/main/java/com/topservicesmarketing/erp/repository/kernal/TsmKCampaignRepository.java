@@ -1,6 +1,10 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKMerchantEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLRegionEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,6 +25,16 @@ public interface TsmKCampaignRepository extends TsmXJpaRangeRepository<TsmKCampa
     List<TsmKCampaignEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     Page<TsmKCampaignEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+
+    Page<TsmKCampaignEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity client, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignEntity> findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity clientAgent, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
+
+    Page<TsmKCampaignEntity> findAllByTargetRegionEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLRegionEntity targetRegion, Integer active, Pageable pageable);
 
     Page<TsmKCampaignEntity> findAllByOrderByIdDesc(Example<TsmKCampaignEntity> example, Pageable pageable);
 

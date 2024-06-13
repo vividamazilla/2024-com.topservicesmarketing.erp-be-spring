@@ -1,5 +1,6 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLProductTypeDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 
 import java.math.BigDecimal;
@@ -18,8 +19,9 @@ public class TsmKProductDto {
     private String name;
     private String information;
     private String photo;
-    private Integer productType;
-    private Integer productVendor;
+    private TsmLProductTypeDto productType;
+    private TsmKClientDto client;
+    private TsmKClientDto clientAgent;
     private String barCode;
     private String sku;
     private BigDecimal price;
@@ -33,11 +35,12 @@ public class TsmKProductDto {
     private Integer analyticsDetails;
     private Integer analyticsPurchaseAdd;
     private Integer analyticsPurchaseRemove;
+    private Integer readonly;
     private Integer active;
     private Long made;
     private Long revised;
     private Long purged;
-    
+
     public Integer getId() {
         return id;
     }
@@ -78,20 +81,28 @@ public class TsmKProductDto {
         this.photo = photo;
     }
 
-    public Integer getProductType() {
+    public TsmLProductTypeDto getProductType() {
         return productType;
     }
 
-    public void setProductType(Integer productType) {
+    public void setProductType(TsmLProductTypeDto productType) {
         this.productType = productType;
     }
 
-    public Integer getProductVendor() {
-        return productVendor;
+    public TsmKClientDto getClient() {
+        return client;
     }
 
-    public void setProductVendor(Integer productVendor) {
-        this.productVendor = productVendor;
+    public void setClient(TsmKClientDto client) {
+        this.client = client;
+    }
+
+    public TsmKClientDto getClientAgent() {
+        return clientAgent;
+    }
+
+    public void setClientAgent(TsmKClientDto clientAgent) {
+        this.clientAgent = clientAgent;
     }
 
     public String getBarCode() {
@@ -196,6 +207,14 @@ public class TsmKProductDto {
 
     public void setAnalyticsPurchaseRemove(Integer analyticsPurchaseRemove) {
         this.analyticsPurchaseRemove = analyticsPurchaseRemove;
+    }
+
+    public Integer getReadonly() {
+        return readonly;
+    }
+
+    public void setReadonly(Integer readonly) {
+        this.readonly = readonly;
     }
 
     public Integer getActive() {
