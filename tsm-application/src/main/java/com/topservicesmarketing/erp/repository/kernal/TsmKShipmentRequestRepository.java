@@ -22,21 +22,21 @@ public interface TsmKShipmentRequestRepository extends TsmXJpaRangeRepository<Ts
 
     List<TsmKShipmentRequestEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-//    Page<TsmKShipmentRequestEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByPaymentStatusEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLPaymentStatusEntity paymentStatus, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequestEntity> findAllByDeliverStatusEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLDeliverStatusEntity deliverStatus, Integer active, Pageable pageable);
+    Page<TsmKShipmentRequestEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByUserEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByCampaignEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByMerchantEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByStoreEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByPaymentStatusEqualsAndPurgedIsNullOrderByIdDesc(TsmLPaymentStatusEntity paymentStatus, Pageable pageable);
+
+    Page<TsmKShipmentRequestEntity> findAllByDeliverStatusEqualsAndPurgedIsNullOrderByIdDesc(TsmLDeliverStatusEntity deliverStatus, Pageable pageable);
 
     Page<TsmKShipmentRequestEntity> findAllByOrderByIdDesc(Example<TsmKShipmentRequestEntity> example, Pageable pageable);
 

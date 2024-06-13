@@ -123,33 +123,33 @@ public class TsmKShipmentRequstLineServiceImpl implements TsmKShipmentRequstLine
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
-//    @Override
-//    public Page<TsmKShipmentRequstLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
-//        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
-//    }
-//
-//      @Override
-//    public Page<TsmKShipmentRequstLineDto> findByShipmentRequestActivePurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer active, Integer page, Integer size) {
-//        TsmKShipmentRequestEntity entity = new TsmKShipmentRequestEntity();
-//        new ModelMapper().map(shipmentRequest, entity);
-//        return map(repository.findAllByShipmentRequestEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//      @Override
-//    public Page<TsmKShipmentRequstLineDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
-//        TsmKProductEntity entity = new TsmKProductEntity();
-//        new ModelMapper().map(product, entity);
-//        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//      @Override
-//    public Page<TsmKShipmentRequstLineDto> findByProductTypeActivePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer active, Integer page, Integer size) {
-//        TsmLProductTypeEntity entity = new TsmLProductTypeEntity();
-//        new ModelMapper().map(productType, entity);
-//        return map(repository.findAllByProductTypeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
+    @Override
+    public Page<TsmKShipmentRequstLineDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
+        return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
+    }
 
-      @Override
+    @Override
+    public Page<TsmKShipmentRequstLineDto> findByShipmentRequestPurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer page, Integer size) {
+        TsmKShipmentRequestEntity entity = new TsmKShipmentRequestEntity();
+        new ModelMapper().map(shipmentRequest, entity);
+        return map(repository.findAllByShipmentRequestEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentRequstLineDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size) {
+        TsmKProductEntity entity = new TsmKProductEntity();
+        new ModelMapper().map(product, entity);
+        return map(repository.findAllByProductEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentRequstLineDto> findByProductTypePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer page, Integer size) {
+        TsmLProductTypeEntity entity = new TsmLProductTypeEntity();
+        new ModelMapper().map(productType, entity);
+        return map(repository.findAllByProductTypeEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
     public Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, Integer page, Integer size) {
         TsmKShipmentRequstLineEntity entity = new TsmKShipmentRequstLineEntity();
         new ModelMapper().map(tsmKShipmentRequstLineDto, entity);

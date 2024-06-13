@@ -33,19 +33,19 @@ public interface TsmKShipmentPlanService {
 
       List<TsmKShipmentPlanDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-//      Page<TsmKShipmentPlanDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto user, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentPlanDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+      Page<TsmKShipmentPlanDto> findByPurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByUserPurgedIsNullOrderByIdDesc(TsmKCampaignDto user, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByCampaignPurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByMerchantPurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByStorePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size);
+
+      Page<TsmKShipmentPlanDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size);
 
       Page<TsmKShipmentPlanDto> findByExampleOrderByIdDesc(TsmKShipmentPlanDto tsmKShipmentPlanDto, Integer page, Integer size);
 

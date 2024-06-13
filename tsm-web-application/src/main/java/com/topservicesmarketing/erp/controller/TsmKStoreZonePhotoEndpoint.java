@@ -95,30 +95,30 @@ public class TsmKStoreZonePhotoEndpoint {
           throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
       }
 
-//      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKStoreZonePhoto list")
-//      public Page<TsmKStoreZonePhotoDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
-//          Page<TsmKStoreZonePhotoDto> dtoPage = tsmKStoreZonePhotoService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKStoreZonePhoto list")
+      public Page<TsmKStoreZonePhotoDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
+          Page<TsmKStoreZonePhotoDto> dtoPage = tsmKStoreZonePhotoService.findByPurgedIsNullOrderByIdDesc(page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/storeZone/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKStoreZonePhoto list")
-//      public Page<TsmKStoreZonePhotoDto> fetchStoreZone(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreZoneDto storeZone) {
-//          if (storeZone.getId() != null) {
-//              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getId());
-//              if (that != null) {
-//                  storeZone = that;
-//              }
-//          } else if (storeZone.getReference() != null) {
-//              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getReference());
-//              if (that != null) {
-//                  storeZone = that;
-//              }
-//          }
-//          Page<TsmKStoreZonePhotoDto> dtoPage = tsmKStoreZonePhotoService.findByStoreZoneActivePurgedIsNullOrderByIdDesc(storeZone, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/storeZone/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKStoreZonePhoto list")
+      public Page<TsmKStoreZonePhotoDto> fetchStoreZone(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreZoneDto storeZone) {
+          if (storeZone.getId() != null) {
+              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getId());
+              if (that != null) {
+                  storeZone = that;
+              }
+          } else if (storeZone.getReference() != null) {
+              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getReference());
+              if (that != null) {
+                  storeZone = that;
+              }
+          }
+          Page<TsmKStoreZonePhotoDto> dtoPage = tsmKStoreZonePhotoService.findByStoreZonePurgedIsNullOrderByIdDesc(storeZone, page, size);
+          return dtoPage;
+      }
 
       @RequestMapping(value = "/search/example/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKStoreZonePhoto list")

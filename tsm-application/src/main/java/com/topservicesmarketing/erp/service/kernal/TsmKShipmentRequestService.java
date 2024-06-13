@@ -34,21 +34,21 @@ public interface TsmKShipmentRequestService {
 
       List<TsmKShipmentRequestDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-//      Page<TsmKShipmentRequestDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByPaymentStatusActivePurgedIsNullOrderByIdDesc(TsmLPaymentStatusDto paymentStatus, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequestDto> findByDeliverStatusActivePurgedIsNullOrderByIdDesc(TsmLDeliverStatusDto deliverStatus, Integer active, Integer page, Integer size);
+      Page<TsmKShipmentRequestDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByUserPurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByCampaignPurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByMerchantPurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByStorePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByPaymentStatusPurgedIsNullOrderByIdDesc(TsmLPaymentStatusDto paymentStatus, Integer page, Integer size);
+
+      Page<TsmKShipmentRequestDto> findByDeliverStatusPurgedIsNullOrderByIdDesc(TsmLDeliverStatusDto deliverStatus, Integer page, Integer size);
 
       Page<TsmKShipmentRequestDto> findByExampleOrderByIdDesc(TsmKShipmentRequestDto tsmKShipmentRequestDto, Integer page, Integer size);
 

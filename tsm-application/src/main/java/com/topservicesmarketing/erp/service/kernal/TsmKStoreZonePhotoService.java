@@ -35,9 +35,9 @@ public interface TsmKStoreZonePhotoService {
 
       List<TsmKStoreZonePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-//      Page<TsmKStoreZonePhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
-//
-//      Page<TsmKStoreZonePhotoDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
+      Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+
+      Page<TsmKStoreZonePhotoDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size);
 
       Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, Integer page, Integer size);
 

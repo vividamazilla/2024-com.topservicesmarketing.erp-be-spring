@@ -21,19 +21,19 @@ public interface TsmKShipmentPlanRepository extends TsmXJpaRangeRepository<TsmKS
 
     List<TsmKShipmentPlanEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-//    Page<TsmKShipmentPlanEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity user, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentPlanEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
+    Page<TsmKShipmentPlanEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByUserEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity user, Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByCampaignEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByMerchantEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByStoreEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Pageable pageable);
+
+    Page<TsmKShipmentPlanEntity> findAllByProductEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Pageable pageable);
 
     Page<TsmKShipmentPlanEntity> findAllByOrderByIdDesc(Example<TsmKShipmentPlanEntity> example, Pageable pageable);
 

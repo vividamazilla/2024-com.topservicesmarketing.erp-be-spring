@@ -105,120 +105,120 @@ public class TsmKShipmentPlanEndpoint {
           throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
       }
 
-//      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByPurgedIsNullOrderByIdDesc(1, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/user/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchUser(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto user) {
-//          if (user.getId() != null) {
-//              TsmKCampaignDto that = tsmKCampaignService.find(user.getId());
-//              if (that != null) {
-//                  user = that;
-//              }
-//          } else if (user.getReference() != null) {
-//              TsmKCampaignDto that = tsmKCampaignService.find(user.getReference());
-//              if (that != null) {
-//                  user = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByUserActivePurgedIsNullOrderByIdDesc(user, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/user/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchUser(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto user) {
+          if (user.getId() != null) {
+              TsmKCampaignDto that = tsmKCampaignService.find(user.getId());
+              if (that != null) {
+                  user = that;
+              }
+          } else if (user.getReference() != null) {
+              TsmKCampaignDto that = tsmKCampaignService.find(user.getReference());
+              if (that != null) {
+                  user = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByUserPurgedIsNullOrderByIdDesc(user, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/campaign/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto campaign) {
-//          if (campaign.getId() != null) {
-//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
-//              if (that != null) {
-//                  campaign = that;
-//              }
-//          } else if (campaign.getReference() != null) {
-//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
-//              if (that != null) {
-//                  campaign = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByCampaignActivePurgedIsNullOrderByIdDesc(campaign, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/campaign/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto campaign) {
+          if (campaign.getId() != null) {
+              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
+              if (that != null) {
+                  campaign = that;
+              }
+          } else if (campaign.getReference() != null) {
+              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
+              if (that != null) {
+                  campaign = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByCampaignPurgedIsNullOrderByIdDesc(campaign, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/merchant/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchMerchant(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKMerchantDto merchant) {
-//          if (merchant.getId() != null) {
-//              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getId());
-//              if (that != null) {
-//                  merchant = that;
-//              }
-//          } else if (merchant.getReference() != null) {
-//              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getReference());
-//              if (that != null) {
-//                  merchant = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByMerchantActivePurgedIsNullOrderByIdDesc(merchant, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/merchant/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchMerchant(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKMerchantDto merchant) {
+          if (merchant.getId() != null) {
+              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getId());
+              if (that != null) {
+                  merchant = that;
+              }
+          } else if (merchant.getReference() != null) {
+              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getReference());
+              if (that != null) {
+                  merchant = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByMerchantPurgedIsNullOrderByIdDesc(merchant, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/store/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchStore(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreDto store) {
-//          if (store.getId() != null) {
-//              TsmKStoreDto that = tsmKStoreService.find(store.getId());
-//              if (that != null) {
-//                  store = that;
-//              }
-//          } else if (store.getReference() != null) {
-//              TsmKStoreDto that = tsmKStoreService.find(store.getReference());
-//              if (that != null) {
-//                  store = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByStoreActivePurgedIsNullOrderByIdDesc(store, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/store/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchStore(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreDto store) {
+          if (store.getId() != null) {
+              TsmKStoreDto that = tsmKStoreService.find(store.getId());
+              if (that != null) {
+                  store = that;
+              }
+          } else if (store.getReference() != null) {
+              TsmKStoreDto that = tsmKStoreService.find(store.getReference());
+              if (that != null) {
+                  store = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByStorePurgedIsNullOrderByIdDesc(store, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/storeZone/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchStoreZone(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreZoneDto storeZone) {
-//          if (storeZone.getId() != null) {
-//              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getId());
-//              if (that != null) {
-//                  storeZone = that;
-//              }
-//          } else if (storeZone.getReference() != null) {
-//              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getReference());
-//              if (that != null) {
-//                  storeZone = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByStoreZoneActivePurgedIsNullOrderByIdDesc(storeZone, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/storeZone/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchStoreZone(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreZoneDto storeZone) {
+          if (storeZone.getId() != null) {
+              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getId());
+              if (that != null) {
+                  storeZone = that;
+              }
+          } else if (storeZone.getReference() != null) {
+              TsmKStoreZoneDto that = tsmKStoreZoneService.find(storeZone.getReference());
+              if (that != null) {
+                  storeZone = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByStoreZonePurgedIsNullOrderByIdDesc(storeZone, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentPlan list")
-//      public Page<TsmKShipmentPlanDto> fetchProduct(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKProductDto product) {
-//          if (product.getId() != null) {
-//              TsmKProductDto that = tsmKProductService.find(product.getId());
-//              if (that != null) {
-//                  product = that;
-//              }
-//          } else if (product.getReference() != null) {
-//              TsmKProductDto that = tsmKProductService.find(product.getReference());
-//              if (that != null) {
-//                  product = that;
-//              }
-//          }
-//          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByProductActivePurgedIsNullOrderByIdDesc(product, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentPlan list")
+      public Page<TsmKShipmentPlanDto> fetchProduct(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKProductDto product) {
+          if (product.getId() != null) {
+              TsmKProductDto that = tsmKProductService.find(product.getId());
+              if (that != null) {
+                  product = that;
+              }
+          } else if (product.getReference() != null) {
+              TsmKProductDto that = tsmKProductService.find(product.getReference());
+              if (that != null) {
+                  product = that;
+              }
+          }
+          Page<TsmKShipmentPlanDto> dtoPage = tsmKShipmentPlanService.findByProductPurgedIsNullOrderByIdDesc(product, page, size);
+          return dtoPage;
+      }
 
       @RequestMapping(value = "/search/example/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKShipmentPlan list")

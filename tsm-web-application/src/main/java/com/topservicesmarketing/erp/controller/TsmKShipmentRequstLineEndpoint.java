@@ -104,66 +104,66 @@ public class TsmKShipmentRequstLineEndpoint {
           throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
       }
 
-//      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
-//      public Page<TsmKShipmentRequstLineDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
-//          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
+      public Page<TsmKShipmentRequstLineDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
+          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByPurgedIsNullOrderByIdDesc(page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/shipmentRequest/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
-//      public Page<TsmKShipmentRequstLineDto> fetchShipmentRequest(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKShipmentRequestDto shipmentRequest) {
-//          if (shipmentRequest.getId() != null) {
-//              TsmKShipmentRequestDto that = tsmKShipmentRequestService.find(shipmentRequest.getId());
-//              if (that != null) {
-//                  shipmentRequest = that;
-//              }
-//          } else if (shipmentRequest.getReference() != null) {
-//              TsmKShipmentRequestDto that = tsmKShipmentRequestService.find(shipmentRequest.getReference());
-//              if (that != null) {
-//                  shipmentRequest = that;
-//              }
-//          }
-//          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByShipmentRequestActivePurgedIsNullOrderByIdDesc(shipmentRequest, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/shipmentRequest/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
+      public Page<TsmKShipmentRequstLineDto> fetchShipmentRequest(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKShipmentRequestDto shipmentRequest) {
+          if (shipmentRequest.getId() != null) {
+              TsmKShipmentRequestDto that = tsmKShipmentRequestService.find(shipmentRequest.getId());
+              if (that != null) {
+                  shipmentRequest = that;
+              }
+          } else if (shipmentRequest.getReference() != null) {
+              TsmKShipmentRequestDto that = tsmKShipmentRequestService.find(shipmentRequest.getReference());
+              if (that != null) {
+                  shipmentRequest = that;
+              }
+          }
+          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByShipmentRequestPurgedIsNullOrderByIdDesc(shipmentRequest, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
-//      public Page<TsmKShipmentRequstLineDto> fetchProduct(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKProductDto product) {
-//          if (product.getId() != null) {
-//              TsmKProductDto that = tsmKProductService.find(product.getId());
-//              if (that != null) {
-//                  product = that;
-//              }
-//          } else if (product.getReference() != null) {
-//              TsmKProductDto that = tsmKProductService.find(product.getReference());
-//              if (that != null) {
-//                  product = that;
-//              }
-//          }
-//          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByProductActivePurgedIsNullOrderByIdDesc(product, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
+      public Page<TsmKShipmentRequstLineDto> fetchProduct(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKProductDto product) {
+          if (product.getId() != null) {
+              TsmKProductDto that = tsmKProductService.find(product.getId());
+              if (that != null) {
+                  product = that;
+              }
+          } else if (product.getReference() != null) {
+              TsmKProductDto that = tsmKProductService.find(product.getReference());
+              if (that != null) {
+                  product = that;
+              }
+          }
+          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByProductPurgedIsNullOrderByIdDesc(product, page, size);
+          return dtoPage;
+      }
 
-//      @RequestMapping(value = "/search/productType/{page}/{size}", method = RequestMethod.GET)
-//      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
-//      public Page<TsmKShipmentRequstLineDto> fetchProductType(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmLProductTypeDto productType) {
-//          if (productType.getId() != null) {
-//              TsmLProductTypeDto that = tsmLProductTypeService.find(productType.getId());
-//              if (that != null) {
-//                  productType = that;
-//              }
-//          } else if (productType.getReference() != null) {
-//              TsmLProductTypeDto that = tsmLProductTypeService.find(productType.getReference());
-//              if (that != null) {
-//                  productType = that;
-//              }
-//          }
-//          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByProductTypeActivePurgedIsNullOrderByIdDesc(productType, 1, page, size);
-//          return dtoPage;
-//      }
+      @RequestMapping(value = "/search/productType/{page}/{size}", method = RequestMethod.GET)
+      @ApiOperation("Fetch the TsmKShipmentRequstLine list")
+      public Page<TsmKShipmentRequstLineDto> fetchProductType(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmLProductTypeDto productType) {
+          if (productType.getId() != null) {
+              TsmLProductTypeDto that = tsmLProductTypeService.find(productType.getId());
+              if (that != null) {
+                  productType = that;
+              }
+          } else if (productType.getReference() != null) {
+              TsmLProductTypeDto that = tsmLProductTypeService.find(productType.getReference());
+              if (that != null) {
+                  productType = that;
+              }
+          }
+          Page<TsmKShipmentRequstLineDto> dtoPage = tsmKShipmentRequstLineService.findByProductTypePurgedIsNullOrderByIdDesc(productType, page, size);
+          return dtoPage;
+      }
 
       @RequestMapping(value = "/search/example/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKShipmentRequstLine list")

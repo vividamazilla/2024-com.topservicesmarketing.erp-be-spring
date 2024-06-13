@@ -120,52 +120,52 @@ public class TsmKShipmentPlanServiceImpl implements TsmKShipmentPlanService {
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
-//        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto user, Integer active, Integer page, Integer size) {
-//        TsmKCampaignEntity entity = new TsmKCampaignEntity();
-//        new ModelMapper().map(user, entity);
-//        return map(repository.findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size) {
-//        TsmKCampaignEntity entity = new TsmKCampaignEntity();
-//        new ModelMapper().map(campaign, entity);
-//        return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size) {
-//        TsmKMerchantEntity entity = new TsmKMerchantEntity();
-//        new ModelMapper().map(merchant, entity);
-//        return map(repository.findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size) {
-//        TsmKStoreEntity entity = new TsmKStoreEntity();
-//        new ModelMapper().map(store, entity);
-//        return map(repository.findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size) {
-//        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
-//        new ModelMapper().map(storeZone, entity);
-//        return map(repository.findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKShipmentPlanDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
-//        TsmKProductEntity entity = new TsmKProductEntity();
-//        new ModelMapper().map(product, entity);
-//        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
+    @Override
+    public Page<TsmKShipmentPlanDto> findByPurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
+        return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByUserPurgedIsNullOrderByIdDesc(TsmKCampaignDto user, Integer page, Integer size) {
+        TsmKCampaignEntity entity = new TsmKCampaignEntity();
+        new ModelMapper().map(user, entity);
+        return map(repository.findAllByUserEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByCampaignPurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer page, Integer size) {
+        TsmKCampaignEntity entity = new TsmKCampaignEntity();
+        new ModelMapper().map(campaign, entity);
+        return map(repository.findAllByCampaignEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByMerchantPurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer page, Integer size) {
+        TsmKMerchantEntity entity = new TsmKMerchantEntity();
+        new ModelMapper().map(merchant, entity);
+        return map(repository.findAllByMerchantEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByStorePurgedIsNullOrderByIdDesc(TsmKStoreDto store,  Integer page, Integer size) {
+        TsmKStoreEntity entity = new TsmKStoreEntity();
+        new ModelMapper().map(store, entity);
+        return map(repository.findAllByStoreEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size) {
+        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
+        new ModelMapper().map(storeZone, entity);
+        return map(repository.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(entity,  new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKShipmentPlanDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size) {
+        TsmKProductEntity entity = new TsmKProductEntity();
+        new ModelMapper().map(product, entity);
+        return map(repository.findAllByProductEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
 
       @Override
     public Page<TsmKShipmentPlanDto> findByExampleOrderByIdDesc(TsmKShipmentPlanDto tsmKShipmentPlanDto, Integer page, Integer size) {

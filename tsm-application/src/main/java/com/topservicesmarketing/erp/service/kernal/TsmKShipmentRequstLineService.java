@@ -35,13 +35,13 @@ public interface TsmKShipmentRequstLineService {
 
       List<TsmKShipmentRequstLineDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-//      Page<TsmKShipmentRequstLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequstLineDto> findByShipmentRequestActivePurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequstLineDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
-//
-//      Page<TsmKShipmentRequstLineDto> findByProductTypeActivePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer active, Integer page, Integer size);
+      Page<TsmKShipmentRequstLineDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+
+      Page<TsmKShipmentRequstLineDto> findByShipmentRequestPurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer page, Integer size);
+
+      Page<TsmKShipmentRequstLineDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size);
+
+      Page<TsmKShipmentRequstLineDto> findByProductTypePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer page, Integer size);
 
       Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, Integer page, Integer size);
 

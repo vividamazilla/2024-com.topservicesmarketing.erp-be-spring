@@ -120,17 +120,17 @@ public class TsmKStoreZonePhotoServiceImpl implements TsmKStoreZonePhotoService 
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
-//    @Override
-//    public Page<TsmKStoreZonePhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
-//        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
-//    }
-//
-//    @Override
-//    public Page<TsmKStoreZonePhotoDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size) {
-//        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
-//        new ModelMapper().map(storeZone, entity);
-//        return map(repository.findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
-//    }
+    @Override
+    public Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
+        return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
+    }
+
+    @Override
+    public Page<TsmKStoreZonePhotoDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size) {
+        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
+        new ModelMapper().map(storeZone, entity);
+        return map(repository.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+    }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, Integer page, Integer size) {

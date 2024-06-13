@@ -21,13 +21,13 @@ public interface TsmKShipmentRequstLineRepository extends TsmXJpaRangeRepository
 
     List<TsmKShipmentRequstLineEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-//    Page<TsmKShipmentRequstLineEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequstLineEntity> findAllByShipmentRequestEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKShipmentRequestEntity shipmentRequest, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequstLineEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
-//
-//    Page<TsmKShipmentRequstLineEntity> findAllByProductTypeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLProductTypeEntity productType, Integer active, Pageable pageable);
+    Page<TsmKShipmentRequstLineEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
+
+    Page<TsmKShipmentRequstLineEntity> findAllByShipmentRequestEqualsAndPurgedIsNullOrderByIdDesc(TsmKShipmentRequestEntity shipmentRequest, Pageable pageable);
+
+    Page<TsmKShipmentRequstLineEntity> findAllByProductEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Pageable pageable);
+
+    Page<TsmKShipmentRequstLineEntity> findAllByProductTypeEqualsAndPurgedIsNullOrderByIdDesc(TsmLProductTypeEntity productType, Pageable pageable);
 
     Page<TsmKShipmentRequstLineEntity> findAllByOrderByIdDesc(Example<TsmKShipmentRequstLineEntity> example, Pageable pageable);
 
