@@ -12,7 +12,7 @@ public class TsmKClientDto {
     private String reference;
     private String name;
     private TsmKUserDto salesFollowUp;
-    private TsmKUserDto profile;
+    private String profile;
     private String contactEmail;
     private String contact;
     private String contactPerson;
@@ -53,11 +53,11 @@ public class TsmKClientDto {
         this.salesFollowUp = salesFollowUp;
     }
 
-    public TsmKUserDto getProfile() {
+    public String getProfile() {
         return profile;
     }
 
-    public void setProfile(TsmKUserDto profile) {
+    public void setProfile(String profile) {
         this.profile = profile;
     }
 
