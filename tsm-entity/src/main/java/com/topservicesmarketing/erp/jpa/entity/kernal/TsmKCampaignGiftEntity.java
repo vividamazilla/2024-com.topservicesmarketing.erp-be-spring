@@ -19,7 +19,7 @@ public class TsmKCampaignGiftEntity {
 
     private Integer id;
     private String reference;
-    private TsmKCampaignEntity campaign;
+    private Integer campaign;
     private String name;
     private TsmKProductEntity gift;
     private GiftCondition giftCondition;
@@ -51,13 +51,13 @@ public class TsmKCampaignGiftEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "campaign")
-    public TsmKCampaignEntity getCampaign() {
+    @Basic
+    @Column(name = "campaign")
+    public Integer getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(TsmKCampaignEntity campaign) {
+    public void setCampaign(Integer campaign) {
         this.campaign = campaign;
     }
 

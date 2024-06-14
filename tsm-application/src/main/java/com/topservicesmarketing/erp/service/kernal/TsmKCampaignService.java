@@ -38,9 +38,9 @@ public interface TsmKCampaignService {
 
       Page<TsmKCampaignDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(Integer client, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(Integer clientAgent, Integer active, Integer page, Integer size);
 
       Page<TsmKCampaignDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
 

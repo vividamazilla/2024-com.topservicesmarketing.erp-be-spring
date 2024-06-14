@@ -15,7 +15,7 @@ public class TsmKCampaignGiftDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKCampaignDto campaign;
+    private Integer campaign;
     private String name;
     private TsmKProductDto gift;
     private TsmKCampaignGiftEntity.GiftCondition giftCondition;
@@ -43,11 +43,11 @@ public class TsmKCampaignGiftDto {
         this.reference = reference;
     }
 
-    public TsmKCampaignDto getCampaign() {
+    public Integer getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(TsmKCampaignDto campaign) {
+    public void setCampaign(Integer campaign) {
         this.campaign = campaign;
     }
 

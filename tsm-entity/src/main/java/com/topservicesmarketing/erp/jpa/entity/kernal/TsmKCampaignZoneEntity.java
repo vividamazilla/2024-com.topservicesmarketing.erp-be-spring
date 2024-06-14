@@ -13,10 +13,10 @@ public class TsmKCampaignZoneEntity {
 
     private Integer id;
     private String reference;
-    private TsmKCampaignEntity campaign;
+    private Integer campaign;
     private String name;
-    private TsmKMerchantEntity merchant;
-    private TsmKStoreEntity store;
+    private Integer merchant;
+    private Integer store;
     private TsmKStoreZoneEntity storeZone;
     private TsmKProductEntity product;
     private TsmKClientEntity client;
@@ -50,13 +50,13 @@ public class TsmKCampaignZoneEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "campaign")
-    public TsmKCampaignEntity getCampaign() {
+    @Basic
+    @Column(name = "campaign")
+    public Integer getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(TsmKCampaignEntity campaign) {
+    public void setCampaign(Integer campaign) {
         this.campaign = campaign;
     }
 
@@ -70,23 +70,23 @@ public class TsmKCampaignZoneEntity {
         this.name = name;
     }
 
-    @OneToOne
-    @JoinColumn(name = "merchant")
-    public TsmKMerchantEntity getMerchant() {
+    @Basic
+    @Column(name = "merchant")
+    public Integer getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(TsmKMerchantEntity merchant) {
+    public void setMerchant(Integer merchant) {
         this.merchant = merchant;
     }
 
-    @OneToOne
-    @JoinColumn(name = "store")
-    public TsmKStoreEntity getStore() {
+    @Basic
+    @Column(name = "store")
+    public Integer getStore() {
         return store;
     }
 
-    public void setStore(TsmKStoreEntity store) {
+    public void setStore(Integer store) {
         this.store = store;
     }
 

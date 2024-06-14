@@ -35,11 +35,11 @@ public interface TsmKCampaignZoneService {
 
       Page<TsmKCampaignZoneDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignZoneDto> findByCampaignActivePurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignZoneDto> findByMerchantActivePurgedIsNullOrderByIdDesc(Integer merchant, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignZoneDto> findByStoreActivePurgedIsNullOrderByIdDesc(Integer store, Integer active, Integer page, Integer size);
 
       Page<TsmKCampaignZoneDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
 

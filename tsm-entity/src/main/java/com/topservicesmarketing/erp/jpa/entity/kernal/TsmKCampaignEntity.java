@@ -18,8 +18,8 @@ public class TsmKCampaignEntity {
     private String reference;
     private String name;
     private TsmKProductEntity product;
-    private TsmKClientEntity client;
-    private TsmKClientEntity clientAgent;
+    private Integer client;
+    private Integer clientAgent;
     private Date activeFrom;
     private Date activeTil;
     private TsmKMerchantEntity merchant;
@@ -73,23 +73,23 @@ public class TsmKCampaignEntity {
         this.product = product;
     }
 
-    @OneToOne
-    @JoinColumn(name = "client")
-    public TsmKClientEntity getClient() {
+    @Basic
+    @Column(name = "client")
+    public Integer getClient() {
         return client;
     }
 
-    public void setClient(TsmKClientEntity client) {
+    public void setClient(Integer client) {
         this.client = client;
     }
 
-    @OneToOne
-    @JoinColumn(name = "client_agent")
-    public TsmKClientEntity getClientAgent() {
+    @Basic
+    @Column(name = "client_agent")
+    public Integer getClientAgent() {
         return clientAgent;
     }
 
-    public void setClientAgent(TsmKClientEntity clientAgent) {
+    public void setClientAgent(Integer clientAgent) {
         this.clientAgent = clientAgent;
     }
 
@@ -220,24 +220,24 @@ public class TsmKCampaignEntity {
         TsmKCampaignEntity that = (TsmKCampaignEntity) o;
         return
                 Objects.equals(id, that.id) &&
-                        Objects.equals(reference, that.reference) &&
-                        Objects.equals(name, that.name) &&
-                        Objects.equals(product, that.product) &&
-                        Objects.equals(client, that.client) &&
-                        Objects.equals(clientAgent, that.clientAgent) &&
-                        Objects.equals(activeFrom, that.activeFrom) &&
-                        Objects.equals(activeTil, that.activeTil) &&
-                        Objects.equals(merchant, that.merchant) &&
-                        Objects.equals(targetStores, that.targetStores) &&
-                        Objects.equals(targetSalesVol, that.targetSalesVol) &&
-                        Objects.equals(targetSalesValue, that.targetSalesValue) &&
-                        Objects.equals(targetRegion, that.targetRegion) &&
-                        Objects.equals(altText, that.altText) &&
-                        Objects.equals(active, that.active) &&
-                        Objects.equals(made, that.made) &&
-                        Objects.equals(revised, that.revised) &&
-                        Objects.equals(purged, that.purged) &&
-                        true;
+                Objects.equals(reference, that.reference) &&
+                Objects.equals(name, that.name) &&
+                Objects.equals(product, that.product) &&
+                Objects.equals(client, that.client) &&
+                Objects.equals(clientAgent, that.clientAgent) &&
+                Objects.equals(activeFrom, that.activeFrom) &&
+                Objects.equals(activeTil, that.activeTil) &&
+                Objects.equals(merchant, that.merchant) &&
+                Objects.equals(targetStores, that.targetStores) &&
+                Objects.equals(targetSalesVol, that.targetSalesVol) &&
+                Objects.equals(targetSalesValue, that.targetSalesValue) &&
+                Objects.equals(targetRegion, that.targetRegion) &&
+                Objects.equals(altText, that.altText) &&
+                Objects.equals(active, that.active) &&
+                Objects.equals(made, that.made) &&
+                Objects.equals(revised, that.revised) &&
+                Objects.equals(purged, that.purged) &&
+                true;
     }
 
     @Override

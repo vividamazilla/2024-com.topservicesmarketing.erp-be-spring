@@ -195,8 +195,8 @@ public class TsmKCampaignEndpoint {
         return dto;
     }
 
-//    @RequestMapping(value = "/extern", method = RequestMethod.PUT)
-//    @ApiOperation("Update the TsmKCampaign")
+    @RequestMapping(value = "/update", method = RequestMethod.PUT)
+    @ApiOperation("Update the TsmKCampaign")
     public List<TsmKCampaignDto> update(@RequestBody List<TsmKCampaignDto> dto) {
         for (TsmKCampaignDto i:dto) {
             if (i.getReference() == null) {
@@ -210,8 +210,8 @@ public class TsmKCampaignEndpoint {
         return dto;
     }
 
-//    @RequestMapping(value = "/extern", method = RequestMethod.DELETE)
-//    @ApiOperation("Delete the TsmKCampaign")
+    @RequestMapping(value = "/delete", method = RequestMethod.DELETE)
+    @ApiOperation("Delete the TsmKCampaign")
     public List<TsmKCampaignDto> delete(@RequestBody List<TsmKCampaignDto> dto) {
         for (TsmKCampaignDto i:dto) {
             if (i.getId() == null) {
@@ -226,8 +226,8 @@ public class TsmKCampaignEndpoint {
         return dto;
     }
 
-//    @RequestMapping(value = "", method = RequestMethod.GET)
-//    @ApiOperation("Find the TsmKCampaign")
+    @RequestMapping(value = "", method = RequestMethod.GET)
+    @ApiOperation("Find the TsmKCampaign")
     public TsmKCampaignDto find(@RequestBody TsmKCampaignDto dto) {
         if (dto.getId() != null) {
             TsmKCampaignDto that = tsmKCampaignService.find(dto.getId());
@@ -246,8 +246,15 @@ public class TsmKCampaignEndpoint {
         throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
     }
 
-//    @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
-//    @ApiOperation("Fetch the TsmKCampaign list")
+    @RequestMapping(value = "/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
+    public Page<TsmKCampaignDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
+        Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
+        return dtoPage;
+    }
+
+    @RequestMapping(value = "/search/product/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
     public Page<TsmKCampaignDto> fetchProduct(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKProductDto product) {
         if (product.getId() != null) {
             TsmKProductDto that = tsmKProductService.find(product.getId());
@@ -266,42 +273,56 @@ public class TsmKCampaignEndpoint {
 
 //    @RequestMapping(value = "/search/client/{page}/{size}", method = RequestMethod.GET)
 //    @ApiOperation("Fetch the TsmKCampaign list")
-    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto client) {
-        if (client.getId() != null) {
-            TsmKClientDto that = tsmKClientService.find(client.getId());
-            if (that != null) {
-                client = that;
-            }
-        } else if (client.getReference() != null) {
-            TsmKClientDto that = tsmKClientService.find(client.getReference());
-            if (that != null) {
-                client = that;
-            }
-        }
+//    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto client) {
+//        if (client.getId() != null) {
+//            TsmKClientDto that = tsmKClientService.find(client.getId());
+//            if (that != null) {
+//                client = that;
+//            }
+//        } else if (client.getReference() != null) {
+//            TsmKClientDto that = tsmKClientService.find(client.getReference());
+//            if (that != null) {
+//                client = that;
+//            }
+//        }
+//        Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientActivePurgedIsNullOrderByIdDesc(client, 1, page, size);
+//        return dtoPage;
+//    }
+
+    @RequestMapping(value = "/search/client/{client}/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
+    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer client) {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientActivePurgedIsNullOrderByIdDesc(client, 1, page, size);
         return dtoPage;
     }
 
 //    @RequestMapping(value = "/search/clientAgent/{page}/{size}", method = RequestMethod.GET)
 //    @ApiOperation("Fetch the TsmKCampaign list")
-    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto clientAgent) {
-        if (clientAgent.getId() != null) {
-            TsmKClientDto that = tsmKClientService.find(clientAgent.getId());
-            if (that != null) {
-                clientAgent = that;
-            }
-        } else if (clientAgent.getReference() != null) {
-            TsmKClientDto that = tsmKClientService.find(clientAgent.getReference());
-            if (that != null) {
-                clientAgent = that;
-            }
-        }
+//    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto clientAgent) {
+//        if (clientAgent.getId() != null) {
+//            TsmKClientDto that = tsmKClientService.find(clientAgent.getId());
+//            if (that != null) {
+//                clientAgent = that;
+//            }
+//        } else if (clientAgent.getReference() != null) {
+//            TsmKClientDto that = tsmKClientService.find(clientAgent.getReference());
+//            if (that != null) {
+//                clientAgent = that;
+//            }
+//        }
+//        Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientAgentActivePurgedIsNullOrderByIdDesc(clientAgent, 1, page, size);
+//        return dtoPage;
+//    }
+
+    @RequestMapping(value = "/search/clientAgent/{clientAgent}/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
+    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer clientAgent) {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientAgentActivePurgedIsNullOrderByIdDesc(clientAgent, 1, page, size);
         return dtoPage;
     }
 
-//    @RequestMapping(value = "/search/merchant/{page}/{size}", method = RequestMethod.GET)
-//    @ApiOperation("Fetch the TsmKCampaign list")
+    @RequestMapping(value = "/search/merchant/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
     public Page<TsmKCampaignDto> fetchMerchant(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKMerchantDto merchant) {
         if (merchant.getId() != null) {
             TsmKMerchantDto that = tsmKMerchantService.find(merchant.getId());
@@ -318,8 +339,8 @@ public class TsmKCampaignEndpoint {
         return dtoPage;
     }
 
-//    @RequestMapping(value = "/search/targetRegion/{page}/{size}", method = RequestMethod.GET)
-//    @ApiOperation("Fetch the TsmKCampaign list")
+    @RequestMapping(value = "/search/targetRegion/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
     public Page<TsmKCampaignDto> fetchTargetRegion(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmLRegionDto targetRegion) {
         if (targetRegion.getId() != null) {
             TsmLRegionDto that = tsmLRegionService.find(targetRegion.getId());
@@ -336,15 +357,15 @@ public class TsmKCampaignEndpoint {
         return dtoPage;
     }
 
-//    @RequestMapping(value = "/search/example/{page}/{size}", method = RequestMethod.GET)
-//    @ApiOperation("Fetch the TsmKCampaign list")
+    @RequestMapping(value = "/search/example/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
     public Page<TsmKCampaignDto> fetchDeliveredBy(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto TsmKCampaignDto) {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByExampleOrderByIdDesc(TsmKCampaignDto, page, size);
         return dtoPage;
     }
 
-//    @RequestMapping(value = "/search/example/{dateFrom}/{dateTo}/{page}/{size}", method = RequestMethod.GET)
-//    @ApiOperation("Fetch the TsmKCampaign list")
+    @RequestMapping(value = "/search/example/{dateFrom}/{dateTo}/{page}/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaign list")
     public Page<TsmKCampaignDto> fetchDeliveredBy(@PathVariable String dateFrom, @PathVariable String dateTo,
                                                   @PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto TsmKCampaignDto) throws ParseException {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByExampleOrderByIdDesc(TsmKCampaignDto, dateFrom, dateTo, page, size);

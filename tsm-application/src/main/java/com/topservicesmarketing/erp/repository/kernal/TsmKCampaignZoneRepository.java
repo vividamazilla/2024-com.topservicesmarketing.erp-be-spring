@@ -23,11 +23,11 @@ public interface TsmKCampaignZoneRepository extends TsmXJpaRangeRepository<TsmKC
 
     Page<TsmKCampaignZoneEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKCampaignZoneEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
+    Page<TsmKCampaignZoneEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Pageable pageable);
 
-    Page<TsmKCampaignZoneEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
+    Page<TsmKCampaignZoneEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer merchant, Integer active, Pageable pageable);
 
-    Page<TsmKCampaignZoneEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Integer active, Pageable pageable);
+    Page<TsmKCampaignZoneEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer store, Integer active, Pageable pageable);
 
     Page<TsmKCampaignZoneEntity> findAllByStoreZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Integer active, Pageable pageable);
 

@@ -11,10 +11,10 @@ public class TsmKCampaignZoneDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKCampaignDto campaign;
+    private Integer campaign;
     private String name;
-    private TsmKMerchantDto merchant;
-    private TsmKStoreDto store;
+    private Integer merchant;
+    private Integer store;
     private TsmKStoreZoneDto storeZone;
     private TsmKProductDto product;
     private TsmKClientDto client;
@@ -44,11 +44,11 @@ public class TsmKCampaignZoneDto {
         this.reference = reference;
     }
 
-    public TsmKCampaignDto getCampaign() {
+    public Integer getCampaign() {
         return campaign;
     }
 
-    public void setCampaign(TsmKCampaignDto campaign) {
+    public void setCampaign(Integer campaign) {
         this.campaign = campaign;
     }
 
@@ -60,19 +60,19 @@ public class TsmKCampaignZoneDto {
         this.name = name;
     }
 
-    public TsmKMerchantDto getMerchant() {
+    public Integer getMerchant() {
         return merchant;
     }
 
-    public void setMerchant(TsmKMerchantDto merchant) {
+    public void setMerchant(Integer merchant) {
         this.merchant = merchant;
     }
 
-    public TsmKStoreDto getStore() {
+    public Integer getStore() {
         return store;
     }
 
-    public void setStore(TsmKStoreDto store) {
+    public void setStore(Integer store) {
         this.store = store;
     }
 
