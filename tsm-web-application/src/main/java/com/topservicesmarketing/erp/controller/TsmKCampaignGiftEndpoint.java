@@ -103,20 +103,24 @@ public class TsmKCampaignGiftEndpoint {
           return dtoPage;
       }
 
-      @RequestMapping(value = "/search/campaign/{page}/{size}", method = RequestMethod.GET)
+      @RequestMapping(value = "/search/campaign/{campaign}/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKCampaignGift list")
-      public Page<TsmKCampaignGiftDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto campaign) {
-          if (campaign.getId() != null) {
-              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
-              if (that != null) {
-                  campaign = that;
-              }
-          } else if (campaign.getReference() != null) {
-              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
-              if (that != null) {
-                  campaign = that;
-              }
-          }
+      public Page<TsmKCampaignGiftDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer campaign) {
+//          if (campaign.getId() != null) {
+//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
+//              if (that != null) {
+//                  campaign = that;
+//              }
+//          } else if (campaign.getReference() != null) {
+//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
+//              if (that != null) {
+//                  campaign = that;
+//              }
+//          }
+//          if (tsmKCampaignService.find(campaign) != null){
+//
+//          }
+
           Page<TsmKCampaignGiftDto> dtoPage = tsmKCampaignGiftService.findByCampaignActivePurgedIsNullOrderByIdDesc(campaign, 1, page, size);
           return dtoPage;
       }

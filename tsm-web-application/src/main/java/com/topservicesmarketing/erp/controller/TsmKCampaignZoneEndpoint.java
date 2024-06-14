@@ -115,56 +115,56 @@ public class TsmKCampaignZoneEndpoint {
           return dtoPage;
       }
 
-      @RequestMapping(value = "/search/campaign/{page}/{size}", method = RequestMethod.GET)
+      @RequestMapping(value = "/search/campaign/{campaign}/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKCampaignZone list")
-      public Page<TsmKCampaignZoneDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKCampaignDto campaign) {
-          if (campaign.getId() != null) {
-              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
-              if (that != null) {
-                  campaign = that;
-              }
-          } else if (campaign.getReference() != null) {
-              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
-              if (that != null) {
-                  campaign = that;
-              }
-          }
+      public Page<TsmKCampaignZoneDto> fetchCampaign(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer campaign) {
+//          if (campaign.getId() != null) {
+//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getId());
+//              if (that != null) {
+//                  campaign = that;
+//              }
+//          } else if (campaign.getReference() != null) {
+//              TsmKCampaignDto that = tsmKCampaignService.find(campaign.getReference());
+//              if (that != null) {
+//                  campaign = that;
+//              }
+//          }
           Page<TsmKCampaignZoneDto> dtoPage = tsmKCampaignZoneService.findByCampaignActivePurgedIsNullOrderByIdDesc(campaign, 1, page, size);
           return dtoPage;
       }
 
-      @RequestMapping(value = "/search/merchant/{page}/{size}", method = RequestMethod.GET)
+      @RequestMapping(value = "/search/merchant/{merchant}/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKCampaignZone list")
-      public Page<TsmKCampaignZoneDto> fetchMerchant(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKMerchantDto merchant) {
-          if (merchant.getId() != null) {
-              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getId());
-              if (that != null) {
-                  merchant = that;
-              }
-          } else if (merchant.getReference() != null) {
-              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getReference());
-              if (that != null) {
-                  merchant = that;
-              }
-          }
+      public Page<TsmKCampaignZoneDto> fetchMerchant(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer merchant) {
+//          if (merchant.getId() != null) {
+//              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getId());
+//              if (that != null) {
+//                  merchant = that;
+//              }
+//          } else if (merchant.getReference() != null) {
+//              TsmKMerchantDto that = tsmKMerchantService.find(merchant.getReference());
+//              if (that != null) {
+//                  merchant = that;
+//              }
+//          }
           Page<TsmKCampaignZoneDto> dtoPage = tsmKCampaignZoneService.findByMerchantActivePurgedIsNullOrderByIdDesc(merchant, 1, page, size);
           return dtoPage;
       }
 
-      @RequestMapping(value = "/search/store/{page}/{size}", method = RequestMethod.GET)
+      @RequestMapping(value = "/search/store/{store}/{page}/{size}", method = RequestMethod.GET)
       @ApiOperation("Fetch the TsmKCampaignZone list")
-      public Page<TsmKCampaignZoneDto> fetchStore(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKStoreDto store) {
-          if (store.getId() != null) {
-              TsmKStoreDto that = tsmKStoreService.find(store.getId());
-              if (that != null) {
-                  store = that;
-              }
-          } else if (store.getReference() != null) {
-              TsmKStoreDto that = tsmKStoreService.find(store.getReference());
-              if (that != null) {
-                  store = that;
-              }
-          }
+      public Page<TsmKCampaignZoneDto> fetchStore(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer store) {
+//          if (store.getId() != null) {
+//              TsmKStoreDto that = tsmKStoreService.find(store.getId());
+//              if (that != null) {
+//                  store = that;
+//              }
+//          } else if (store.getReference() != null) {
+//              TsmKStoreDto that = tsmKStoreService.find(store.getReference());
+//              if (that != null) {
+//                  store = that;
+//              }
+//          }
           Page<TsmKCampaignZoneDto> dtoPage = tsmKCampaignZoneService.findByStoreActivePurgedIsNullOrderByIdDesc(store, 1, page, size);
           return dtoPage;
       }

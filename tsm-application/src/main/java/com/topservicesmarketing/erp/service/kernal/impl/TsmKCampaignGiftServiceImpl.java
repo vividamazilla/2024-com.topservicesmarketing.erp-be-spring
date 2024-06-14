@@ -125,10 +125,10 @@ public class TsmKCampaignGiftServiceImpl implements TsmKCampaignGiftService {
     }
 
       @Override
-    public Page<TsmKCampaignGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size) {
-        TsmKCampaignEntity entity = new TsmKCampaignEntity();
-        new ModelMapper().map(campaign, entity);
-        return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    public Page<TsmKCampaignGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Integer page, Integer size) {
+//        TsmKCampaignEntity entity = new TsmKCampaignEntity();
+//        new ModelMapper().map(campaign, entity);
+        return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(campaign, active, new PageRequest(page, size)));
     }
 
       @Override

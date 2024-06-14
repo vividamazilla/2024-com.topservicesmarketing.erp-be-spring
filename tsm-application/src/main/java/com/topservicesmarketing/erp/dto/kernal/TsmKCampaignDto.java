@@ -17,8 +17,8 @@ public class TsmKCampaignDto {
     private String reference;
     private String name;
     private TsmKProductDto product;
-    private TsmKClientDto client;
-    private TsmKClientDto clientAgent;
+    private Integer client;
+    private Integer clientAgent;
     private Date activeFrom;
     private Date activeTil;
     private TsmKMerchantDto merchant;
@@ -64,19 +64,19 @@ public class TsmKCampaignDto {
         this.product = product;
     }
 
-    public TsmKClientDto getClient() {
+    public Integer getClient() {
         return client;
     }
 
-    public void setClient(TsmKClientDto client) {
+    public void setClient(Integer client) {
         this.client = client;
     }
 
-    public TsmKClientDto getClientAgent() {
+    public Integer getClientAgent() {
         return clientAgent;
     }
 
-    public void setClientAgent(TsmKClientDto clientAgent) {
+    public void setClientAgent(Integer clientAgent) {
         this.clientAgent = clientAgent;
     }
 

@@ -28,9 +28,9 @@ public interface TsmKCampaignRepository extends TsmXJpaRangeRepository<TsmKCampa
 
     Page<TsmKCampaignEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
 
-    Page<TsmKCampaignEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity client, Integer active, Pageable pageable);
+    Page<TsmKCampaignEntity> findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer client, Integer active, Pageable pageable);
 
-    Page<TsmKCampaignEntity> findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKClientEntity clientAgent, Integer active, Pageable pageable);
+    Page<TsmKCampaignEntity> findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer clientAgent, Integer active, Pageable pageable);
 
     Page<TsmKCampaignEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
 

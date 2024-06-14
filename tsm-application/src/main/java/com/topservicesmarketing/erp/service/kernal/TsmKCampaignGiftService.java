@@ -35,7 +35,7 @@ public interface TsmKCampaignGiftService {
 
       Page<TsmKCampaignGiftDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+      Page<TsmKCampaignGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Integer page, Integer size);
 
       Page<TsmKCampaignGiftDto> findByGiftActivePurgedIsNullOrderByIdDesc(TsmKProductDto gift, Integer active, Integer page, Integer size);
 

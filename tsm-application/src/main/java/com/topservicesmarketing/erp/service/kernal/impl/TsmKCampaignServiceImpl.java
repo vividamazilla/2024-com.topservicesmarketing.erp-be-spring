@@ -131,17 +131,17 @@ public class TsmKCampaignServiceImpl implements TsmKCampaignService {
     }
 
     @Override
-    public Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size) {
-        TsmKClientEntity entity = new TsmKClientEntity();
-        new ModelMapper().map(client, entity);
-        return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    public Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(Integer client, Integer active, Integer page, Integer size) {
+//        TsmKClientEntity entity = new TsmKClientEntity();
+//        new ModelMapper().map(client, entity);
+        return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(client, active, new PageRequest(page, size)));
     }
 
     @Override
-    public Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size) {
-        TsmKClientEntity entity = new TsmKClientEntity();
-        new ModelMapper().map(clientAgent, entity);
-        return map(repository.findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+    public Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(Integer clientAgent, Integer active, Integer page, Integer size) {
+//        TsmKClientEntity entity = new TsmKClientEntity();
+//        new ModelMapper().map(clientAgent, entity);
+        return map(repository.findAllByClientAgentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(clientAgent, active, new PageRequest(page, size)));
     }
 
     @Override

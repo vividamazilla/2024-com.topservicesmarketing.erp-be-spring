@@ -130,38 +130,52 @@ public class TsmKCampaignEndpoint {
         return dtoPage;
     }
 
-    @RequestMapping(value = "/search/client/{page}/{size}", method = RequestMethod.GET)
+//    @RequestMapping(value = "/search/client/{page}/{size}", method = RequestMethod.GET)
+//    @ApiOperation("Fetch the TsmKCampaign list")
+//    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto client) {
+//        if (client.getId() != null) {
+//            TsmKClientDto that = tsmKClientService.find(client.getId());
+//            if (that != null) {
+//                client = that;
+//            }
+//        } else if (client.getReference() != null) {
+//            TsmKClientDto that = tsmKClientService.find(client.getReference());
+//            if (that != null) {
+//                client = that;
+//            }
+//        }
+//        Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientActivePurgedIsNullOrderByIdDesc(client, 1, page, size);
+//        return dtoPage;
+//    }
+
+    @RequestMapping(value = "/search/client/{client}/{page}/{size}", method = RequestMethod.GET)
     @ApiOperation("Fetch the TsmKCampaign list")
-    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto client) {
-        if (client.getId() != null) {
-            TsmKClientDto that = tsmKClientService.find(client.getId());
-            if (that != null) {
-                client = that;
-            }
-        } else if (client.getReference() != null) {
-            TsmKClientDto that = tsmKClientService.find(client.getReference());
-            if (that != null) {
-                client = that;
-            }
-        }
+    public Page<TsmKCampaignDto> fetchClient(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer client) {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientActivePurgedIsNullOrderByIdDesc(client, 1, page, size);
         return dtoPage;
     }
 
-    @RequestMapping(value = "/search/clientAgent/{page}/{size}", method = RequestMethod.GET)
+//    @RequestMapping(value = "/search/clientAgent/{page}/{size}", method = RequestMethod.GET)
+//    @ApiOperation("Fetch the TsmKCampaign list")
+//    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto clientAgent) {
+//        if (clientAgent.getId() != null) {
+//            TsmKClientDto that = tsmKClientService.find(clientAgent.getId());
+//            if (that != null) {
+//                clientAgent = that;
+//            }
+//        } else if (clientAgent.getReference() != null) {
+//            TsmKClientDto that = tsmKClientService.find(clientAgent.getReference());
+//            if (that != null) {
+//                clientAgent = that;
+//            }
+//        }
+//        Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientAgentActivePurgedIsNullOrderByIdDesc(clientAgent, 1, page, size);
+//        return dtoPage;
+//    }
+
+    @RequestMapping(value = "/search/clientAgent/{clientAgent}/{page}/{size}", method = RequestMethod.GET)
     @ApiOperation("Fetch the TsmKCampaign list")
-    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @RequestBody TsmKClientDto clientAgent) {
-        if (clientAgent.getId() != null) {
-            TsmKClientDto that = tsmKClientService.find(clientAgent.getId());
-            if (that != null) {
-                clientAgent = that;
-            }
-        } else if (clientAgent.getReference() != null) {
-            TsmKClientDto that = tsmKClientService.find(clientAgent.getReference());
-            if (that != null) {
-                clientAgent = that;
-            }
-        }
+    public Page<TsmKCampaignDto> fetchClientAgent(@PathVariable Integer page, @PathVariable Integer size, @PathVariable Integer clientAgent) {
         Page<TsmKCampaignDto> dtoPage = tsmKCampaignService.findByClientAgentActivePurgedIsNullOrderByIdDesc(clientAgent, 1, page, size);
         return dtoPage;
     }

@@ -24,7 +24,7 @@ public interface TsmKCampaignGiftRepository extends TsmXJpaRangeRepository<TsmKC
 
     Page<TsmKCampaignGiftEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKCampaignGiftEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKCampaignEntity campaign, Integer active, Pageable pageable);
+    Page<TsmKCampaignGiftEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Pageable pageable);
 
     Page<TsmKCampaignGiftEntity> findAllByGiftEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity gift, Integer active, Pageable pageable);
 
