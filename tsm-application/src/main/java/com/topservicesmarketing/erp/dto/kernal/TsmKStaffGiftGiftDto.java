@@ -28,122 +28,122 @@ public class TsmKStaffGiftGiftDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKUserDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKCampaignDto getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignDto campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public TsmKCampaignZoneDto getCampaignZone() {
-        return campaignZone;
+      return campaignZone;
     }
 
     public void setCampaignZone(TsmKCampaignZoneDto campaignZone) {
-        this.campaignZone = campaignZone;
+      this.campaignZone = campaignZone;
     }
 
     public TsmKCampaignGiftDto getCampaignGift() {
-        return campaignGift;
+      return campaignGift;
     }
 
     public void setCampaignGift(TsmKCampaignGiftDto campaignGift) {
-        this.campaignGift = campaignGift;
+      this.campaignGift = campaignGift;
     }
 
     public Long getGiftDatetime() {
-        return giftDatetime;
+      return giftDatetime;
     }
 
     public void setGiftDatetime(Long giftDatetime) {
-        this.giftDatetime = giftDatetime;
+      this.giftDatetime = giftDatetime;
     }
 
     public String getGiftProof() {
-        return giftProof;
+      return giftProof;
     }
 
     public void setGiftProof(String giftProof) {
-        this.giftProof = giftProof;
+      this.giftProof = giftProof;
     }
 
     public BigDecimal getGeoLatitude() {
-        return geoLatitude;
+      return geoLatitude;
     }
 
     public void setGeoLatitude(BigDecimal geoLatitude) {
-        this.geoLatitude = geoLatitude;
+      this.geoLatitude = geoLatitude;
     }
 
     public BigDecimal getGeoLongitude() {
-        return geoLongitude;
+      return geoLongitude;
     }
 
     public void setGeoLongitude(BigDecimal geoLongitude) {
-        this.geoLongitude = geoLongitude;
+      this.geoLongitude = geoLongitude;
     }
 
     public TsmKStaffGiftGiftEntity.GeoSystem getGeoSystem() {
-        return geoSystem;
+      return geoSystem;
     }
 
     public void setGeoSystem(TsmKStaffGiftGiftEntity.GeoSystem geoSystem) {
-        this.geoSystem = geoSystem;
+      this.geoSystem = geoSystem;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

@@ -27,146 +27,146 @@ public class TsmKUserReducedDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getIdentifier() {
-        return identifier;
+      return identifier;
     }
 
     public void setIdentifier(String identifier) {
-        this.identifier = identifier;
+      this.identifier = identifier;
     }
 
     public String getPassword() {
-        return password;
+      return password;
     }
 
     public void setPassword(String password) {
-        this.password = password;
+      this.password = password;
     }
 
     public TsmKUserEntity.Identity getIdentity() {
-        return identity;
+      return identity;
     }
 
     public void setIdentity(TsmKUserEntity.Identity identity) {
-        this.identity = identity;
+      this.identity = identity;
     }
 
     public Integer getClient() {
-        return client;
+      return client;
     }
 
     public void setClient(Integer client) {
-        this.client = client;
+      this.client = client;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public String getEmail() {
-        return email;
+      return email;
     }
 
     public void setEmail(String email) {
-        this.email = email;
+      this.email = email;
     }
 
     public String getContact() {
-        return contact;
+      return contact;
     }
 
     public void setContact(String contact) {
-        this.contact = contact;
+      this.contact = contact;
     }
 
     public Long getEmployedSince() {
-        return employedSince;
+      return employedSince;
     }
 
     public void setEmployedSince(Long employedSince) {
-        this.employedSince = employedSince;
+      this.employedSince = employedSince;
     }
 
     public String getLocale() {
-        return locale;
+      return locale;
     }
 
     public void setLocale(String locale) {
-        this.locale = locale;
+      this.locale = locale;
     }
 
     public Integer getAvatar() {
-        return avatar;
+      return avatar;
     }
 
     public void setAvatar(Integer avatar) {
-        this.avatar = avatar;
+      this.avatar = avatar;
     }
 
     public Integer getActivated() {
-        return activated;
+      return activated;
     }
 
     public void setActivated(Integer activated) {
-        this.activated = activated;
+      this.activated = activated;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

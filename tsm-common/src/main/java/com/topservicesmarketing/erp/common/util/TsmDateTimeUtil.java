@@ -99,7 +99,7 @@ public class TsmDateTimeUtil {
      * @return system zone id
      */
     public static ZoneId getZoneId() {
-        return ZONE_ID;
+      return ZONE_ID;
     }
 
     /**
@@ -109,7 +109,7 @@ public class TsmDateTimeUtil {
      * @return instance of Date
      */
     public static Date toDate(LocalDate localDate) {
-        return Date.from(localDate.atStartOfDay(getZoneId()).toInstant());
+      return Date.from(localDate.atStartOfDay(getZoneId()).toInstant());
     }
 
     /**
@@ -119,7 +119,7 @@ public class TsmDateTimeUtil {
      * @return instance of Date
      */
     public static Date toDate(LocalDateTime localDateTime) {
-        return Date.from(localDateTime.atZone(getZoneId()).toInstant());
+      return Date.from(localDateTime.atZone(getZoneId()).toInstant());
     }
 
     /**
@@ -129,7 +129,7 @@ public class TsmDateTimeUtil {
      * @return instance of LocalDate
      */
     public static LocalDate toLocalDate(LocalDateTime localDateTime) {
-        return LocalDate.from(localDateTime.atZone(getZoneId()).toLocalDate());
+      return LocalDate.from(localDateTime.atZone(getZoneId()).toLocalDate());
     }
 
     /**
@@ -139,7 +139,7 @@ public class TsmDateTimeUtil {
      * @return instance of Date
      */
     public static Date toDate(String dateStr, DateTimeFormatter formatter) {
-        return TsmDateTimeUtil.toDate(LocalDate.parse(dateStr, formatter));
+      return TsmDateTimeUtil.toDate(LocalDate.parse(dateStr, formatter));
     }
 
     /**
@@ -149,7 +149,7 @@ public class TsmDateTimeUtil {
      * @return instance of LocalDateTime
      */
     public static LocalDateTime toLocaleDateTime(LocalDate localDate){
-        return localDate.atStartOfDay(getZoneId()).toLocalDateTime();
+      return localDate.atStartOfDay(getZoneId()).toLocalDateTime();
     }
 
     /**
@@ -159,56 +159,56 @@ public class TsmDateTimeUtil {
      * @return instance of LocalDateTime
      */
     public static LocalDateTime toLocaleDateTime(Date date) {
-        return LocalDateTime.ofInstant(date.toInstant(), getZoneId());
+      return LocalDateTime.ofInstant(date.toInstant(), getZoneId());
     }
 
     /**
      * @return ISO 8601 date formatter (yyyyMMdd)
      */
     public static DateTimeFormatter getIso8601DateFormatter() {
-        return ISO_8601_DATE_FORMATTER;
+      return ISO_8601_DATE_FORMATTER;
     }
 
     /**
      * @return ISO 8601  time formatter (HHmm)
      */
     public static DateTimeFormatter getIso8601TimeFormatter() {
-        return ISO_8601_TIME_FORMATER;
+      return ISO_8601_TIME_FORMATER;
     }
 
     /**
      * @return  time formatter (HHmm)
      */
     public static DateTimeFormatter getHHmmTimeFormatter() {
-        return HHMM_TIME_FORMATER;
+      return HHMM_TIME_FORMATER;
     }
 
     /**
      * @return ISO 8601 date time formatter (yyyyMMddHHmm)
      */
     public static DateTimeFormatter getIso8601DateTimeFormatter() {
-        return ISO_8601_DATE_TIME_FORMATER;
+      return ISO_8601_DATE_TIME_FORMATER;
     }
 
     /**
      * @return yyyyMMddHHmmss date time formatter
      */
     public static DateTimeFormatter getYyyymmddhhmmssDateTimeFormatter() {
-        return YYYYMMDDHHMMSS_DATE_TIME_FORMATTER;
+      return YYYYMMDDHHMMSS_DATE_TIME_FORMATTER;
     }
 
     /**
      * @return AM/PM time formatter
      */
     public static DateTimeFormatter getAmPmTimeFormater() {
-        return AM_PM_TIME_FORMATER;
+      return AM_PM_TIME_FORMATER;
     }
 
     /**
      * @return AM/PM time formatter by locale
      */
     public static DateTimeFormatter getAmPmTimeFormater(Locale locale) {
-        return  DateTimeFormatter.ofPattern(AM_PM_TIME_FORMAT, locale);
+      return  DateTimeFormatter.ofPattern(AM_PM_TIME_FORMAT, locale);
     }
 
     /**
@@ -221,19 +221,19 @@ public class TsmDateTimeUtil {
      * @throws java.time.format.DateTimeParseException if the text cannot be parsed
      */
     public static LocalDate parseLocalDate(String text, DateTimeFormatter formatter, Supplier<LocalDate> defaultSupplier) {
-        if (StringUtils.isEmpty(text)) {
-            return defaultSupplier.get();
-        } else {
-            return LocalDate.parse(text, formatter);
-        }
+      if (StringUtils.isEmpty(text)) {
+          return defaultSupplier.get();
+      } else {
+          return LocalDate.parse(text, formatter);
+      }
     }
 
     public static LocalTime parseLocalTime(String text, DateTimeFormatter formatter, Supplier<LocalTime> defaultSupplier) {
-        if (StringUtils.isEmpty(text)) {
-            return defaultSupplier.get();
-        } else {
-            return LocalTime.parse(text, formatter);
-        }
+      if (StringUtils.isEmpty(text)) {
+          return defaultSupplier.get();
+      } else {
+          return LocalTime.parse(text, formatter);
+      }
     }
 
 
@@ -246,7 +246,7 @@ public class TsmDateTimeUtil {
      * @return now minus 1 month supplier
      */
     public static Supplier<LocalDate> getLocalDateMonthBeforeSupplier() {
-        return LOCAL_DATE_MONTH_BEFORE_SUPPLIER;
+      return LOCAL_DATE_MONTH_BEFORE_SUPPLIER;
     }
 
     /**
@@ -258,7 +258,7 @@ public class TsmDateTimeUtil {
      * @return now supplier
      */
     public static Supplier<LocalDate> getLocalDateNowSupplier() {
-        return LOCAL_DATE_NOW_SUPPLIER;
+      return LOCAL_DATE_NOW_SUPPLIER;
     }
 
     /**
@@ -270,7 +270,7 @@ public class TsmDateTimeUtil {
      * @return now supplier
      */
     public static Supplier<LocalTime> getLocalTimeNowSupplier() {
-        return LOCAL_TIME_NOW_SUPPLIER;
+      return LOCAL_TIME_NOW_SUPPLIER;
     }
 
     /**
@@ -281,7 +281,7 @@ public class TsmDateTimeUtil {
      * @return true if period is valid (begin <= end), false otherwise
      */
     public static boolean isValidPeriod(LocalDate begin, LocalDate end) {
-        return begin.compareTo(end) <= 0;
+      return begin.compareTo(end) <= 0;
     }
 
     /**
@@ -294,8 +294,8 @@ public class TsmDateTimeUtil {
      * @return the beginning of the day
      */
     public static Date getEndOfDay(Date day) {
-        LocalDateTime endOfDayLocalDateTime = day.toInstant().atZone(TimeZone.getDefault().toZoneId()).toLocalDate().atTime(LocalTime.MAX);
-        return Date.from(endOfDayLocalDateTime.atZone(TimeZone.getDefault().toZoneId()).toInstant());
+      LocalDateTime endOfDayLocalDateTime = day.toInstant().atZone(TimeZone.getDefault().toZoneId()).toLocalDate().atTime(LocalTime.MAX);
+      return Date.from(endOfDayLocalDateTime.atZone(TimeZone.getDefault().toZoneId()).toInstant());
     }
 
     /**
@@ -303,7 +303,7 @@ public class TsmDateTimeUtil {
      * @return the beginning of the day
      */
     public static LocalDateTime getEndOfDay(LocalDateTime localDateTime) {
-        return localDateTime.toLocalDate().atTime(LocalTime.MAX);
+      return localDateTime.toLocalDate().atTime(LocalTime.MAX);
     }
 
     /**
@@ -311,8 +311,8 @@ public class TsmDateTimeUtil {
      * @return the start of the day
      */
     public static Date getStartOfDay(Date day) {
-        LocalDateTime startOfDayLocalDateTime = day.toInstant().atZone(TimeZone.getDefault().toZoneId()).toLocalDate().atStartOfDay();
-        return Date.from(startOfDayLocalDateTime.atZone(TimeZone.getDefault().toZoneId()).toInstant());
+      LocalDateTime startOfDayLocalDateTime = day.toInstant().atZone(TimeZone.getDefault().toZoneId()).toLocalDate().atStartOfDay();
+      return Date.from(startOfDayLocalDateTime.atZone(TimeZone.getDefault().toZoneId()).toInstant());
     }
 
     /**
@@ -320,7 +320,7 @@ public class TsmDateTimeUtil {
      * @return the start of the day
      */
     public static LocalDateTime getStartOfDay(LocalDateTime localDateTime) {
-        return localDateTime.toLocalDate().atStartOfDay();
+      return localDateTime.toLocalDate().atStartOfDay();
     }
 
     /**
@@ -328,7 +328,7 @@ public class TsmDateTimeUtil {
      * @return month's first day date
      */
     public static LocalDate parseDateFromYearMonthString(String yearMonthString) {
-        return parseDateFromYearMonthDayString(yearMonthString + FIRST_DAY_OF_MONTH_POSTFIX);
+      return parseDateFromYearMonthDayString(yearMonthString + FIRST_DAY_OF_MONTH_POSTFIX);
     }
 
     /**
@@ -336,11 +336,11 @@ public class TsmDateTimeUtil {
      * @return parsed date as a LocalDate object
      */
     public static LocalDate parseDateFromYearMonthDayString(String yearMonthDayString) {
-        return TsmDateTimeUtil.parseLocalDate(
-                yearMonthDayString,
-                TsmDateTimeUtil.getIso8601DateFormatter(),
-                TsmDateTimeUtil.getLocalDateNowSupplier()
-        );
+      return TsmDateTimeUtil.parseLocalDate(
+              yearMonthDayString,
+              TsmDateTimeUtil.getIso8601DateFormatter(),
+              TsmDateTimeUtil.getLocalDateNowSupplier()
+      );
     }
 
     /**
@@ -350,12 +350,12 @@ public class TsmDateTimeUtil {
      */
 
     public static LocalDate addMonthsTillEndOfYear(LocalDate date, int months) {
-        LocalDate plusDate = date.plusMonths(months).with(TemporalAdjusters.lastDayOfMonth());
-        if (plusDate.getYear() > date.getYear()) {
-            plusDate = date.with(TemporalAdjusters.lastDayOfYear());
-        }
+      LocalDate plusDate = date.plusMonths(months).with(TemporalAdjusters.lastDayOfMonth());
+      if (plusDate.getYear() > date.getYear()) {
+          plusDate = date.with(TemporalAdjusters.lastDayOfYear());
+      }
 
-        return plusDate;
+      return plusDate;
     }
 
     /**
@@ -364,25 +364,25 @@ public class TsmDateTimeUtil {
      * @return last day or the month for @date with added @months
      */
     public static LocalDate addYearsTillEndOfYear(LocalDate date, int years) {
-        LocalDate plusDate = date.plusYears(years).with(TemporalAdjusters.lastDayOfMonth());
-        /*if (plusDate.getYear() > date.getYear()) {
-            plusDate = date.with(TsmTemporalAdjusters.lastDayOfYear());
-        }*/
+      LocalDate plusDate = date.plusYears(years).with(TemporalAdjusters.lastDayOfMonth());
+      /*if (plusDate.getYear() > date.getYear()) {
+          plusDate = date.with(TsmTemporalAdjusters.lastDayOfYear());
+      }*/
 
-        return plusDate;
+      return plusDate;
     }
 
     public static LocalTime min(LocalTime date1, LocalTime date2) {
-        return date1.isBefore(date2) ? date1 : date2;
+      return date1.isBefore(date2) ? date1 : date2;
     }
 
     public static LocalTime max(LocalTime date1, LocalTime date2) {
-        return date1.isAfter(date2) ? date1 : date2;
+      return date1.isAfter(date2) ? date1 : date2;
     }
 
     public static String dateTimeFormatter(LocalDateTime dateTime,Locale locale){
-        DateTimeFormatter formatter=DateTimeFormatter.ofPattern("dd MMM,yyyy").withLocale(locale);
-        return dateTime.format(formatter);
+      DateTimeFormatter formatter=DateTimeFormatter.ofPattern("dd MMM,yyyy").withLocale(locale);
+      return dateTime.format(formatter);
     }
 
 }

@@ -13,38 +13,40 @@ import java.util.Set;
  */
 public interface TsmLPaymentStatusService {
 
-      TsmLPaymentStatusDto save(TsmLPaymentStatusDto dto);
+    TsmLPaymentStatusDto save(TsmLPaymentStatusDto dto);
 
-      TsmLPaymentStatusDto remove(Integer id);
+    TsmLPaymentStatusDto remove(Integer id);
 
-      TsmLPaymentStatusDto remove(String reference);
+    TsmLPaymentStatusDto remove(String reference);
 
-      TsmLPaymentStatusDto remove(TsmLPaymentStatusDto dto);
+    TsmLPaymentStatusDto remove(TsmLPaymentStatusDto dto);
 
-      TsmLPaymentStatusDto find(Integer id);
+    TsmLPaymentStatusDto find(Integer id);
 
-      TsmLPaymentStatusDto find(String reference);
+    TsmLPaymentStatusDto find(String reference);
 
-      List<TsmLPaymentStatusDto> save(List<TsmLPaymentStatusDto> dto);
+    List<TsmLPaymentStatusDto> save(List<TsmLPaymentStatusDto> dto);
 
-      List<TsmLPaymentStatusDto> remove(List<TsmLPaymentStatusDto> dto);
+    List<TsmLPaymentStatusDto> remove(List<TsmLPaymentStatusDto> dto);
 
-      List<TsmLPaymentStatusDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmLPaymentStatusDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmLPaymentStatusDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmLPaymentStatusDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLPaymentStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmLPaymentStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
 
-      Page<TsmLPaymentStatusDto> findByExampleOrderByIdDesc(TsmLPaymentStatusDto tsmLPaymentStatusDto, Integer page, Integer size);
+    Page<TsmLPaymentStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmLPaymentStatusDto> findByExampleOrderByIdDesc(TsmLPaymentStatusDto tsmLPaymentStatusDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmLPaymentStatusDto> findByExampleOrderByIdDesc(TsmLPaymentStatusDto tsmLPaymentStatusDto, Integer page, Integer size);
 
-      List<TsmLPaymentStatusDto> map(List<TsmLPaymentStatusEntity> source);
+    Page<TsmLPaymentStatusDto> findByExampleOrderByIdDesc(TsmLPaymentStatusDto tsmLPaymentStatusDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmLPaymentStatusDto> map(Page<TsmLPaymentStatusEntity> source);
+    List<TsmLPaymentStatusDto> map(List<TsmLPaymentStatusEntity> source);
 
-      List<TsmLPaymentStatusEntity> mapReversed(List<TsmLPaymentStatusDto> source);
+    Page<TsmLPaymentStatusDto> map(Page<TsmLPaymentStatusEntity> source);
 
-      Page<TsmLPaymentStatusEntity> mapReversed(Page<TsmLPaymentStatusDto> source);
+    List<TsmLPaymentStatusEntity> mapReversed(List<TsmLPaymentStatusDto> source);
+
+    Page<TsmLPaymentStatusEntity> mapReversed(Page<TsmLPaymentStatusDto> source);
 
 }

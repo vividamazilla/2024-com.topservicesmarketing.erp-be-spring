@@ -1,6 +1,5 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;

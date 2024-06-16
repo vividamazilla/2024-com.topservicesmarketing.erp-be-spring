@@ -34,162 +34,162 @@ public class TsmKShipmentRequstLineDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKShipmentRequestDto getShipmentRequest() {
-        return shipmentRequest;
+      return shipmentRequest;
     }
 
     public void setShipmentRequest(TsmKShipmentRequestDto shipmentRequest) {
-        this.shipmentRequest = shipmentRequest;
+      this.shipmentRequest = shipmentRequest;
     }
 
     public TsmKProductDto getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductDto product) {
-        this.product = product;
+      this.product = product;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public String getInformation() {
-        return information;
+      return information;
     }
 
     public void setInformation(String information) {
-        this.information = information;
+      this.information = information;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public TsmLProductTypeDto getProductType() {
-        return productType;
+      return productType;
     }
 
     public void setProductType(TsmLProductTypeDto productType) {
-        this.productType = productType;
+      this.productType = productType;
     }
 
     public String getSku() {
-        return sku;
+      return sku;
     }
 
     public void setSku(String sku) {
-        this.sku = sku;
+      this.sku = sku;
     }
 
     public BigDecimal getWeight() {
-        return weight;
+      return weight;
     }
 
     public void setWeight(BigDecimal weight) {
-        this.weight = weight;
+      this.weight = weight;
     }
 
     public TsmKShipmentRequstLineEntity.WeightClass getWeightClass() {
-        return weightClass;
+      return weightClass;
     }
 
     public void setWeightClass(TsmKShipmentRequstLineEntity.WeightClass weightClass) {
-        this.weightClass = weightClass;
+      this.weightClass = weightClass;
     }
 
     public BigDecimal getVolumn() {
-        return volumn;
+      return volumn;
     }
 
     public void setVolumn(BigDecimal volumn) {
-        this.volumn = volumn;
+      this.volumn = volumn;
     }
 
     public TsmKShipmentRequstLineEntity.VolumnClass getVolumnClass() {
-        return volumnClass;
+      return volumnClass;
     }
 
     public void setVolumnClass(TsmKShipmentRequstLineEntity.VolumnClass volumnClass) {
-        this.volumnClass = volumnClass;
+      this.volumnClass = volumnClass;
     }
 
     public BigDecimal getPrice() {
-        return price;
+      return price;
     }
 
     public void setPrice(BigDecimal price) {
-        this.price = price;
+      this.price = price;
     }
 
     public Integer getQuantity() {
-        return quantity;
+      return quantity;
     }
 
     public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
+      this.quantity = quantity;
     }
 
     public Long getDelvierEstimated() {
-        return delvierEstimated;
+      return delvierEstimated;
     }
 
     public void setDelvierEstimated(Long delvierEstimated) {
-        this.delvierEstimated = delvierEstimated;
+      this.delvierEstimated = delvierEstimated;
     }
 
     public Integer getDeliverStatus() {
-        return deliverStatus;
+      return deliverStatus;
     }
 
     public void setDeliverStatus(Integer deliverStatus) {
-        this.deliverStatus = deliverStatus;
+      this.deliverStatus = deliverStatus;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

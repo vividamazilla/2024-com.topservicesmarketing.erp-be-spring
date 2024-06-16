@@ -22,98 +22,98 @@ public class TsmKClientReducedDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public Integer getSalesFollowUp() {
-        return salesFollowUp;
+      return salesFollowUp;
     }
 
     public void setSalesFollowUp(Integer salesFollowUp) {
-        this.salesFollowUp = salesFollowUp;
+      this.salesFollowUp = salesFollowUp;
     }
 
     public String getProfile() {
-        return profile;
+      return profile;
     }
 
     public void setProfile(String profile) {
-        this.profile = profile;
+      this.profile = profile;
     }
 
     public String getContactEmail() {
-        return contactEmail;
+      return contactEmail;
     }
 
     public void setContactEmail(String contactEmail) {
-        this.contactEmail = contactEmail;
+      this.contactEmail = contactEmail;
     }
 
     public String getContact() {
-        return contact;
+      return contact;
     }
 
     public void setContact(String contact) {
-        this.contact = contact;
+      this.contact = contact;
     }
 
     public String getContactPerson() {
-        return contactPerson;
+      return contactPerson;
     }
 
     public void setContactPerson(String contactPerson) {
-        this.contactPerson = contactPerson;
+      this.contactPerson = contactPerson;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

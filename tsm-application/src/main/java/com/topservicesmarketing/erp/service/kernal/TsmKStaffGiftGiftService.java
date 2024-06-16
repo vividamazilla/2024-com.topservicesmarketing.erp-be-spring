@@ -1,7 +1,5 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-
-
 import com.topservicesmarketing.erp.dto.kernal.*;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffGiftGiftEntity;
 import org.springframework.data.domain.Page;
@@ -15,46 +13,46 @@ import java.util.Set;
  */
 public interface TsmKStaffGiftGiftService {
 
-      TsmKStaffGiftGiftDto save(TsmKStaffGiftGiftDto dto);
+    TsmKStaffGiftGiftDto save(TsmKStaffGiftGiftDto dto);
 
-      TsmKStaffGiftGiftDto remove(Integer id);
+    TsmKStaffGiftGiftDto remove(Integer id);
 
-      TsmKStaffGiftGiftDto remove(String reference);
+    TsmKStaffGiftGiftDto remove(String reference);
 
-      TsmKStaffGiftGiftDto remove(TsmKStaffGiftGiftDto dto);
+    TsmKStaffGiftGiftDto remove(TsmKStaffGiftGiftDto dto);
 
-      TsmKStaffGiftGiftDto find(Integer id);
+    TsmKStaffGiftGiftDto find(Integer id);
 
-      TsmKStaffGiftGiftDto find(String reference);
+    TsmKStaffGiftGiftDto find(String reference);
 
-      List<TsmKStaffGiftGiftDto> save(List<TsmKStaffGiftGiftDto> dto);
+    List<TsmKStaffGiftGiftDto> save(List<TsmKStaffGiftGiftDto> dto);
 
-      List<TsmKStaffGiftGiftDto> remove(List<TsmKStaffGiftGiftDto> dto);
+    List<TsmKStaffGiftGiftDto> remove(List<TsmKStaffGiftGiftDto> dto);
 
-      List<TsmKStaffGiftGiftDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStaffGiftGiftDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKStaffGiftGiftDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStaffGiftGiftDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKStaffGiftGiftDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByCampaignGiftActivePurgedIsNullOrderByIdDesc(TsmKCampaignGiftDto campaignGift, Integer active, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByCampaignGiftActivePurgedIsNullOrderByIdDesc(TsmKCampaignGiftDto campaignGift, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByExampleOrderByIdDesc(TsmKStaffGiftGiftDto tsmKStaffGiftGiftDto, Integer page, Integer size);
+    Page<TsmKStaffGiftGiftDto> findByExampleOrderByIdDesc(TsmKStaffGiftGiftDto tsmKStaffGiftGiftDto, Integer page, Integer size);
 
-      Page<TsmKStaffGiftGiftDto> findByExampleOrderByIdDesc(TsmKStaffGiftGiftDto tsmKStaffGiftGiftDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKStaffGiftGiftDto> findByExampleOrderByIdDesc(TsmKStaffGiftGiftDto tsmKStaffGiftGiftDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKStaffGiftGiftDto> map(List<TsmKStaffGiftGiftEntity> source);
+    List<TsmKStaffGiftGiftDto> map(List<TsmKStaffGiftGiftEntity> source);
 
-      Page<TsmKStaffGiftGiftDto> map(Page<TsmKStaffGiftGiftEntity> source);
+    Page<TsmKStaffGiftGiftDto> map(Page<TsmKStaffGiftGiftEntity> source);
 
-      List<TsmKStaffGiftGiftEntity> mapReversed(List<TsmKStaffGiftGiftDto> source);
+    List<TsmKStaffGiftGiftEntity> mapReversed(List<TsmKStaffGiftGiftDto> source);
 
-      Page<TsmKStaffGiftGiftEntity> mapReversed(Page<TsmKStaffGiftGiftDto> source);
+    Page<TsmKStaffGiftGiftEntity> mapReversed(Page<TsmKStaffGiftGiftDto> source);
 
 }

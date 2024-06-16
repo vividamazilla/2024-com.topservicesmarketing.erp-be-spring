@@ -23,37 +23,37 @@ public class TsmOAuth2ServiceImpl implements TsmOAuth2Service {
 
     @Override
     public boolean revoke(String token, TsmOAuth2TokenType tokenType, Principal principal) {
-        if (tokenType.equals(TsmOAuth2TokenType.refresh_token)) {
-            return revokeRefreshToken(token, principal) || revokeAccessToken(token, principal);
-        } else {
-            return revokeAccessToken(token, principal) || revokeRefreshToken(token, principal);
-        }
+      if (tokenType.equals(TsmOAuth2TokenType.refresh_token)) {
+          return revokeRefreshToken(token, principal) || revokeAccessToken(token, principal);
+      } else {
+          return revokeAccessToken(token, principal) || revokeRefreshToken(token, principal);
+      }
     }
 
     private boolean revokeAccessToken(String token, Principal principal) {
-        OAuth2AccessToken accessToken = tokenStore.readAccessToken(token);
-        if (accessToken != null) {
-            OAuth2Authentication auth2Authentication = tokenStore.readAuthentication(accessToken);
-            if (!auth2Authentication.getOAuth2Request().getClientId().equals(principal.getName())) {
-                throw new InvalidGrantException("Invalid client id");
-            }
-            tokenStore.removeAccessToken(accessToken);
-            return true;
-        }
-        return false;
+      OAuth2AccessToken accessToken = tokenStore.readAccessToken(token);
+      if (accessToken != null) {
+          OAuth2Authentication auth2Authentication = tokenStore.readAuthentication(accessToken);
+          if (!auth2Authentication.getOAuth2Request().getClientId().equals(principal.getName())) {
+              throw new InvalidGrantException("Invalid client id");
+          }
+          tokenStore.removeAccessToken(accessToken);
+          return true;
+      }
+      return false;
     }
 
     private boolean revokeRefreshToken(String token, Principal principal) {
-        OAuth2RefreshToken refreshToken = tokenStore.readRefreshToken(token);
-        if (refreshToken != null) {
-            OAuth2Authentication auth2Authentication = tokenStore.readAuthenticationForRefreshToken(refreshToken);
-            if (!auth2Authentication.getOAuth2Request().getClientId().equals(principal.getName())) {
-                throw new InvalidGrantException("Invalid client id");
-            }            tokenStore.removeAccessTokenUsingRefreshToken(refreshToken);
-            tokenStore.removeRefreshToken(refreshToken);
-            return true;
-        } else {
-            return false;
-        }
+      OAuth2RefreshToken refreshToken = tokenStore.readRefreshToken(token);
+      if (refreshToken != null) {
+          OAuth2Authentication auth2Authentication = tokenStore.readAuthenticationForRefreshToken(refreshToken);
+          if (!auth2Authentication.getOAuth2Request().getClientId().equals(principal.getName())) {
+              throw new InvalidGrantException("Invalid client id");
+          }            tokenStore.removeAccessTokenUsingRefreshToken(refreshToken);
+          tokenStore.removeRefreshToken(refreshToken);
+          return true;
+      } else {
+          return false;
+      }
     }
 }

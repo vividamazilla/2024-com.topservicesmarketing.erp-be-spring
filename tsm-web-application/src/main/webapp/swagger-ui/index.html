@@ -22,66 +22,66 @@
 
   <script type="text/javascript">
     $(function () {
-      var url = window.location.search.match(/url=([^&]+)/);
-      if (url && url.length > 1) {
-        url = decodeURIComponent(url[1]);
-      } else {
-        url = location.protocol + '//' + location.host + "/995f08d1-b91c-4eb2-8d34-517c828ae9b1/v2/api-docs/"
-      }http:
-      window.swaggerUi = new SwaggerUi({
-        url: url,
-        dom_id: "swagger-ui-container",
-        apiKeyName: "auth-token",
-        supportedSubmitMethods: ['get', 'post', 'put', 'delete'],
-        onComplete: function(swaggerApi, swaggerUi){
-          if(typeof initOAuth == "function") {
-            /*
-            initOAuth({
-              clientId: "your-client-id",
-              realm: "your-realms",
-              appName: "your-app-name"
-            });
-            */
-          }
-
-          $('pre code').each(function(i, e) {
-            hljs.highlightBlock(e)
+    var url = window.location.search.match(/url=([^&]+)/);
+    if (url && url.length > 1) {
+      url = decodeURIComponent(url[1]);
+    } else {
+      url = location.protocol + '//' + location.host + "/995f08d1-b91c-4eb2-8d34-517c828ae9b1/v2/api-docs/"
+    }http:
+    window.swaggerUi = new SwaggerUi({
+      url: url,
+      dom_id: "swagger-ui-container",
+      apiKeyName: "auth-token",
+      supportedSubmitMethods: ['get', 'post', 'put', 'delete'],
+      onComplete: function(swaggerApi, swaggerUi){
+        if(typeof initOAuth == "function") {
+          /*
+          initOAuth({
+            clientId: "your-client-id",
+            realm: "your-realms",
+            appName: "your-app-name"
           });
-
-          addApiKeyAuthorization();
-        },
-        onFailure: function(data) {
-          log("Unable to Load SwaggerUI");
-        },
-        docExpansion: "none",
-        sorter : "alpha"
-      });
-
-      function addApiKeyAuthorization(){
-        var key = encodeURIComponent($('#input_apiKey')[0].value);
-        if(key && key.trim() != "") {
-            var apiKeyAuth = new SwaggerClient.ApiKeyAuthorization("Authorization", "Bearer " + key, "header");
-            window.swaggerUi.api.clientAuthorizations.add("access_token", apiKeyAuth);
-            log("added key " + key);
+          */
         }
-      }
 
-      $('#input_apiKey').change(addApiKeyAuthorization);
+        $('pre code').each(function(i, e) {
+          hljs.highlightBlock(e)
+        });
 
-      // if you have an apiKey you would like to pre-populate on the page for demonstration purposes...
-      /*
-        var apiKey = "myApiKeyXXXX123456789";
-        $('#input_apiKey').val(apiKey);
         addApiKeyAuthorization();
-      */
+      },
+      onFailure: function(data) {
+        log("Unable to Load SwaggerUI");
+      },
+      docExpansion: "none",
+      sorter : "alpha"
+    });
 
-      window.swaggerUi.load();
-
-      function log() {
-        if ('console' in window) {
-          console.log.apply(console, arguments);
-        }
+    function addApiKeyAuthorization(){
+      var key = encodeURIComponent($('#input_apiKey')[0].value);
+      if(key && key.trim() != "") {
+          var apiKeyAuth = new SwaggerClient.ApiKeyAuthorization("Authorization", "Bearer " + key, "header");
+          window.swaggerUi.api.clientAuthorizations.add("access_token", apiKeyAuth);
+          log("added key " + key);
       }
+    }
+
+    $('#input_apiKey').change(addApiKeyAuthorization);
+
+    // if you have an apiKey you would like to pre-populate on the page for demonstration purposes...
+    /*
+      var apiKey = "myApiKeyXXXX123456789";
+      $('#input_apiKey').val(apiKey);
+      addApiKeyAuthorization();
+    */
+
+    window.swaggerUi.load();
+
+    function log() {
+      if ('console' in window) {
+        console.log.apply(console, arguments);
+      }
+    }
   });
   </script>
 </head>
@@ -91,9 +91,9 @@
   <div class="swagger-ui-wrap">
     <a id="logo" href="http://swagger.io">swagger</a>
     <form id='api_selector'>
-      <div class='input'><input placeholder="http://example.com/api" id="input_baseUrl" name="baseUrl" type="text"/></div>
-      <div class='input'><input placeholder="access_token" id="input_apiKey" name="apiKey" type="text"/></div>
-      <div class='input'><a id="explore" href="#">Explore</a></div>
+    <div class='input'><input placeholder="http://example.com/api" id="input_baseUrl" name="baseUrl" type="text"/></div>
+    <div class='input'><input placeholder="access_token" id="input_apiKey" name="apiKey" type="text" value="4bc1a988-e196-4e2e-9d7f-14a3281ec5d9"/></div>
+    <div class='input'><a id="explore" href="#">Explore</a></div>
     </form>
   </div>
 </div>

@@ -8,10 +8,10 @@ public class XORCryptoUtil {
 	public static String doCrypto(String in,int key) {
 		String out="";
 		for (int j = 0; j < in.length(); j++) {
-        	long i=Integer.toUnsignedLong((char)in.charAt(j));
+      	long i=Integer.toUnsignedLong((char)in.charAt(j));
  	       char e = (char)(key^(int)i);
-        	
-        	out+=e;
+
+      	out+=e;
 	}
 		
 		return out;

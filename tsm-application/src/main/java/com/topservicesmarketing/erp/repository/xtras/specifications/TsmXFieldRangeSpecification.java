@@ -9,27 +9,27 @@ public class TsmXFieldRangeSpecification<T, E extends Comparable<E>> implements 
     private TsmXFieldRange<E> tsmXFieldRange;
 
     public TsmXFieldRangeSpecification(TsmXFieldRange<E> tsmXFieldRange) {
-        this.tsmXFieldRange = tsmXFieldRange;
+      this.tsmXFieldRange = tsmXFieldRange;
     }
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
-        Optional<E> lower = tsmXFieldRange.getRange().getLowerBound().getValue();
-        Optional<E> upper = tsmXFieldRange.getRange().getUpperBound().getValue();
-        Path<E> path = root.get(tsmXFieldRange.getField());
+      Optional<E> lower = tsmXFieldRange.getRange().getLowerBound().getValue();
+      Optional<E> upper = tsmXFieldRange.getRange().getUpperBound().getValue();
+      Path<E> path = root.get(tsmXFieldRange.getField());
 
-        if (lower.isPresent() && upper.isPresent()) {
-            return builder.between(path, lower.get(), upper.get());
-        }
+      if (lower.isPresent() && upper.isPresent()) {
+          return builder.between(path, lower.get(), upper.get());
+      }
 
-        if (lower.isPresent()) {
-            return builder.greaterThanOrEqualTo(path, lower.get());
-        }
+      if (lower.isPresent()) {
+          return builder.greaterThanOrEqualTo(path, lower.get());
+      }
 
-        if (upper.isPresent()) {
-            return builder.lessThanOrEqualTo(path, upper.get());
-        }
+      if (upper.isPresent()) {
+          return builder.lessThanOrEqualTo(path, upper.get());
+      }
 
-        return null;
+      return null;
     }
 }

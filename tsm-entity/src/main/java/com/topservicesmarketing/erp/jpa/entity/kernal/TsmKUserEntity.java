@@ -12,10 +12,10 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "tsm_kUser")
-public class TsmKUserEntity {
+public class TsmKUserEntity implements TsmKUserVisitable {
 
     public enum Identity {
-         ADMIN , STAFF , MERCHANT , DRIVER , SALES ;
+        ADMIN, CLIENT , STAFF, SALES, DRIVER, WAREHOUSE, FM;
     }
 
     private Integer id;
@@ -40,212 +40,217 @@ public class TsmKUserEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @Basic
     @Column(name = "identifier")
     public String getIdentifier() {
-        return identifier;
+      return identifier;
     }
 
     public void setIdentifier(String identifier) {
-        this.identifier = identifier;
+      this.identifier = identifier;
     }
 
     @Basic
     @Column(name = "password")
     public String getPassword() {
-        return password;
+      return password;
     }
 
     public void setPassword(String password) {
-        this.password = password;
+      this.password = password;
     }
 
     @Enumerated(EnumType.STRING)
     @Column(name = "identity", columnDefinition = "enum('ADMIN','CLIENT','STAFF','SALES','DRIVER','WAREHOUSE','FM')")
     public Identity getIdentity() {
-        return identity;
+      return identity;
     }
 
     public void setIdentity(Identity identity) {
-        this.identity = identity;
+      this.identity = identity;
     }
 
     @OneToOne
     @JoinColumn(name = "client")
     public TsmKClientEntity getClient() {
-        return client;
+      return client;
     }
 
     public void setClient(TsmKClientEntity client) {
-        this.client = client;
+      this.client = client;
     }
 
     @Basic
     @Column(name = "name")
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     @Basic
     @Column(name = "email")
     public String getEmail() {
-        return email;
+      return email;
     }
 
     public void setEmail(String email) {
-        this.email = email;
+      this.email = email;
     }
 
     @Basic
     @Column(name = "contact")
     public String getContact() {
-        return contact;
+      return contact;
     }
 
     public void setContact(String contact) {
-        this.contact = contact;
+      this.contact = contact;
     }
 
     @Basic
     @Column(name = "employed_since")
     public Timestamp getEmployedSince() {
-        return employedSince;
+      return employedSince;
     }
 
     public void setEmployedSince(Timestamp employedSince) {
-        this.employedSince = employedSince;
+      this.employedSince = employedSince;
     }
 
     @Basic
     @Column(name = "locale")
     public String getLocale() {
-        return locale;
+      return locale;
     }
 
     public void setLocale(String locale) {
-        this.locale = locale;
+      this.locale = locale;
     }
 
     @Basic
     @Column(name = "avatar")
     public Integer getAvatar() {
-        return avatar;
+      return avatar;
     }
 
     public void setAvatar(Integer avatar) {
-        this.avatar = avatar;
+      this.avatar = avatar;
     }
 
     @Basic
     @Column(name = "activated")
     public Integer getActivated() {
-        return activated;
+      return activated;
     }
 
     public void setActivated(Integer activated) {
-        this.activated = activated;
+      this.activated = activated;
     }
 
     @Basic
     @Column(name = "alt_text")
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     @Basic
     @Column(name = "active")
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
+    }
+
+    @Override
+    public <R, E extends Throwable> R accept(TsmKUserVisitor<R, E> visitor) throws E {
+      return visitor.visit(this);
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmKUserEntity that = (TsmKUserEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(identifier, that.identifier) &&
-                Objects.equals(password, that.password) &&
-                identity == that.identity &&
-                Objects.equals(client, that.client) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(email, that.email) &&
-                Objects.equals(contact, that.contact) &&
-                Objects.equals(employedSince, that.employedSince) &&
-                Objects.equals(locale, that.locale) &&
-                Objects.equals(avatar, that.avatar) &&
-                Objects.equals(activated, that.activated) &&
-                Objects.equals(altText, that.altText) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmKUserEntity that = (TsmKUserEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+              Objects.equals(reference, that.reference) &&
+              Objects.equals(identifier, that.identifier) &&
+              Objects.equals(password, that.password) &&
+              identity == that.identity &&
+              Objects.equals(client, that.client) &&
+              Objects.equals(name, that.name) &&
+              Objects.equals(email, that.email) &&
+              Objects.equals(contact, that.contact) &&
+              Objects.equals(employedSince, that.employedSince) &&
+              Objects.equals(locale, that.locale) &&
+              Objects.equals(avatar, that.avatar) &&
+              Objects.equals(activated, that.activated) &&
+              Objects.equals(altText, that.altText) &&
+              Objects.equals(active, that.active) &&
+              Objects.equals(made, that.made) &&
+              Objects.equals(revised, that.revised) &&
+              Objects.equals(purged, that.purged) &&
+              true;
 }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, identifier, password, identity, client, name, email, contact, employedSince, locale, avatar, activated, altText, active, made, revised, purged);
+      return Objects.hash(id, reference, identifier, password, identity, client, name, email, contact, employedSince, locale, avatar, activated, altText, active, made, revised, purged);
     }
 }

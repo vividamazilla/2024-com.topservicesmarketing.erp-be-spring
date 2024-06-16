@@ -12,9 +12,9 @@ public class TsmKStoreZoneDto {
     private Integer id;
     private String reference;
     private String name;
-    private TsmKMerchantDealDto merchantDeal;
-    private TsmKMerchantDto merchant;
-    private TsmKStoreDto store;
+    private Integer merchantDeal;
+    private Integer merchant;
+    private Integer store;
     private Date activeFrom;
     private Date activeTil;
     private String photo;
@@ -25,114 +25,114 @@ public class TsmKStoreZoneDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
-    public TsmKMerchantDealDto getMerchantDeal() {
-        return merchantDeal;
+    public Integer getMerchantDeal() {
+      return merchantDeal;
     }
 
-    public void setMerchantDeal(TsmKMerchantDealDto merchantDeal) {
-        this.merchantDeal = merchantDeal;
+    public void setMerchantDeal(Integer merchantDeal) {
+      this.merchantDeal = merchantDeal;
     }
 
-    public TsmKMerchantDto getMerchant() {
-        return merchant;
+    public Integer getMerchant() {
+      return merchant;
     }
 
-    public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+    public void setMerchant(Integer merchant) {
+      this.merchant = merchant;
     }
 
-    public TsmKStoreDto getStore() {
-        return store;
+    public Integer getStore() {
+      return store;
     }
 
-    public void setStore(TsmKStoreDto store) {
-        this.store = store;
+    public void setStore(Integer store) {
+      this.store = store;
     }
 
     public Date getActiveFrom() {
-        return activeFrom;
+      return activeFrom;
     }
 
     public void setActiveFrom(Date activeFrom) {
-        this.activeFrom = activeFrom;
+      this.activeFrom = activeFrom;
     }
 
     public Date getActiveTil() {
-        return activeTil;
+      return activeTil;
     }
 
     public void setActiveTil(Date activeTil) {
-        this.activeTil = activeTil;
+      this.activeTil = activeTil;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

@@ -25,24 +25,23 @@ public class TsmKUserOAuth2VisitorImpl implements TsmKUserVisitor<User, RuntimeE
         String sms = request.getHeader("Sms-Authorization");
         List<SimpleGrantedAuthority> grantedAuthorities = new ArrayList<>();
         if (account.getIdentity().equals(TsmKUserEntity.Identity.ADMIN)) {
-            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_ADMIN.getAuthority());
+          grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_ADMIN.getAuthority());
         }
         if (account.getIdentity().equals(TsmKUserEntity.Identity.STAFF)) {
-            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_SALES.getAuthority());
-        }
-        if (account.getIdentity().equals(TsmKUserEntity.Identity.MERCHANT)) {
-            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_MERCHANT.getAuthority());
-        }
-        if (account.getIdentity().equals(TsmKUserEntity.Identity.DRIVER)) {
-            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_DRIVER.getAuthority());
+          grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_SALES.getAuthority());
         }
         if (account.getIdentity().equals(TsmKUserEntity.Identity.SALES)) {
             grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_SALES.getAuthority());
         }
+        if (account.getIdentity().equals(TsmKUserEntity.Identity.DRIVER)) {
+            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_DRIVER.getAuthority());
+        }
+        if (account.getIdentity().equals(TsmKUserEntity.Identity.FM)) {
+            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_FM.getAuthority());
+        }
         return new User(account.getIdentifier(), sms != null ?
-                new StandardPasswordEncoder().encode(sms) : account.getPassword(),
-                account.getActivated() == 1 ? true : false,
-                true, true, account.getActive() == 1 ? true : false, grantedAuthorities);
+              new StandardPasswordEncoder().encode(sms) : account.getPassword(),
+              account.getActivated() == 1 ? true : false,
+              true, true, account.getActive() == 1 ? true : false, grantedAuthorities);
     }
-
 }

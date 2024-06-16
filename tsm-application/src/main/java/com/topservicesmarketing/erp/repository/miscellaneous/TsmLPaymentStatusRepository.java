@@ -20,6 +20,8 @@ public interface TsmLPaymentStatusRepository extends TsmXJpaRangeRepository<TsmL
 
     List<TsmLPaymentStatusEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmLPaymentStatusEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmLPaymentStatusEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLPaymentStatusEntity> findAllByOrderByIdDesc(Example<TsmLPaymentStatusEntity> example, Pageable pageable);

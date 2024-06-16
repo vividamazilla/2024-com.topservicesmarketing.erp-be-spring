@@ -31,130 +31,130 @@ public class TsmKStaffAttendanceDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKUserDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKStaffRosterDto getStaffRoster() {
-        return staffRoster;
+      return staffRoster;
     }
 
     public void setStaffRoster(TsmKStaffRosterDto staffRoster) {
-        this.staffRoster = staffRoster;
+      this.staffRoster = staffRoster;
     }
 
     public TsmKCampaignDto getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignDto campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public TsmKCampaignZoneDto getCampaignZone() {
-        return campaignZone;
+      return campaignZone;
     }
 
     public void setCampaignZone(TsmKCampaignZoneDto campaignZone) {
-        this.campaignZone = campaignZone;
+      this.campaignZone = campaignZone;
     }
 
     public Long getClock() {
-        return clock;
+      return clock;
     }
 
     public void setClock(Long clock) {
-        this.clock = clock;
+      this.clock = clock;
     }
 
     public TsmKStaffAttendanceEntity.ClockType getClockType() {
-        return clockType;
+      return clockType;
     }
 
     public void setClockType(TsmKStaffAttendanceEntity.ClockType clockType) {
-        this.clockType = clockType;
+      this.clockType = clockType;
     }
 
     public BigDecimal getGeoLatitude() {
-        return geoLatitude;
+      return geoLatitude;
     }
 
     public void setGeoLatitude(BigDecimal geoLatitude) {
-        this.geoLatitude = geoLatitude;
+      this.geoLatitude = geoLatitude;
     }
 
     public BigDecimal getGeoLongitude() {
-        return geoLongitude;
+      return geoLongitude;
     }
 
     public void setGeoLongitude(BigDecimal geoLongitude) {
-        this.geoLongitude = geoLongitude;
+      this.geoLongitude = geoLongitude;
     }
 
     public TsmKStaffAttendanceEntity.GeoSystem getGeoSystem() {
-        return geoSystem;
+      return geoSystem;
     }
 
     public void setGeoSystem(TsmKStaffAttendanceEntity.GeoSystem geoSystem) {
-        this.geoSystem = geoSystem;
+      this.geoSystem = geoSystem;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

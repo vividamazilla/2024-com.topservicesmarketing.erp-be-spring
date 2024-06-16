@@ -15,37 +15,39 @@ import java.util.Set;
  */
 public interface TsmKUserService {
 
-      TsmKUserDto save(TsmKUserDto dto);
+    TsmKUserDto save(TsmKUserDto dto);
 
-      TsmKUserDto remove(Integer id);
+    TsmKUserDto remove(Integer id);
 
-      TsmKUserDto remove(String reference);
+    TsmKUserDto remove(String reference);
 
-      TsmKUserDto remove(TsmKUserDto dto);
+    TsmKUserDto remove(TsmKUserDto dto);
 
-      TsmKUserDto find(Integer id);
+    TsmKUserDto find(Integer id);
 
-      TsmKUserDto find(String reference);
+    TsmKUserDto find(String reference);
+
+    TsmKUserDto findByIdentifier(String reference);
 
 //      TsmKUserReducedDto find(Integer id);
 //
 //      TsmKUserReducedDto find(String reference);
 
-      List<TsmKUserDto> save(List<TsmKUserDto> dto);
+    List<TsmKUserDto> save(List<TsmKUserDto> dto);
 
-      List<TsmKUserDto> remove(List<TsmKUserDto> dto);
+    List<TsmKUserDto> remove(List<TsmKUserDto> dto);
 
-      List<TsmKUserDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKUserDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKUserDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKUserDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKUserDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKUserDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKUserDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+    Page<TsmKUserDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
 
-      Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, Integer page, Integer size);
+    Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, Integer page, Integer size);
 
-      Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
 //      List<TsmKUserReducedDto> findByIdInOrderByIdDesc(Set<Integer> set);
 //
@@ -59,19 +61,19 @@ public interface TsmKUserService {
 //
 //      Page<TsmKUserReducedDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKUserDto> map(List<TsmKUserEntity> source);
+    List<TsmKUserDto> map(List<TsmKUserEntity> source);
 
-      Page<TsmKUserDto> map(Page<TsmKUserEntity> source);
+    Page<TsmKUserDto> map(Page<TsmKUserEntity> source);
 
-      List<TsmKUserEntity> mapReversed(List<TsmKUserDto> source);
+    List<TsmKUserEntity> mapReversed(List<TsmKUserDto> source);
 
-      Page<TsmKUserEntity> mapReversed(Page<TsmKUserDto> source);
+    Page<TsmKUserEntity> mapReversed(Page<TsmKUserDto> source);
 
-      TsmKUserReducedDto reduce(TsmKUserDto tsmKUserDto);
+    TsmKUserReducedDto reduce(TsmKUserDto tsmKUserDto);
 
-      List<TsmKUserReducedDto> reduce(List<TsmKUserDto> source);
+    List<TsmKUserReducedDto> reduce(List<TsmKUserDto> source);
 
-      Page<TsmKUserReducedDto> reduce(Page<TsmKUserDto> source);
+    Page<TsmKUserReducedDto> reduce(Page<TsmKUserDto> source);
 
 
 

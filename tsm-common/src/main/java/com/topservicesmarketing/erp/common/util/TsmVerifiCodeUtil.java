@@ -8,10 +8,10 @@ import java.util.concurrent.ThreadLocalRandom;
 public class TsmVerifiCodeUtil {
 
     public static String generate(int length) {
-        StringBuilder builder = new StringBuilder();
-        for (int x = 0; x < length; x++) {
-            builder.append(ThreadLocalRandom.current().nextInt(0, 10));
-        }
-        return builder.toString();
+      StringBuilder builder = new StringBuilder();
+      for (int x = 0; x < length; x++) {
+          builder.append(ThreadLocalRandom.current().nextInt(0, 10));
+      }
+      return builder.toString();
     }
 }

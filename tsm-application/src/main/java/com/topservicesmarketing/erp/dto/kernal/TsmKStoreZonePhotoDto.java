@@ -18,66 +18,66 @@ public class TsmKStoreZonePhotoDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKStoreZoneDto getStoreZone() {
-        return storeZone;
+      return storeZone;
     }
 
     public void setStoreZone(TsmKStoreZoneDto storeZone) {
-        this.storeZone = storeZone;
+      this.storeZone = storeZone;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

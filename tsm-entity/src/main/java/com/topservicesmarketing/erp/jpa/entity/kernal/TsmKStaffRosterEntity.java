@@ -29,146 +29,146 @@ public class TsmKStaffRosterEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @OneToOne
     @JoinColumn(name = "user")
     public TsmKUserEntity getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserEntity user) {
-        this.user = user;
+      this.user = user;
     }
 
     @OneToOne
     @JoinColumn(name = "campaign")
     public TsmKCampaignEntity getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignEntity campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     @OneToOne
     @JoinColumn(name = "campaign_zone")
     public TsmKCampaignZoneEntity getCampaignZone() {
-        return campaignZone;
+      return campaignZone;
     }
 
     public void setCampaignZone(TsmKCampaignZoneEntity campaignZone) {
-        this.campaignZone = campaignZone;
+      this.campaignZone = campaignZone;
     }
 
     @Basic
     @Column(name = "duty_date")
     public Date getDutyDate() {
-        return dutyDate;
+      return dutyDate;
     }
 
     public void setDutyDate(Date dutyDate) {
-        this.dutyDate = dutyDate;
+      this.dutyDate = dutyDate;
     }
 
     @Basic
     @Column(name = "duty_time_from")
     public Time getDutyTimeFrom() {
-        return dutyTimeFrom;
+      return dutyTimeFrom;
     }
 
     public void setDutyTimeFrom(Time dutyTimeFrom) {
-        this.dutyTimeFrom = dutyTimeFrom;
+      this.dutyTimeFrom = dutyTimeFrom;
     }
 
     @Basic
     @Column(name = "duty_time_til")
     public Time getDutyTimeTil() {
-        return dutyTimeTil;
+      return dutyTimeTil;
     }
 
     public void setDutyTimeTil(Time dutyTimeTil) {
-        this.dutyTimeTil = dutyTimeTil;
+      this.dutyTimeTil = dutyTimeTil;
     }
 
     @Basic
     @Column(name = "active")
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmKStaffRosterEntity that = (TsmKStaffRosterEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(user, that.user) &&
-                Objects.equals(campaign, that.campaign) &&
-                Objects.equals(campaignZone, that.campaignZone) &&
-                Objects.equals(dutyDate, that.dutyDate) &&
-                Objects.equals(dutyTimeFrom, that.dutyTimeFrom) &&
-                Objects.equals(dutyTimeTil, that.dutyTimeTil) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmKStaffRosterEntity that = (TsmKStaffRosterEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+              Objects.equals(reference, that.reference) &&
+              Objects.equals(user, that.user) &&
+              Objects.equals(campaign, that.campaign) &&
+              Objects.equals(campaignZone, that.campaignZone) &&
+              Objects.equals(dutyDate, that.dutyDate) &&
+              Objects.equals(dutyTimeFrom, that.dutyTimeFrom) &&
+              Objects.equals(dutyTimeTil, that.dutyTimeTil) &&
+              Objects.equals(active, that.active) &&
+              Objects.equals(made, that.made) &&
+              Objects.equals(revised, that.revised) &&
+              Objects.equals(purged, that.purged) &&
+              true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, user, campaign, campaignZone, dutyDate, dutyTimeFrom, dutyTimeTil, active, made, revised, purged);
+      return Objects.hash(id, reference, user, campaign, campaignZone, dutyDate, dutyTimeFrom, dutyTimeTil, active, made, revised, purged);
     }
 }

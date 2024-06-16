@@ -15,11 +15,11 @@ import java.util.Objects;
 public class TsmKShipmentRequstLineEntity {
 
     public enum WeightClass {
-         kg , g , lb , oz ;
+       kg , g , lb , oz ;
     }
 
     public enum VolumnClass {
-         mL , L ;
+       mL , L ;
     }
 
     private Integer id;
@@ -46,234 +46,234 @@ public class TsmKShipmentRequstLineEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @OneToOne
     @JoinColumn(name = "shipment_request")
     public TsmKShipmentRequestEntity getShipmentRequest() {
-        return shipmentRequest;
+      return shipmentRequest;
     }
 
     public void setShipmentRequest(TsmKShipmentRequestEntity shipmentRequest) {
-        this.shipmentRequest = shipmentRequest;
+      this.shipmentRequest = shipmentRequest;
     }
 
     @OneToOne
     @JoinColumn(name = "product")
     public TsmKProductEntity getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductEntity product) {
-        this.product = product;
+      this.product = product;
     }
 
     @Basic
     @Column(name = "name")
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     @Basic
     @Column(name = "information")
     public String getInformation() {
-        return information;
+      return information;
     }
 
     public void setInformation(String information) {
-        this.information = information;
+      this.information = information;
     }
 
     @Basic
     @Column(name = "photo")
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     @OneToOne
     @JoinColumn(name = "product_type")
     public TsmLProductTypeEntity getProductType() {
-        return productType;
+      return productType;
     }
 
     public void setProductType(TsmLProductTypeEntity productType) {
-        this.productType = productType;
+      this.productType = productType;
     }
 
     @Basic
     @Column(name = "sku")
     public String getSku() {
-        return sku;
+      return sku;
     }
 
     public void setSku(String sku) {
-        this.sku = sku;
+      this.sku = sku;
     }
 
     @Basic
     @Column(name = "weight")
     public BigDecimal getWeight() {
-        return weight;
+      return weight;
     }
 
     public void setWeight(BigDecimal weight) {
-        this.weight = weight;
+      this.weight = weight;
     }
 
     @Enumerated(EnumType.STRING)
     @Column(name = "weight_class", columnDefinition = "enum('kg','g','lb','oz')")
     public WeightClass getWeightClass() {
-        return weightClass;
+      return weightClass;
     }
 
     public void setWeightClass(WeightClass weightClass) {
-        this.weightClass = weightClass;
+      this.weightClass = weightClass;
     }
 
     @Basic
     @Column(name = "volumn")
     public BigDecimal getVolumn() {
-        return volumn;
+      return volumn;
     }
 
     public void setVolumn(BigDecimal volumn) {
-        this.volumn = volumn;
+      this.volumn = volumn;
     }
 
     @Enumerated(EnumType.STRING)
     @Column(name = "volumn_class", columnDefinition = "enum('mL','L')")
     public VolumnClass getVolumnClass() {
-        return volumnClass;
+      return volumnClass;
     }
 
     public void setVolumnClass(VolumnClass volumnClass) {
-        this.volumnClass = volumnClass;
+      this.volumnClass = volumnClass;
     }
 
     @Basic
     @Column(name = "price")
     public BigDecimal getPrice() {
-        return price;
+      return price;
     }
 
     public void setPrice(BigDecimal price) {
-        this.price = price;
+      this.price = price;
     }
 
     @Basic
     @Column(name = "quantity")
     public Integer getQuantity() {
-        return quantity;
+      return quantity;
     }
 
     public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
+      this.quantity = quantity;
     }
 
     @Basic
     @Column(name = "delvier_estimated")
     public Timestamp getDelvierEstimated() {
-        return delvierEstimated;
+      return delvierEstimated;
     }
 
     public void setDelvierEstimated(Timestamp delvierEstimated) {
-        this.delvierEstimated = delvierEstimated;
+      this.delvierEstimated = delvierEstimated;
     }
 
     @Basic
     @Column(name = "deliver_status")
     public Integer getDeliverStatus() {
-        return deliverStatus;
+      return deliverStatus;
     }
 
     public void setDeliverStatus(Integer deliverStatus) {
-        this.deliverStatus = deliverStatus;
+      this.deliverStatus = deliverStatus;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmKShipmentRequstLineEntity that = (TsmKShipmentRequstLineEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(shipmentRequest, that.shipmentRequest) &&
-                Objects.equals(product, that.product) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(information, that.information) &&
-                Objects.equals(photo, that.photo) &&
-                Objects.equals(productType, that.productType) &&
-                Objects.equals(sku, that.sku) &&
-                Objects.equals(weight, that.weight) &&
-                weightClass == that.weightClass &&
-                Objects.equals(volumn, that.volumn) &&
-                volumnClass == that.volumnClass &&
-                Objects.equals(price, that.price) &&
-                Objects.equals(quantity, that.quantity) &&
-                Objects.equals(delvierEstimated, that.delvierEstimated) &&
-                Objects.equals(deliverStatus, that.deliverStatus) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmKShipmentRequstLineEntity that = (TsmKShipmentRequstLineEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+              Objects.equals(reference, that.reference) &&
+              Objects.equals(shipmentRequest, that.shipmentRequest) &&
+              Objects.equals(product, that.product) &&
+              Objects.equals(name, that.name) &&
+              Objects.equals(information, that.information) &&
+              Objects.equals(photo, that.photo) &&
+              Objects.equals(productType, that.productType) &&
+              Objects.equals(sku, that.sku) &&
+              Objects.equals(weight, that.weight) &&
+              weightClass == that.weightClass &&
+              Objects.equals(volumn, that.volumn) &&
+              volumnClass == that.volumnClass &&
+              Objects.equals(price, that.price) &&
+              Objects.equals(quantity, that.quantity) &&
+              Objects.equals(delvierEstimated, that.delvierEstimated) &&
+              Objects.equals(deliverStatus, that.deliverStatus) &&
+              Objects.equals(made, that.made) &&
+              Objects.equals(revised, that.revised) &&
+              Objects.equals(purged, that.purged) &&
+              true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, shipmentRequest, product, name, information, photo, productType, sku, weight, weightClass, volumn, volumnClass, price, quantity, delvierEstimated, deliverStatus, made, revised, purged);
+      return Objects.hash(id, reference, shipmentRequest, product, name, information, photo, productType, sku, weight, weightClass, volumn, volumnClass, price, quantity, delvierEstimated, deliverStatus, made, revised, purged);
     }
 }

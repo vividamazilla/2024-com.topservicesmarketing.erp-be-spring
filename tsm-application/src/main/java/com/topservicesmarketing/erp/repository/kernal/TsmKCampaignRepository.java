@@ -24,6 +24,8 @@ public interface TsmKCampaignRepository extends TsmXJpaRangeRepository<TsmKCampa
 
     List<TsmKCampaignEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKCampaignEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmKCampaignEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKCampaignEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);

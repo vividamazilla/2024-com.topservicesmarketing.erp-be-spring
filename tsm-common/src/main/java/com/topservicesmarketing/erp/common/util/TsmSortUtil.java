@@ -15,11 +15,11 @@ public class TsmSortUtil {
      * @return          Sort object
      */
     public static Sort toSort(Map<String, Sort.Direction> orders) {
-        return new Sort(orders
-                .entrySet()
-                .stream()
-                .map(entry -> new Sort.Order(entry.getValue(), entry.getKey()))
-                .collect(Collectors.toList()));
+      return new Sort(orders
+              .entrySet()
+              .stream()
+              .map(entry -> new Sort.Order(entry.getValue(), entry.getKey()))
+              .collect(Collectors.toList()));
     }
 
     /**
@@ -29,10 +29,10 @@ public class TsmSortUtil {
      * @return      map of properties (sorting fields) and directions (ASC or DESC)
      */
     public static Map<String, Sort.Direction> toMap(Sort sort) {
-        Map<String, Sort.Direction> orders = new HashMap<>();
-        for (Sort.Order order : sort) {
-            orders.put(order.getProperty(), order.getDirection());
-        }
-        return orders;
+      Map<String, Sort.Direction> orders = new HashMap<>();
+      for (Sort.Order order : sort) {
+          orders.put(order.getProperty(), order.getDirection());
+      }
+      return orders;
     }
 }

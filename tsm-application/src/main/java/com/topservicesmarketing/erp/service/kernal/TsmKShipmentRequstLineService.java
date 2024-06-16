@@ -1,6 +1,5 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-
 import com.topservicesmarketing.erp.dto.kernal.*;
 import com.topservicesmarketing.erp.dto.miscellaneous.*;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKShipmentRequstLineEntity;
@@ -15,44 +14,44 @@ import java.util.Set;
  */
 public interface TsmKShipmentRequstLineService {
 
-      TsmKShipmentRequstLineDto save(TsmKShipmentRequstLineDto dto);
+    TsmKShipmentRequstLineDto save(TsmKShipmentRequstLineDto dto);
 
-      TsmKShipmentRequstLineDto remove(Integer id);
+    TsmKShipmentRequstLineDto remove(Integer id);
 
-      TsmKShipmentRequstLineDto remove(String reference);
+    TsmKShipmentRequstLineDto remove(String reference);
 
-      TsmKShipmentRequstLineDto remove(TsmKShipmentRequstLineDto dto);
+    TsmKShipmentRequstLineDto remove(TsmKShipmentRequstLineDto dto);
 
-      TsmKShipmentRequstLineDto find(Integer id);
+    TsmKShipmentRequstLineDto find(Integer id);
 
-      TsmKShipmentRequstLineDto find(String reference);
+    TsmKShipmentRequstLineDto find(String reference);
 
-      List<TsmKShipmentRequstLineDto> save(List<TsmKShipmentRequstLineDto> dto);
+    List<TsmKShipmentRequstLineDto> save(List<TsmKShipmentRequstLineDto> dto);
 
-      List<TsmKShipmentRequstLineDto> remove(List<TsmKShipmentRequstLineDto> dto);
+    List<TsmKShipmentRequstLineDto> remove(List<TsmKShipmentRequstLineDto> dto);
 
-      List<TsmKShipmentRequstLineDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKShipmentRequstLineDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKShipmentRequstLineDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKShipmentRequstLineDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKShipmentRequstLineDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+    Page<TsmKShipmentRequstLineDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
 
-      Page<TsmKShipmentRequstLineDto> findByShipmentRequestPurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer page, Integer size);
+    Page<TsmKShipmentRequstLineDto> findByShipmentRequestPurgedIsNullOrderByIdDesc(TsmKShipmentRequestDto shipmentRequest, Integer page, Integer size);
 
-      Page<TsmKShipmentRequstLineDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size);
+    Page<TsmKShipmentRequstLineDto> findByProductPurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer page, Integer size);
 
-      Page<TsmKShipmentRequstLineDto> findByProductTypePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer page, Integer size);
+    Page<TsmKShipmentRequstLineDto> findByProductTypePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer page, Integer size);
 
-      Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, Integer page, Integer size);
+    Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, Integer page, Integer size);
 
-      Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKShipmentRequstLineDto> findByExampleOrderByIdDesc(TsmKShipmentRequstLineDto tsmKShipmentRequstLineDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKShipmentRequstLineDto> map(List<TsmKShipmentRequstLineEntity> source);
+    List<TsmKShipmentRequstLineDto> map(List<TsmKShipmentRequstLineEntity> source);
 
-      Page<TsmKShipmentRequstLineDto> map(Page<TsmKShipmentRequstLineEntity> source);
+    Page<TsmKShipmentRequstLineDto> map(Page<TsmKShipmentRequstLineEntity> source);
 
-      List<TsmKShipmentRequstLineEntity> mapReversed(List<TsmKShipmentRequstLineDto> source);
+    List<TsmKShipmentRequstLineEntity> mapReversed(List<TsmKShipmentRequstLineDto> source);
 
-      Page<TsmKShipmentRequstLineEntity> mapReversed(Page<TsmKShipmentRequstLineDto> source);
+    Page<TsmKShipmentRequstLineEntity> mapReversed(Page<TsmKShipmentRequstLineDto> source);
 
 }

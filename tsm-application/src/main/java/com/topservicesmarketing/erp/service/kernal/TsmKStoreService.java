@@ -17,46 +17,46 @@ import java.util.Set;
  */
 public interface TsmKStoreService {
 
-      TsmKStoreDto save(TsmKStoreDto dto);
+    TsmKStoreDto save(TsmKStoreDto dto);
 
-      TsmKStoreDto remove(Integer id);
+    TsmKStoreDto remove(Integer id);
 
-      TsmKStoreDto remove(String reference);
+    TsmKStoreDto remove(String reference);
 
-      TsmKStoreDto remove(TsmKStoreDto dto);
+    TsmKStoreDto remove(TsmKStoreDto dto);
 
-      TsmKStoreDto find(Integer id);
+    TsmKStoreDto find(Integer id);
 
-      TsmKStoreDto find(String reference);
+    TsmKStoreDto find(String reference);
 
-      List<TsmKStoreDto> save(List<TsmKStoreDto> dto);
+    List<TsmKStoreDto> save(List<TsmKStoreDto> dto);
 
-      List<TsmKStoreDto> remove(List<TsmKStoreDto> dto);
+    List<TsmKStoreDto> remove(List<TsmKStoreDto> dto);
 
-      List<TsmKStoreDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStoreDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKStoreDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStoreDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKStoreDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKStoreDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findByRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto region, Integer active, Integer page, Integer size);
+    Page<TsmKStoreDto> findByRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto region, Integer active, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+    Page<TsmKStoreDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size);
+    Page<TsmKStoreDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findByStoreGradeActivePurgedIsNullOrderByIdDesc(TsmLStoreGradeDto storeGrade, Integer active, Integer page, Integer size);
+    Page<TsmKStoreDto> findByStoreGradeActivePurgedIsNullOrderByIdDesc(TsmLStoreGradeDto storeGrade, Integer active, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findByExampleOrderByIdDesc(TsmKStoreDto tsmKStoreDto, Integer page, Integer size);
+    Page<TsmKStoreDto> findByExampleOrderByIdDesc(TsmKStoreDto tsmKStoreDto, Integer page, Integer size);
 
-      Page<TsmKStoreDto> findByExampleOrderByIdDesc(TsmKStoreDto tsmKStoreDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKStoreDto> findByExampleOrderByIdDesc(TsmKStoreDto tsmKStoreDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKStoreDto> map(List<TsmKStoreEntity> source);
+    List<TsmKStoreDto> map(List<TsmKStoreEntity> source);
 
-      Page<TsmKStoreDto> map(Page<TsmKStoreEntity> source);
+    Page<TsmKStoreDto> map(Page<TsmKStoreEntity> source);
 
-      List<TsmKStoreEntity> mapReversed(List<TsmKStoreDto> source);
+    List<TsmKStoreEntity> mapReversed(List<TsmKStoreDto> source);
 
-      Page<TsmKStoreEntity> mapReversed(Page<TsmKStoreDto> source);
+    Page<TsmKStoreEntity> mapReversed(Page<TsmKStoreDto> source);
 
 }

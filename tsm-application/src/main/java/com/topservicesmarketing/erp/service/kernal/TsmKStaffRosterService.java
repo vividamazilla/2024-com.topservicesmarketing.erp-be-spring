@@ -7,6 +7,7 @@ import com.topservicesmarketing.erp.dto.kernal.TsmKUserDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffRosterEntity;
 import org.springframework.data.domain.Page;
 
+import java.sql.Date;
 import java.text.ParseException;
 import java.util.List;
 import java.util.Set;
@@ -16,44 +17,50 @@ import java.util.Set;
  */
 public interface TsmKStaffRosterService {
 
-      TsmKStaffRosterDto save(TsmKStaffRosterDto dto);
+    TsmKStaffRosterDto save(TsmKStaffRosterDto dto);
 
-      TsmKStaffRosterDto remove(Integer id);
+    TsmKStaffRosterDto remove(Integer id);
 
-      TsmKStaffRosterDto remove(String reference);
+    TsmKStaffRosterDto remove(String reference);
 
-      TsmKStaffRosterDto remove(TsmKStaffRosterDto dto);
+    TsmKStaffRosterDto remove(TsmKStaffRosterDto dto);
 
-      TsmKStaffRosterDto find(Integer id);
+    TsmKStaffRosterDto find(Integer id);
 
-      TsmKStaffRosterDto find(String reference);
+    TsmKStaffRosterDto find(String reference);
 
-      List<TsmKStaffRosterDto> save(List<TsmKStaffRosterDto> dto);
+    TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(TsmKUserDto user, Date date);
 
-      List<TsmKStaffRosterDto> remove(List<TsmKStaffRosterDto> dto);
+    List<TsmKStaffRosterDto> findByDutyDateBetweenOrderByDutyDateDesc(TsmKUserDto user, Date from, Date to);
 
-      List<TsmKStaffRosterDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStaffRosterDto> save(List<TsmKStaffRosterDto> dto);
 
-      List<TsmKStaffRosterDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStaffRosterDto> remove(List<TsmKStaffRosterDto> dto);
 
-      Page<TsmKStaffRosterDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmKStaffRosterDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      Page<TsmKStaffRosterDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
+    List<TsmKStaffRosterDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKStaffRosterDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
+    List<TsmKStaffRosterDto> findByUserAndCampiagnAndActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, TsmKCampaignDto campaign, Integer active);
 
-      Page<TsmKStaffRosterDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size);
+    Page<TsmKStaffRosterDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffRosterDto> findByExampleOrderByIdDesc(TsmKStaffRosterDto tsmKStaffRosterDto, Integer page, Integer size);
+    Page<TsmKStaffRosterDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffRosterDto> findByExampleOrderByIdDesc(TsmKStaffRosterDto tsmKStaffRosterDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKStaffRosterDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size);
 
-      List<TsmKStaffRosterDto> map(List<TsmKStaffRosterEntity> source);
+    Page<TsmKStaffRosterDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size);
 
-      Page<TsmKStaffRosterDto> map(Page<TsmKStaffRosterEntity> source);
+    Page<TsmKStaffRosterDto> findByExampleOrderByIdDesc(TsmKStaffRosterDto tsmKStaffRosterDto, Integer page, Integer size);
 
-      List<TsmKStaffRosterEntity> mapReversed(List<TsmKStaffRosterDto> source);
+    Page<TsmKStaffRosterDto> findByExampleOrderByIdDesc(TsmKStaffRosterDto tsmKStaffRosterDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmKStaffRosterEntity> mapReversed(Page<TsmKStaffRosterDto> source);
+    List<TsmKStaffRosterDto> map(List<TsmKStaffRosterEntity> source);
+
+    Page<TsmKStaffRosterDto> map(Page<TsmKStaffRosterEntity> source);
+
+    List<TsmKStaffRosterEntity> mapReversed(List<TsmKStaffRosterDto> source);
+
+    Page<TsmKStaffRosterEntity> mapReversed(Page<TsmKStaffRosterDto> source);
 
 }

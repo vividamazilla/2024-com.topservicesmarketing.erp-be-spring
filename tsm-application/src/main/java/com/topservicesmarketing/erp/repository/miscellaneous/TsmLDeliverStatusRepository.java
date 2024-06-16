@@ -20,6 +20,8 @@ public interface TsmLDeliverStatusRepository extends TsmXJpaRangeRepository<TsmL
 
     List<TsmLDeliverStatusEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmLDeliverStatusEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmLDeliverStatusEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLDeliverStatusEntity> findAllByOrderByIdDesc(Example<TsmLDeliverStatusEntity> example, Pageable pageable);

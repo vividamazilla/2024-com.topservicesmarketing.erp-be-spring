@@ -17,6 +17,8 @@ public interface TsmKClientReducedRepository extends TsmXJpaRangeRepository<TsmK
 
     List<TsmKClientReducedEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKClientReducedEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmKClientReducedEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKClientReducedEntity> findAllBySalesFollowUpEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer salesFollowUp, Integer active, Pageable pageable);

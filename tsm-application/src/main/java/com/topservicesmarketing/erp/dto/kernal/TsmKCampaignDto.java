@@ -33,146 +33,146 @@ public class TsmKCampaignDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public TsmKProductDto getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductDto product) {
-        this.product = product;
+      this.product = product;
     }
 
     public Integer getClient() {
-        return client;
+      return client;
     }
 
     public void setClient(Integer client) {
-        this.client = client;
+      this.client = client;
     }
 
     public Integer getClientAgent() {
-        return clientAgent;
+      return clientAgent;
     }
 
     public void setClientAgent(Integer clientAgent) {
-        this.clientAgent = clientAgent;
+      this.clientAgent = clientAgent;
     }
 
     public Date getActiveFrom() {
-        return activeFrom;
+      return activeFrom;
     }
 
     public void setActiveFrom(Date activeFrom) {
-        this.activeFrom = activeFrom;
+      this.activeFrom = activeFrom;
     }
 
     public Date getActiveTil() {
-        return activeTil;
+      return activeTil;
     }
 
     public void setActiveTil(Date activeTil) {
-        this.activeTil = activeTil;
+      this.activeTil = activeTil;
     }
 
     public TsmKMerchantDto getMerchant() {
-        return merchant;
+      return merchant;
     }
 
     public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+      this.merchant = merchant;
     }
 
     public Integer getTargetStores() {
-        return targetStores;
+      return targetStores;
     }
 
     public void setTargetStores(Integer targetStores) {
-        this.targetStores = targetStores;
+      this.targetStores = targetStores;
     }
 
     public Integer getTargetSalesVol() {
-        return targetSalesVol;
+      return targetSalesVol;
     }
 
     public void setTargetSalesVol(Integer targetSalesVol) {
-        this.targetSalesVol = targetSalesVol;
+      this.targetSalesVol = targetSalesVol;
     }
 
     public BigDecimal getTargetSalesValue() {
-        return targetSalesValue;
+      return targetSalesValue;
     }
 
     public void setTargetSalesValue(BigDecimal targetSalesValue) {
-        this.targetSalesValue = targetSalesValue;
+      this.targetSalesValue = targetSalesValue;
     }
 
     public TsmLRegionDto getTargetRegion() {
-        return targetRegion;
+      return targetRegion;
     }
 
     public void setTargetRegion(TsmLRegionDto targetRegion) {
-        this.targetRegion = targetRegion;
+      this.targetRegion = targetRegion;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

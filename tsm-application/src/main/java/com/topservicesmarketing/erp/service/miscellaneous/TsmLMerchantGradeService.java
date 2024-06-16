@@ -13,38 +13,40 @@ import java.util.Set;
  */
 public interface TsmLMerchantGradeService {
 
-      TsmLMerchantGradeDto save(TsmLMerchantGradeDto dto);
+    TsmLMerchantGradeDto save(TsmLMerchantGradeDto dto);
 
-      TsmLMerchantGradeDto remove(Integer id);
+    TsmLMerchantGradeDto remove(Integer id);
 
-      TsmLMerchantGradeDto remove(String reference);
+    TsmLMerchantGradeDto remove(String reference);
 
-      TsmLMerchantGradeDto remove(TsmLMerchantGradeDto dto);
+    TsmLMerchantGradeDto remove(TsmLMerchantGradeDto dto);
 
-      TsmLMerchantGradeDto find(Integer id);
+    TsmLMerchantGradeDto find(Integer id);
 
-      TsmLMerchantGradeDto find(String reference);
+    TsmLMerchantGradeDto find(String reference);
 
-      List<TsmLMerchantGradeDto> save(List<TsmLMerchantGradeDto> dto);
+    List<TsmLMerchantGradeDto> save(List<TsmLMerchantGradeDto> dto);
 
-      List<TsmLMerchantGradeDto> remove(List<TsmLMerchantGradeDto> dto);
+    List<TsmLMerchantGradeDto> remove(List<TsmLMerchantGradeDto> dto);
 
-      List<TsmLMerchantGradeDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmLMerchantGradeDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmLMerchantGradeDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmLMerchantGradeDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLMerchantGradeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmLMerchantGradeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
 
-      Page<TsmLMerchantGradeDto> findByExampleOrderByIdDesc(TsmLMerchantGradeDto tsmLMerchantGradeDto, Integer page, Integer size);
+    Page<TsmLMerchantGradeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmLMerchantGradeDto> findByExampleOrderByIdDesc(TsmLMerchantGradeDto tsmLMerchantGradeDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmLMerchantGradeDto> findByExampleOrderByIdDesc(TsmLMerchantGradeDto tsmLMerchantGradeDto, Integer page, Integer size);
 
-      List<TsmLMerchantGradeDto> map(List<TsmLMerchantGradeEntity> source);
+    Page<TsmLMerchantGradeDto> findByExampleOrderByIdDesc(TsmLMerchantGradeDto tsmLMerchantGradeDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmLMerchantGradeDto> map(Page<TsmLMerchantGradeEntity> source);
+    List<TsmLMerchantGradeDto> map(List<TsmLMerchantGradeEntity> source);
 
-      List<TsmLMerchantGradeEntity> mapReversed(List<TsmLMerchantGradeDto> source);
+    Page<TsmLMerchantGradeDto> map(Page<TsmLMerchantGradeEntity> source);
 
-      Page<TsmLMerchantGradeEntity> mapReversed(Page<TsmLMerchantGradeDto> source);
+    List<TsmLMerchantGradeEntity> mapReversed(List<TsmLMerchantGradeDto> source);
+
+    Page<TsmLMerchantGradeEntity> mapReversed(Page<TsmLMerchantGradeDto> source);
 
 }

@@ -13,38 +13,40 @@ import java.util.Set;
  */
 public interface TsmLRegionService {
 
-      TsmLRegionDto save(TsmLRegionDto dto);
+    TsmLRegionDto save(TsmLRegionDto dto);
 
-      TsmLRegionDto remove(Integer id);
+    TsmLRegionDto remove(Integer id);
 
-      TsmLRegionDto remove(String reference);
+    TsmLRegionDto remove(String reference);
 
-      TsmLRegionDto remove(TsmLRegionDto dto);
+    TsmLRegionDto remove(TsmLRegionDto dto);
 
-      TsmLRegionDto find(Integer id);
+    TsmLRegionDto find(Integer id);
 
-      TsmLRegionDto find(String reference);
+    TsmLRegionDto find(String reference);
 
-      List<TsmLRegionDto> save(List<TsmLRegionDto> dto);
+    List<TsmLRegionDto> save(List<TsmLRegionDto> dto);
 
-      List<TsmLRegionDto> remove(List<TsmLRegionDto> dto);
+    List<TsmLRegionDto> remove(List<TsmLRegionDto> dto);
 
-      List<TsmLRegionDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmLRegionDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmLRegionDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmLRegionDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLRegionDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmLRegionDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
 
-      Page<TsmLRegionDto> findByExampleOrderByIdDesc(TsmLRegionDto tsmLRegionDto, Integer page, Integer size);
+    Page<TsmLRegionDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmLRegionDto> findByExampleOrderByIdDesc(TsmLRegionDto tsmLRegionDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmLRegionDto> findByExampleOrderByIdDesc(TsmLRegionDto tsmLRegionDto, Integer page, Integer size);
 
-      List<TsmLRegionDto> map(List<TsmLRegionEntity> source);
+    Page<TsmLRegionDto> findByExampleOrderByIdDesc(TsmLRegionDto tsmLRegionDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmLRegionDto> map(Page<TsmLRegionEntity> source);
+    List<TsmLRegionDto> map(List<TsmLRegionEntity> source);
 
-      List<TsmLRegionEntity> mapReversed(List<TsmLRegionDto> source);
+    Page<TsmLRegionDto> map(Page<TsmLRegionEntity> source);
 
-      Page<TsmLRegionEntity> mapReversed(Page<TsmLRegionDto> source);
+    List<TsmLRegionEntity> mapReversed(List<TsmLRegionDto> source);
+
+    Page<TsmLRegionEntity> mapReversed(Page<TsmLRegionDto> source);
 
 }

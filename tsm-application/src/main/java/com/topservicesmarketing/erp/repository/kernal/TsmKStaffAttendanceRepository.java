@@ -6,6 +6,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -19,6 +20,8 @@ public interface TsmKStaffAttendanceRepository extends TsmXJpaRangeRepository<Ts
     List<TsmKStaffAttendanceEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKStaffAttendanceEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKStaffAttendanceEntity> findAllByUserEqualsAndClockBetweenOrderByIdDesc(TsmKUserEntity user, Date from, Date to);
 
     Page<TsmKStaffAttendanceEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

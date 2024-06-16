@@ -13,38 +13,40 @@ import java.util.Set;
  */
 public interface TsmLDeliverStatusService {
 
-      TsmLDeliverStatusDto save(TsmLDeliverStatusDto dto);
+    TsmLDeliverStatusDto save(TsmLDeliverStatusDto dto);
 
-      TsmLDeliverStatusDto remove(Integer id);
+    TsmLDeliverStatusDto remove(Integer id);
 
-      TsmLDeliverStatusDto remove(String reference);
+    TsmLDeliverStatusDto remove(String reference);
 
-      TsmLDeliverStatusDto remove(TsmLDeliverStatusDto dto);
+    TsmLDeliverStatusDto remove(TsmLDeliverStatusDto dto);
 
-      TsmLDeliverStatusDto find(Integer id);
+    TsmLDeliverStatusDto find(Integer id);
 
-      TsmLDeliverStatusDto find(String reference);
+    TsmLDeliverStatusDto find(String reference);
 
-      List<TsmLDeliverStatusDto> save(List<TsmLDeliverStatusDto> dto);
+    List<TsmLDeliverStatusDto> save(List<TsmLDeliverStatusDto> dto);
 
-      List<TsmLDeliverStatusDto> remove(List<TsmLDeliverStatusDto> dto);
+    List<TsmLDeliverStatusDto> remove(List<TsmLDeliverStatusDto> dto);
 
-      List<TsmLDeliverStatusDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmLDeliverStatusDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmLDeliverStatusDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmLDeliverStatusDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLDeliverStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmLDeliverStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
 
-      Page<TsmLDeliverStatusDto> findByExampleOrderByIdDesc(TsmLDeliverStatusDto tsmLDeliverStatusDto, Integer page, Integer size);
+    Page<TsmLDeliverStatusDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmLDeliverStatusDto> findByExampleOrderByIdDesc(TsmLDeliverStatusDto tsmLDeliverStatusDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmLDeliverStatusDto> findByExampleOrderByIdDesc(TsmLDeliverStatusDto tsmLDeliverStatusDto, Integer page, Integer size);
 
-      List<TsmLDeliverStatusDto> map(List<TsmLDeliverStatusEntity> source);
+    Page<TsmLDeliverStatusDto> findByExampleOrderByIdDesc(TsmLDeliverStatusDto tsmLDeliverStatusDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmLDeliverStatusDto> map(Page<TsmLDeliverStatusEntity> source);
+    List<TsmLDeliverStatusDto> map(List<TsmLDeliverStatusEntity> source);
 
-      List<TsmLDeliverStatusEntity> mapReversed(List<TsmLDeliverStatusDto> source);
+    Page<TsmLDeliverStatusDto> map(Page<TsmLDeliverStatusEntity> source);
 
-      Page<TsmLDeliverStatusEntity> mapReversed(Page<TsmLDeliverStatusDto> source);
+    List<TsmLDeliverStatusEntity> mapReversed(List<TsmLDeliverStatusDto> source);
+
+    Page<TsmLDeliverStatusEntity> mapReversed(Page<TsmLDeliverStatusDto> source);
 
 }

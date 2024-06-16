@@ -23,24 +23,17 @@ public enum TsmErrors {
     TSM_K_USER_NOT_ACTIVATED(8014),
     TSM_K_USER_NOT_DROPABLE(8015),
     TSM_K_USER_INVALID_EMAIL_ADDRESS(8016),
-    TSM_K_USER_VENDOR_ALREADY_EXISTS(8017),
-    TSM_K_USER_VENDOR_NOT_EXISTS(8018),
-    TSM_T_VERIFICATION_CODE_REQUEST_DENIED(8019),
-    TSM_T_VERIFICATION_CODE_EXPIRY_OR_INVALID(8020),
-    TSM_K_JOB_NOT_EXISTS(8021),
-    TSM_K_JOB_ALREADY_CONFIRMED(8022),
-    TSM_K_JOB_NOT_CONFIRMED(8023),
-    TSM_K_JOB_MISSING_PAYMENT_INFO(8024),
-
+    TSM_K_CAMPAIGN_NOT_EXISTS(8017),
+    TSM_K_STAFF_ROSTER_NOT_EXISTS(8018),
     ;
 
     private Integer code;
 
     TsmErrors(Integer code) {
-        this.code = code;
+      this.code = code;
     }
 
     public Integer getCode() {
-        return code;
+      return code;
     }
 }

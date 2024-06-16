@@ -21,6 +21,8 @@ public interface TsmKDealAttachmentRepository extends TsmXJpaRangeRepository<Tsm
 
     List<TsmKDealAttachmentEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKDealAttachmentEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmKDealAttachmentEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKDealAttachmentEntity> findAllByDealEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantDealEntity deal, Integer active, Pageable pageable);

@@ -94,6 +94,17 @@ public class TsmKUserServiceImpl implements TsmKUserService {
     }
 
     @Override
+    public TsmKUserDto findByIdentifier(String identifier) {
+        TsmKUserEntity entity = repository.findByIdentifier(identifier);
+        if (entity != null) {
+            TsmKUserDto dto = new TsmKUserDto();
+            new ModelMapper().map(entity, dto);
+            return dto;
+        }
+        return null;
+    }
+
+    @Override
     public List<TsmKUserDto> save(List<TsmKUserDto> dto) {
         List<TsmKUserEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
@@ -124,14 +135,14 @@ public class TsmKUserServiceImpl implements TsmKUserService {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKUserDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size) {
         TsmKClientEntity entity = new TsmKClientEntity();
         new ModelMapper().map(client, entity);
         return map(repository.findAllByClientEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKUserDto> findByExampleOrderByIdDesc(TsmKUserDto tsmKUserDto, Integer page, Integer size) {
         TsmKUserEntity entity = new TsmKUserEntity();
         new ModelMapper().map(tsmKUserDto, entity);

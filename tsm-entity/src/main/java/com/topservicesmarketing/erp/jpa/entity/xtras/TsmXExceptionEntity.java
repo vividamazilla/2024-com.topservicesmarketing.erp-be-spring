@@ -12,13 +12,13 @@ import java.util.Objects;
 public class TsmXExceptionEntity {
 
     public enum Severity {
-        MINOR , MAJOR ;
+      MINOR , MAJOR ;
     }
 
     private Integer id;
     private String reference;
     private Severity severity;
-    private String code;
+    private Integer code;
     private String message;
     private String localized;
     private String stacktrace;
@@ -35,190 +35,190 @@ public class TsmXExceptionEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @Enumerated(EnumType.STRING)
     @Column(name = "severity", columnDefinition = "enum('MINOR','MAJOR')")
     public Severity getSeverity() {
-        return severity;
+      return severity;
     }
 
     public void setSeverity(Severity severity) {
-        this.severity = severity;
+      this.severity = severity;
     }
 
     @Basic
     @Column(name = "code")
-    public String getCode() {
-        return code;
+    public Integer getCode() {
+      return code;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setCode(Integer code) {
+      this.code = code;
     }
 
     @Basic
     @Column(name = "message")
     public String getMessage() {
-        return message;
+      return message;
     }
 
     public void setMessage(String message) {
-        this.message = message;
+      this.message = message;
     }
 
     @Basic
     @Column(name = "localized")
     public String getLocalized() {
-        return localized;
+      return localized;
     }
 
     public void setLocalized(String localized) {
-        this.localized = localized;
+      this.localized = localized;
     }
 
     @Basic
     @Column(name = "stacktrace")
     public String getStacktrace() {
-        return stacktrace;
+      return stacktrace;
     }
 
     public void setStacktrace(String stacktrace) {
-        this.stacktrace = stacktrace;
+      this.stacktrace = stacktrace;
     }
 
     @Basic
     @Column(name = "endpoint")
     public String getEndpoint() {
-        return endpoint;
+      return endpoint;
     }
 
     public void setEndpoint(String endpoint) {
-        this.endpoint = endpoint;
+      this.endpoint = endpoint;
     }
 
     @Basic
     @Column(name = "header")
     public String getHeader() {
-        return header;
+      return header;
     }
 
     public void setHeader(String header) {
-        this.header = header;
+      this.header = header;
     }
 
     @Basic
     @Column(name = "query")
     public String getQuery() {
-        return query;
+      return query;
     }
 
     public void setQuery(String query) {
-        this.query = query;
+      this.query = query;
     }
 
     @Basic
     @Column(name = "dto")
     public String getDto() {
-        return dto;
+      return dto;
     }
 
     public void setDto(String dto) {
-        this.dto = dto;
+      this.dto = dto;
     }
 
     @Basic
     @Column(name = "remote")
     public String getRemote() {
-        return remote;
+      return remote;
     }
 
     public void setRemote(String remote) {
-        this.remote = remote;
+      this.remote = remote;
     }
 
     @Basic
     @Column(name = "purge")
     public Integer getPurge() {
-        return purge;
+      return purge;
     }
 
     public void setPurge(Integer purge) {
-        this.purge = purge;
+      this.purge = purge;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmXExceptionEntity that = (TsmXExceptionEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                severity == that.severity &&
-                Objects.equals(code, that.code) &&
-                Objects.equals(message, that.message) &&
-                Objects.equals(localized, that.localized) &&
-                Objects.equals(stacktrace, that.stacktrace) &&
-                Objects.equals(endpoint, that.endpoint) &&
-                Objects.equals(header, that.header) &&
-                Objects.equals(query, that.query) &&
-                Objects.equals(dto, that.dto) &&
-                Objects.equals(remote, that.remote) &&
-                Objects.equals(purge, that.purge) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmXExceptionEntity that = (TsmXExceptionEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+              Objects.equals(reference, that.reference) &&
+              severity == that.severity &&
+              Objects.equals(code, that.code) &&
+              Objects.equals(message, that.message) &&
+              Objects.equals(localized, that.localized) &&
+              Objects.equals(stacktrace, that.stacktrace) &&
+              Objects.equals(endpoint, that.endpoint) &&
+              Objects.equals(header, that.header) &&
+              Objects.equals(query, that.query) &&
+              Objects.equals(dto, that.dto) &&
+              Objects.equals(remote, that.remote) &&
+              Objects.equals(purge, that.purge) &&
+              Objects.equals(made, that.made) &&
+              Objects.equals(revised, that.revised) &&
+              Objects.equals(purged, that.purged) &&
+              true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, severity, code, message, localized, stacktrace, endpoint, header, query, dto, remote, purge, made, revised, purged);
+      return Objects.hash(id, reference, severity, code, message, localized, stacktrace, endpoint, header, query, dto, remote, purge, made, revised, purged);
     }
 }

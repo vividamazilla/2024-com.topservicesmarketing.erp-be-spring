@@ -24,9 +24,9 @@ public class TsmOAuth2RevokeEndpoint {
 
     @RequestMapping(value = "/revoke", method = RequestMethod.POST)
     public boolean revokeToken(@RequestParam("token") String token,
-                            @RequestParam(value = "tsmOAuth2TokenType", required = false) TsmOAuth2TokenType tsmOAuth2TokenType,
-                            Principal principal) {
-        tsmOAuth2Service.revoke(token, tsmOAuth2TokenType, principal);
-        return true;
+                          @RequestParam(value = "tsmOAuth2TokenType", required = false) TsmOAuth2TokenType tsmOAuth2TokenType,
+                          Principal principal) {
+      tsmOAuth2Service.revoke(token, tsmOAuth2TokenType, principal);
+      return true;
     }
 }

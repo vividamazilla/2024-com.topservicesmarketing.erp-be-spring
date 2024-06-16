@@ -1,6 +1,5 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignGiftEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
@@ -21,6 +20,8 @@ public interface TsmKCampaignGiftRepository extends TsmXJpaRangeRepository<TsmKC
     List<TsmKCampaignGiftEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKCampaignGiftEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKCampaignGiftEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
 
     Page<TsmKCampaignGiftEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

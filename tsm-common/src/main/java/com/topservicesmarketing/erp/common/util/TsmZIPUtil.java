@@ -16,16 +16,16 @@ public class TsmZIPUtil {
 
     public byte[] deflate(List<FileInputStream> fileInputStreamList, List<String> fileNameList) throws IOException {
 
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        ZipOutputStream zos = new ZipOutputStream(baos);
+      ByteArrayOutputStream baos = new ByteArrayOutputStream();
+      ZipOutputStream zos = new ZipOutputStream(baos);
 
-        for (int i = 0; i < fileInputStreamList.size(); i++) {
-            ZipEntry entry = new ZipEntry(fileNameList.get(i));
-            zos.putNextEntry(entry);
-            zos.write(IOUtils.toByteArray(fileInputStreamList.get(i)));
-            zos.closeEntry();
-        }
-        zos.close();
-        return baos.toByteArray();
+      for (int i = 0; i < fileInputStreamList.size(); i++) {
+          ZipEntry entry = new ZipEntry(fileNameList.get(i));
+          zos.putNextEntry(entry);
+          zos.write(IOUtils.toByteArray(fileInputStreamList.get(i)));
+          zos.closeEntry();
+      }
+      zos.close();
+      return baos.toByteArray();
     }
 }

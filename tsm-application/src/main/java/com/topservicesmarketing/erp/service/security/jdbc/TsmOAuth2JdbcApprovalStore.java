@@ -16,11 +16,11 @@ public class TsmOAuth2JdbcApprovalStore extends JdbcApprovalStore {
     private static final String TSM_DEFAULT_EXPIRE_APPROVAL_STATEMENT = String.format("update %s set expiresAt = ? where userId=? and clientId=? and scope=?", new Object[]{"tsm_xOAauth2_approvals"});
 
     public TsmOAuth2JdbcApprovalStore(DataSource dataSource) {
-        super(dataSource);
-        this.setAddApprovalStatement(TSM_DEFAULT_ADD_APPROVAL_STATEMENT);
-        this.setFindApprovalStatement(TSM_DEFAULT_GET_APPROVAL_SQL);
-        this.setDeleteApprovalStatment(TSM_DEFAULT_DELETE_APPROVAL_SQL);
-        this.setExpireApprovalStatement(TSM_DEFAULT_EXPIRE_APPROVAL_STATEMENT);
-        this.setRefreshApprovalStatement(TSM_DEFAULT_REFRESH_APPROVAL_STATEMENT);
+      super(dataSource);
+      this.setAddApprovalStatement(TSM_DEFAULT_ADD_APPROVAL_STATEMENT);
+      this.setFindApprovalStatement(TSM_DEFAULT_GET_APPROVAL_SQL);
+      this.setDeleteApprovalStatment(TSM_DEFAULT_DELETE_APPROVAL_SQL);
+      this.setExpireApprovalStatement(TSM_DEFAULT_EXPIRE_APPROVAL_STATEMENT);
+      this.setRefreshApprovalStatement(TSM_DEFAULT_REFRESH_APPROVAL_STATEMENT);
     }
 }

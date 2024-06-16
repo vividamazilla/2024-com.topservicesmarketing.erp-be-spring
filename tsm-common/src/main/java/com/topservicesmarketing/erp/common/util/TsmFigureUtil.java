@@ -11,10 +11,10 @@ public class TsmFigureUtil {
      * @return
      */
     public static BigDecimal PV(double p, double r, int n){
-        if(r == 0)
-            return new BigDecimal(p * n);
-        if (n == 0)
-            return  new BigDecimal(0);
+      if(r == 0)
+          return new BigDecimal(p * n);
+      if (n == 0)
+          return  new BigDecimal(0);
 //        fv = p*((1-(1+r)^n)/r)
 //        pv = fv * (1/(1+r)^n)
 //        return new BigDecimal(p*((1-rr)/r)).multiply(new BigDecimal(1/rr));
@@ -24,8 +24,8 @@ public class TsmFigureUtil {
 //        double pv2 = pmt/rate*(1-1/Math.pow(1+rate, nper))*(1+rate);
 //        FV=（C/r) * [ 1/ (1+r)^t - 1 ]
 //        FV=（C/r) * [ (1+r)^t - 1 ] (1+r)
-         double rr = Math.pow(1 + r, n);
-         return new BigDecimal(p/r).multiply(new BigDecimal(1-1/rr)).multiply(new BigDecimal(1+r)).abs();
+       double rr = Math.pow(1 + r, n);
+       return new BigDecimal(p/r).multiply(new BigDecimal(1-1/rr)).multiply(new BigDecimal(1+r)).abs();
     }
 
     /**
@@ -37,9 +37,9 @@ public class TsmFigureUtil {
      */
     private double PMT(double rate,double term,double financeAmount)
     {
-        double v = (1+(rate/12));
-        double t = (-(term/12)*12);
-        double result=(financeAmount*(rate/12))/(1-Math.pow(v,t));
-        return result;
+      double v = (1+(rate/12));
+      double t = (-(term/12)*12);
+      double result=(financeAmount*(rate/12))/(1-Math.pow(v,t));
+      return result;
     }
 }

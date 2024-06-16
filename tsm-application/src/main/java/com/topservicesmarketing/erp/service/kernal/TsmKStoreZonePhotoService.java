@@ -15,40 +15,40 @@ import java.util.Set;
  */
 public interface TsmKStoreZonePhotoService {
 
-      TsmKStoreZonePhotoDto save(TsmKStoreZonePhotoDto dto);
+    TsmKStoreZonePhotoDto save(TsmKStoreZonePhotoDto dto);
 
-      TsmKStoreZonePhotoDto remove(Integer id);
+    TsmKStoreZonePhotoDto remove(Integer id);
 
-      TsmKStoreZonePhotoDto remove(String reference);
+    TsmKStoreZonePhotoDto remove(String reference);
 
-      TsmKStoreZonePhotoDto remove(TsmKStoreZonePhotoDto dto);
+    TsmKStoreZonePhotoDto remove(TsmKStoreZonePhotoDto dto);
 
-      TsmKStoreZonePhotoDto find(Integer id);
+    TsmKStoreZonePhotoDto find(Integer id);
 
-      TsmKStoreZonePhotoDto find(String reference);
+    TsmKStoreZonePhotoDto find(String reference);
 
-      List<TsmKStoreZonePhotoDto> save(List<TsmKStoreZonePhotoDto> dto);
+    List<TsmKStoreZonePhotoDto> save(List<TsmKStoreZonePhotoDto> dto);
 
-      List<TsmKStoreZonePhotoDto> remove(List<TsmKStoreZonePhotoDto> dto);
+    List<TsmKStoreZonePhotoDto> remove(List<TsmKStoreZonePhotoDto> dto);
 
-      List<TsmKStoreZonePhotoDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStoreZonePhotoDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKStoreZonePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStoreZonePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
+    Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size);
 
-      Page<TsmKStoreZonePhotoDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size);
+    Page<TsmKStoreZonePhotoDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size);
 
-      Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, Integer page, Integer size);
+    Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, Integer page, Integer size);
 
-      Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKStoreZonePhotoDto> map(List<TsmKStoreZonePhotoEntity> source);
+    List<TsmKStoreZonePhotoDto> map(List<TsmKStoreZonePhotoEntity> source);
 
-      Page<TsmKStoreZonePhotoDto> map(Page<TsmKStoreZonePhotoEntity> source);
+    Page<TsmKStoreZonePhotoDto> map(Page<TsmKStoreZonePhotoEntity> source);
 
-      List<TsmKStoreZonePhotoEntity> mapReversed(List<TsmKStoreZonePhotoDto> source);
+    List<TsmKStoreZonePhotoEntity> mapReversed(List<TsmKStoreZonePhotoDto> source);
 
-      Page<TsmKStoreZonePhotoEntity> mapReversed(Page<TsmKStoreZonePhotoDto> source);
+    Page<TsmKStoreZonePhotoEntity> mapReversed(Page<TsmKStoreZonePhotoDto> source);
 
 }
