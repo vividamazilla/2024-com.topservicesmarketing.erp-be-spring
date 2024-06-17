@@ -17,30 +17,188 @@ import java.util.List;
  * Created by Tree.Yip on 11/06/2024 08:44:49.
  */
 @RestController
-//@RequestMapping("/campaignZone")
+@RequestMapping("/campaignZone")
 @Api(value = "TsmKCampaignZone API Endpoint", description = "TsmKCampaignZone API Endpoint")
 public class TsmKCampaignZoneEndpoint {
 
-//    @Autowired
-//    TsmKCampaignZoneService tsmKCampaignZoneService;
-//
-//    @Autowired
-//    TsmKCampaignService tsmKCampaignService;
-//
-//    @Autowired
-//    TsmKMerchantService tsmKMerchantService;
-//
-//    @Autowired
-//    TsmKStoreService tsmKStoreService;
-//
-//    @Autowired
-//    TsmKStoreZoneService tsmKStoreZoneService;
-//
-//    @Autowired
-//    TsmKProductService tsmKProductService;
-//
-//    @Autowired
-//    TsmKClientService tsmKClientService;
+    @Autowired
+    TsmKCampaignZoneService tsmKCampaignZoneService;
+
+    @Autowired
+    TsmKCampaignService tsmKCampaignService;
+
+    @Autowired
+    TsmKMerchantService tsmKMerchantService;
+
+    @Autowired
+    TsmKStoreService tsmKStoreService;
+
+    @Autowired
+    TsmKStoreZoneService tsmKStoreZoneService;
+
+    @Autowired
+    TsmKProductService tsmKProductService;
+
+    @Autowired
+    TsmKClientService tsmKClientService;
+
+    @RequestMapping(value = "/extern", method = RequestMethod.POST)
+    @ApiOperation("Create the TsmKCampaignZone")
+    public TsmKCampaignZoneDto create(@RequestBody TsmKCampaignZoneDto dto) {
+        //數據校驗
+        if (dto == null){
+            throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+        }
+        if (dto.getId() != null || dto.getReference() != null){
+            throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+        }
+
+        if (dto.getCampaign() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getName() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getMerchant() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getStore() == null || dto.getStore().getReference() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getStoreZone() == null || dto.getStoreZone().getReference() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getProduct() == null || dto.getProduct().getReference() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getClient() == null) {
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getActiveFrom() == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        if (dto.getActiveTil() == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+
+        //設置數據
+        TsmKCampaignDto campaignDto = tsmKCampaignService.find(dto.getCampaign());
+        if (campaignDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setCampaign(campaignDto.getId());
+        TsmKMerchantDto merchantDto = tsmKMerchantService.find(dto.getMerchant());
+        if (campaignDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setMerchant(merchantDto.getId());
+        TsmKStoreDto storeDto = tsmKStoreService.find(dto.getStore().getReference());
+        if (storeDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setStore(storeDto);
+        TsmKStoreZoneDto storeZoneDto = tsmKStoreZoneService.find(dto.getStoreZone().getReference());
+        if (storeZoneDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setStoreZone(storeZoneDto);
+        TsmKProductDto productDto = tsmKProductService.find(dto.getProduct().getReference());
+        if (productDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setProduct(productDto);
+        TsmKClientDto clientDto = tsmKClientService.find(dto.getClient());
+        if (clientDto == null){
+            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+        }
+        dto.setClient(clientDto.getId());
+        //clientAgent allow null
+        if (dto.getClientAgent() != null){
+            TsmKClientDto clientAgentDto = tsmKClientService.find(dto.getClientAgent());
+            if (clientAgentDto == null){
+                throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+            }
+            dto.setClientAgent(clientAgentDto.getId());
+        }
+        dto.setActive(1);
+
+        //保存數據
+        dto = tsmKCampaignZoneService.save(dto);
+        return tsmKCampaignZoneService.find(dto.getId());
+    }
+
+    @RequestMapping(value = "/extern", method = RequestMethod.PUT)
+    @ApiOperation("Update the TsmKCampaignZone")
+    public TsmKCampaignZoneDto update(@RequestBody TsmKCampaignZoneDto dto) {
+        //數據校驗
+        if (dto == null || dto.getReference() == null){
+            throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+        }
+        TsmKCampaignZoneDto thatDto = tsmKCampaignZoneService.find(dto.getReference());
+
+        if (thatDto == null) {
+            throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+        }
+
+        //設置數據
+        thatDto.setName(dto.getName());
+        thatDto.setPhoto(dto.getPhoto());
+        thatDto.setAltText(dto.getAltText());
+        if (dto.getCampaign() != null && dto.getCampaign() != null){
+            TsmKCampaignDto campaignDto = tsmKCampaignService.find(dto.getCampaign());
+            thatDto.setCampaign(campaignDto != null ? campaignDto.getId() : dto.getCampaign());
+        }
+        if (dto.getMerchant() != null && dto.getMerchant() != null){
+            TsmKMerchantDto merchantDto = tsmKMerchantService.find(dto.getMerchant());
+            thatDto.setMerchant(merchantDto != null ? merchantDto.getId() : dto.getMerchant());
+        }
+        if (dto.getStore() != null && dto.getStore().getReference() != null){
+            TsmKStoreDto storeDto = tsmKStoreService.find(dto.getStore().getReference());
+            thatDto.setStore(storeDto != null ? storeDto : dto.getStore());
+        }
+        if (dto.getStoreZone() != null && dto.getStoreZone().getReference() != null){
+            TsmKStoreZoneDto storeZoneDto = tsmKStoreZoneService.find(dto.getStoreZone().getReference());
+            thatDto.setStoreZone(storeZoneDto != null ? storeZoneDto : dto.getStoreZone());
+        }
+        if (dto.getProduct() != null && dto.getProduct().getReference() != null){
+            TsmKProductDto productDto = tsmKProductService.find(dto.getProduct().getReference());
+            thatDto.setProduct(productDto != null ? productDto : dto.getProduct());
+        }
+        if (dto.getClient() != null && dto.getClient() != null){
+            TsmKClientDto clientDto = tsmKClientService.find(dto.getClient());
+            thatDto.setClient(clientDto != null ? clientDto.getId() : dto.getClient());
+        }
+        if (dto.getClientAgent() != null && dto.getClientAgent() != null){
+            TsmKClientDto clientAgentDto = tsmKClientService.find(dto.getClientAgent());
+            thatDto.setClient(clientAgentDto != null ? clientAgentDto.getId() : dto.getClientAgent());
+        }
+
+        return tsmKCampaignZoneService.save(thatDto);
+    }
+
+    @RequestMapping(value = "/extern/reference/{reference}", method = RequestMethod.DELETE)
+    @ApiOperation("Delete the TsmKCampaignZone")
+    public TsmKCampaignZoneDto delete(@PathVariable String reference) {
+        TsmKCampaignZoneDto thatDto = tsmKCampaignZoneService.find(reference);
+        if (thatDto == null) {
+            throw new TsmException(TsmErrors.TSM_INTERNAL_SERVER_ERROR);
+        }
+        thatDto.setPurged(System.currentTimeMillis());
+        return tsmKCampaignZoneService.save(thatDto);
+    }
+
+    @RequestMapping(value = "/extern/reference/{reference}", method = RequestMethod.GET)
+    @ApiOperation("Find the TsmKCampaignZone")
+    public TsmKCampaignZoneDto findByReference(@PathVariable String reference) {
+        return tsmKCampaignZoneService.find(reference);
+    }
+
+    @RequestMapping(value = "/extern/page/{page}/size/{size}", method = RequestMethod.GET)
+    @ApiOperation("Fetch the TsmKCampaignZone list")
+    public Page<TsmKCampaignZoneDto> fetch(@PathVariable Integer page, @PathVariable Integer size) {
+        return tsmKCampaignZoneService.findByActivePurgedIsNullOrderByIdDesc(1, page, size);
+    }
+
 //
 //    @RequestMapping(value = "/create", method = RequestMethod.POST)
 //    @ApiOperation("Create the TsmKCampaignZone")
