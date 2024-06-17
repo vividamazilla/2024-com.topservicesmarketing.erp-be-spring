@@ -30,171 +30,171 @@ public class TsmKStoreZonePhotoServiceImpl implements TsmKStoreZonePhotoService 
 
     @Override
     public TsmKStoreZonePhotoDto save(TsmKStoreZonePhotoDto dto) {
-        ModelMapper mapper = new ModelMapper();
-        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-        mapper.map(dto, entity);
-        mapper.map(repository.save(entity), dto);
-        return dto;
+      ModelMapper mapper = new ModelMapper();
+      TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+      mapper.map(dto, entity);
+      mapper.map(repository.save(entity), dto);
+      return dto;
     }
 
     @Override
     public TsmKStoreZonePhotoDto remove(Integer id) {
-        Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
-        if (entity.orElse(null) != null) {
+      Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
+      if (entity.orElse(null) != null) {
 //            entity.get().setActive(0);
-            entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
-            TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-            new ModelMapper().map(repository.save(entity.get()), dto);
-            return dto;
-        }
-        return null;
+          entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
+          TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+          new ModelMapper().map(repository.save(entity.get()), dto);
+          return dto;
+      }
+      return null;
     }
 
     @Override
     public TsmKStoreZonePhotoDto remove(String reference) {
-        TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
+      TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
 //        entity.setActive(0);
-        entity.setPurged(new Timestamp(System.currentTimeMillis()));
-        ModelMapper mapper = new ModelMapper();
-        TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-        mapper.map(repository.save(entity), dto);
-        return dto;
+      entity.setPurged(new Timestamp(System.currentTimeMillis()));
+      ModelMapper mapper = new ModelMapper();
+      TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+      mapper.map(repository.save(entity), dto);
+      return dto;
     }
 
     @Override
     public TsmKStoreZonePhotoDto remove(TsmKStoreZonePhotoDto dto) {
-        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-        ModelMapper mapper = new ModelMapper();
-        mapper.map(dto, entity);
+      TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+      ModelMapper mapper = new ModelMapper();
+      mapper.map(dto, entity);
 //        entity.setActive(0);
-        entity.setPurged(new Timestamp(System.currentTimeMillis()));
-        mapper.map(repository.save(entity), dto);
-        return dto;
+      entity.setPurged(new Timestamp(System.currentTimeMillis()));
+      mapper.map(repository.save(entity), dto);
+      return dto;
     }
 
     @Override
     public TsmKStoreZonePhotoDto find(String reference) {
-        TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
-        if (entity != null) {
-            TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-            new ModelMapper().map(entity, dto);
-            return dto;
-        }
-        return null;
+      TsmKStoreZonePhotoEntity entity = repository.findByReference(reference);
+      if (entity != null) {
+          TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+          new ModelMapper().map(entity, dto);
+          return dto;
+      }
+      return null;
     }
 
     @Override
     public TsmKStoreZonePhotoDto find(Integer id) {
-        Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
-        if (entity.orElse(null) != null) {
-            TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-            new ModelMapper().map(entity.get(), dto);
-            return dto;
-        }
-        return null;
+      Optional<TsmKStoreZonePhotoEntity> entity = repository.findById(id);
+      if (entity.orElse(null) != null) {
+          TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+          new ModelMapper().map(entity.get(), dto);
+          return dto;
+      }
+      return null;
     }
 
     @Override
     public List<TsmKStoreZonePhotoDto> save(List<TsmKStoreZonePhotoDto> dto) {
-        List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
-        return map(repository.saveAll(entity));
+      List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
+      return map(repository.saveAll(entity));
     }
 
     @Override
     public List<TsmKStoreZonePhotoDto> remove(List<TsmKStoreZonePhotoDto> dto) {
-        for (TsmKStoreZonePhotoDto i:dto) {
+      for (TsmKStoreZonePhotoDto i:dto) {
 //            i.setActive(0);
-            i.setPurged(System.currentTimeMillis());
-        }
-        List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
-        return map(repository.saveAll(entity));
+          i.setPurged(System.currentTimeMillis());
+      }
+      List<TsmKStoreZonePhotoEntity> entity = mapReversed(dto);
+      return map(repository.saveAll(entity));
     }
 
     @Override
     public List<TsmKStoreZonePhotoDto> findByIdInOrderByIdDesc(Set<Integer> set) {
-        return map(repository.findAllById(set));
+      return map(repository.findAllById(set));
     }
 
     @Override
     public List<TsmKStoreZonePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set) {
-        return map(repository.findAllByReferenceInOrderByIdDesc(set));
+      return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
-        return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
+      return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
     }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> findByStoreZonePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer page, Integer size) {
-        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
-        new ModelMapper().map(storeZone, entity);
-        return map(repository.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
+      TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
+      new ModelMapper().map(storeZone, entity);
+      return map(repository.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(entity, new PageRequest(page, size)));
     }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, Integer page, Integer size) {
-        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-        new ModelMapper().map(tsmKStoreZonePhotoDto, entity);
-        return map(repository.findAllByOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
+      TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+      new ModelMapper().map(tsmKStoreZonePhotoDto, entity);
+      return map(repository.findAllByOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> findByExampleOrderByIdDesc(TsmKStoreZonePhotoDto tsmKStoreZonePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException {
-        TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-        new ModelMapper().map(tsmKStoreZonePhotoDto, entity);
-        if (dateFrom == null) dateFrom = "1970-01-01";
-        if (dateTo == null) dateTo = "2099-12-31";
-        List<TsmXFieldRange<? extends Comparable>> fieldRanges = new ArrayList<>();
-        fieldRanges.add(new TsmXFieldRange("made", new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateFrom + " 00:00:00"), new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTo + " 23:59:59")));
-        return map(repository.findByExampleAndRange(Example.of(entity), fieldRanges, new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
+      TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+      new ModelMapper().map(tsmKStoreZonePhotoDto, entity);
+      if (dateFrom == null) dateFrom = "1970-01-01";
+      if (dateTo == null) dateTo = "2099-12-31";
+      List<TsmXFieldRange<? extends Comparable>> fieldRanges = new ArrayList<>();
+      fieldRanges.add(new TsmXFieldRange("made", new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateFrom + " 00:00:00"), new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTo + " 23:59:59")));
+      return map(repository.findByExampleAndRange(Example.of(entity), fieldRanges, new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @Override
     public List<TsmKStoreZonePhotoDto> map(List<TsmKStoreZonePhotoEntity> source) {
-        ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKStoreZonePhotoDto> rtn = new ArrayList<>();
-        for (TsmKStoreZonePhotoEntity entity: source) {
-            TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-            mapper.map(entity, dto);
-            rtn.add(dto);
-        }
-        return rtn;
+      ModelMapper mapper = new ModelMapper();
+      ArrayList<TsmKStoreZonePhotoDto> rtn = new ArrayList<>();
+      for (TsmKStoreZonePhotoEntity entity: source) {
+          TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+          mapper.map(entity, dto);
+          rtn.add(dto);
+      }
+      return rtn;
     }
 
     @Override
     public Page<TsmKStoreZonePhotoDto> map(Page<TsmKStoreZonePhotoEntity> source) {
-        ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKStoreZonePhotoDto> rtn = new ArrayList<>();
-        for (TsmKStoreZonePhotoEntity entity: source) {
-            TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
-            mapper.map(entity, dto);
-            rtn.add(dto);
-        }
-        return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
+      ModelMapper mapper = new ModelMapper();
+      ArrayList<TsmKStoreZonePhotoDto> rtn = new ArrayList<>();
+      for (TsmKStoreZonePhotoEntity entity: source) {
+          TsmKStoreZonePhotoDto dto = new TsmKStoreZonePhotoDto();
+          mapper.map(entity, dto);
+          rtn.add(dto);
+      }
+      return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
     }
 
     @Override
     public List<TsmKStoreZonePhotoEntity> mapReversed(List<TsmKStoreZonePhotoDto> source) {
-        ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
-        for (TsmKStoreZonePhotoDto dto: source) {
-            TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-            mapper.map(dto, entity);
-            rtn.add(entity);
-        }
-        return rtn;
+      ModelMapper mapper = new ModelMapper();
+      ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
+      for (TsmKStoreZonePhotoDto dto: source) {
+          TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+          mapper.map(dto, entity);
+          rtn.add(entity);
+      }
+      return rtn;
     }
 
     @Override
     public Page<TsmKStoreZonePhotoEntity> mapReversed(Page<TsmKStoreZonePhotoDto> source) {
-        ModelMapper mapper = new ModelMapper();
-        ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
-        for (TsmKStoreZonePhotoDto dto: source) {
-            TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
-            mapper.map(dto, entity);
-            rtn.add(entity);
-        }
-        return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
+      ModelMapper mapper = new ModelMapper();
+      ArrayList<TsmKStoreZonePhotoEntity> rtn = new ArrayList<>();
+      for (TsmKStoreZonePhotoDto dto: source) {
+          TsmKStoreZonePhotoEntity entity = new TsmKStoreZonePhotoEntity();
+          mapper.map(dto, entity);
+          rtn.add(entity);
+      }
+      return new PageImpl<>(rtn, source.getPageable(), source.getTotalElements());
     }
 }

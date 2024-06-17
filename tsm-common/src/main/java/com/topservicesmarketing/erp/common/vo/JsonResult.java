@@ -11,52 +11,52 @@ public class JsonResult<T> implements Serializable {
     public static final int ERROR = 1;  
     public static final int FAIL = 2;  
     public static final String MESSAGE = "成功";  
-      
-      
+
+
     private int state;  
     private String message;  
     private T data;  
-      
+
     //构造方法  
     public JsonResult() {  
-        state = SUCCESS;  
-        message = MESSAGE;  
+      state = SUCCESS;
+      message = MESSAGE;
     }  
     public JsonResult (T data){  
-        state = SUCCESS;  
-        this.data = data;  
+      state = SUCCESS;
+      this.data = data;
     } 
     public JsonResult (int state,String  message){  
-        this.state = state;  
-        this.message = message;  
+      this.state = state;
+      this.message = message;
     }  
   
     public JsonResult (Throwable e){  
-        state = ERROR;  
-        this.message = e.getMessage();  
+      state = ERROR;
+      this.message = e.getMessage();
     }  
     //get AND set 方法  
     public int getState() {  
-        return state;  
+      return state;
     }  
     public void setState(int state) {  
-        this.state = state;  
+      this.state = state;
     }  
     public String getMessage() {  
-        return message;  
+      return message;
     }  
     public void setMessage(String message) {  
-        this.message = message;  
+      this.message = message;
     }  
     public T getData() {  
-        return data;  
+      return data;
     }  
     public void setData(T data) {  
-        this.data = data;  
+      this.data = data;
     }  
     @Override  
     public String toString() {  
-        return "JsonResult [state=" + state + ", message=" + message + ", data=" + data + "]";  
+      return "JsonResult [state=" + state + ", message=" + message + ", data=" + data + "]";
     }
 	public JsonResult(int state, String message, T data) {
 		super();
@@ -64,8 +64,8 @@ public class JsonResult<T> implements Serializable {
 		this.message = message;
 		this.data = data;
 	}  
-      
-      
-      
+
+
+
 
 }

@@ -1,8 +1,5 @@
 package com.topservicesmarketing.erp.dto.miscellaneous;
 
-import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Time;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -23,82 +20,82 @@ public class TsmLL10nDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getRandition() {
-        return randition;
+      return randition;
     }
 
     public void setRandition(String randition) {
-        this.randition = randition;
+      this.randition = randition;
     }
 
     public String getEnUS() {
-        return enUS;
+      return enUS;
     }
 
     public void setEnUS(String enUS) {
-        this.enUS = enUS;
+      this.enUS = enUS;
     }
 
     public String getZhHK() {
-        return zhHK;
+      return zhHK;
     }
 
     public void setZhHK(String zhHK) {
-        this.zhHK = zhHK;
+      this.zhHK = zhHK;
     }
 
     public String getZhTW() {
-        return zhTW;
+      return zhTW;
     }
 
     public void setZhTW(String zhTW) {
-        this.zhTW = zhTW;
+      this.zhTW = zhTW;
     }
 
     public String getZhHans() {
-        return zhHans;
+      return zhHans;
     }
 
     public void setZhHans(String zhHans) {
-        this.zhHans = zhHans;
+      this.zhHans = zhHans;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

@@ -14,11 +14,11 @@ public class TsmKCampaignZoneDto {
     private Integer campaign;
     private String name;
     private Integer merchant;
-    private Integer store;
+    private TsmKStoreDto store;
     private TsmKStoreZoneDto storeZone;
     private TsmKProductDto product;
-    private TsmKClientDto client;
-    private TsmKClientDto clientAgent;
+    private Integer client;
+    private Integer clientAgent;
     private Date activeFrom;
     private Date activeTil;
     private String photo;
@@ -29,146 +29,146 @@ public class TsmKCampaignZoneDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public Integer getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(Integer campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public Integer getMerchant() {
-        return merchant;
+      return merchant;
     }
 
     public void setMerchant(Integer merchant) {
-        this.merchant = merchant;
+      this.merchant = merchant;
     }
 
-    public Integer getStore() {
-        return store;
+    public TsmKStoreDto getStore() {
+      return store;
     }
 
-    public void setStore(Integer store) {
-        this.store = store;
+    public void setStore(TsmKStoreDto store) {
+      this.store = store;
     }
 
     public TsmKStoreZoneDto getStoreZone() {
-        return storeZone;
+      return storeZone;
     }
 
     public void setStoreZone(TsmKStoreZoneDto storeZone) {
-        this.storeZone = storeZone;
+      this.storeZone = storeZone;
     }
 
     public TsmKProductDto getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductDto product) {
-        this.product = product;
+      this.product = product;
     }
 
-    public TsmKClientDto getClient() {
-        return client;
+    public Integer getClient() {
+      return client;
     }
 
-    public void setClient(TsmKClientDto client) {
-        this.client = client;
+    public void setClient(Integer client) {
+      this.client = client;
     }
 
-    public TsmKClientDto getClientAgent() {
-        return clientAgent;
+    public Integer getClientAgent() {
+      return clientAgent;
     }
 
-    public void setClientAgent(TsmKClientDto clientAgent) {
-        this.clientAgent = clientAgent;
+    public void setClientAgent(Integer clientAgent) {
+      this.clientAgent = clientAgent;
     }
 
     public Date getActiveFrom() {
-        return activeFrom;
+      return activeFrom;
     }
 
     public void setActiveFrom(Date activeFrom) {
-        this.activeFrom = activeFrom;
+      this.activeFrom = activeFrom;
     }
 
     public Date getActiveTil() {
-        return activeTil;
+      return activeTil;
     }
 
     public void setActiveTil(Date activeTil) {
-        this.activeTil = activeTil;
+      this.activeTil = activeTil;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

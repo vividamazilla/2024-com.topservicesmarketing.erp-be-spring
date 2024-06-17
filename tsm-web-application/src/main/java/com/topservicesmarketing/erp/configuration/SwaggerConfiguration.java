@@ -18,19 +18,19 @@ public class SwaggerConfiguration {
 
     @Bean
     public Docket api(){
-        return new Docket(DocumentationType.SWAGGER_2)
-                .select()
-                .apis(RequestHandlerSelectors.basePackage(this.getClass().getPackage().getName().toString()))
-                .build()
-                .apiInfo(new ApiInfo(
-                        "Top Services Marketing - ERP Engine",
-                        "RESTful API Documentation",
-                        "1.0",
-                        null,
-                        new Contact("Vivid Amazilla Cloud Information Technology Limited", null, null),
-                        null,
-                        null
-                ));
+      return new Docket(DocumentationType.SWAGGER_2)
+              .select()
+              .apis(RequestHandlerSelectors.basePackage(this.getClass().getPackage().getName().toString()))
+              .build()
+              .apiInfo(new ApiInfo(
+                      "Top Services Marketing - ERP Engine",
+                      "RESTful API Documentation",
+                      "1.0",
+                      null,
+                      new Contact("Vivid Amazilla Cloud Information Technology Limited", null, null),
+                      null,
+                      null
+              ));
     }
 
 }

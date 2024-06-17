@@ -11,15 +11,15 @@ import java.io.IOException;
 public class TsmJSONUtil {
 
     public static synchronized boolean isJSON(String in) {
-        boolean valid = true;
-        try{
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.readTree(in);
-        } catch(JsonProcessingException e){
-            valid = false;
-        } catch (IOException e) {
-            valid = false;
-        }
-        return valid;
+      boolean valid = true;
+      try{
+          ObjectMapper mapper = new ObjectMapper();
+          mapper.readTree(in);
+      } catch(JsonProcessingException e){
+          valid = false;
+      } catch (IOException e) {
+          valid = false;
+      }
+      return valid;
     }
 }

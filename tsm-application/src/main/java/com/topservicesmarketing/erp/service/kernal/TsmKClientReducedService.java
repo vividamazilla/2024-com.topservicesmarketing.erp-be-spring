@@ -1,8 +1,6 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKClientDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKClientReducedDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKClientReducedEntity;
 import org.springframework.data.domain.Page;
 

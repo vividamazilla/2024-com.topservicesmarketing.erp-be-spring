@@ -6,6 +6,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -16,9 +17,15 @@ public interface TsmKStaffRosterRepository extends TsmXJpaRangeRepository<TsmKSt
 
     TsmKStaffRosterEntity findByReference(String reference);
 
+    TsmKStaffRosterEntity findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateDesc(TsmKUserEntity user, Date date);
+
+    List<TsmKStaffRosterEntity> findByUserAndDutyDateBetweenOrderByDutyDateDesc(TsmKUserEntity user, Date from, Date to);
+
     List<TsmKStaffRosterEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKStaffRosterEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKStaffRosterEntity> findAllByUserEqualsAndCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, TsmKCampaignEntity campaign, Integer active);
 
     Page<TsmKStaffRosterEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

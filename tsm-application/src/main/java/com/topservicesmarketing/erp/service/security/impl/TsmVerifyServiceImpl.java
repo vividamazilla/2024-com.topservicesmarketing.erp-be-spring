@@ -31,27 +31,27 @@ public class TsmVerifyServiceImpl implements TsmVerifyService {
 
     @Override
     public void sendVerificationCode(TsmKUserDto tsmKUserDto, Integer tpn, Long number) {
-        Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
-        Verification verification = Verification.creator(tsmTwilioServiceSid, "+" + tpn.toString() + number.toString(), "sms").create();
+      Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
+      Verification verification = Verification.creator(tsmTwilioServiceSid, "+" + tpn.toString() + number.toString(), "sms").create();
     }
 
     @Override
     public boolean checkVerificationCode(TsmKUserDto TsmKUserDto, Integer tpn, Long number, String code) {
-        Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
-        Service service = Service.fetcher(tsmTwilioServiceSid).fetch();
-        if (code.length() != service.getCodeLength()) return false;
-        VerificationCheck verificationCheck = // VerificationCheck.creator(ecmTwilioServiceSid).setCode(code).setTo("+" + tpn + number).create();
-                VerificationCheck.creator(tsmTwilioServiceSid, code).setTo("+" + tpn.toString() + number.toString()).create();
-        return verificationCheck.getStatus().equalsIgnoreCase("approved");
+      Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
+      Service service = Service.fetcher(tsmTwilioServiceSid).fetch();
+      if (code.length() != service.getCodeLength()) return false;
+      VerificationCheck verificationCheck = // VerificationCheck.creator(ecmTwilioServiceSid).setCode(code).setTo("+" + tpn + number).create();
+              VerificationCheck.creator(tsmTwilioServiceSid, code).setTo("+" + tpn.toString() + number.toString()).create();
+      return verificationCheck.getStatus().equalsIgnoreCase("approved");
     }
 
     @Override
     public boolean checkVerificationCodeByIdentifier(TsmKUserDto TsmKUserDto, String identifier, String code) {
-        Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
-        Service service = Service.fetcher(tsmTwilioServiceSid).fetch();
-        if (code.length() != service.getCodeLength()) return false;
-        VerificationCheck verificationCheck = // VerificationCheck.creator(ecmTwilioServiceSid).setCode(code).setTo("+" + tpn + number).create();
-                VerificationCheck.creator(tsmTwilioServiceSid, code).setTo("+" + identifier).create();
-        return verificationCheck.getStatus().equalsIgnoreCase("approved");
+      Twilio.init(tsmTwilioAccountSid, tsmTwilioAuthToken);
+      Service service = Service.fetcher(tsmTwilioServiceSid).fetch();
+      if (code.length() != service.getCodeLength()) return false;
+      VerificationCheck verificationCheck = // VerificationCheck.creator(ecmTwilioServiceSid).setCode(code).setTo("+" + tpn + number).create();
+              VerificationCheck.creator(tsmTwilioServiceSid, code).setTo("+" + identifier).create();
+      return verificationCheck.getStatus().equalsIgnoreCase("approved");
     }
 }

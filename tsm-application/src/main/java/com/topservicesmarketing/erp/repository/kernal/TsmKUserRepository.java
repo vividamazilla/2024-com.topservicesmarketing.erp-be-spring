@@ -17,6 +17,8 @@ public interface TsmKUserRepository extends TsmXJpaRangeRepository<TsmKUserEntit
 
     TsmKUserEntity findByReference(String reference);
 
+    TsmKUserEntity findByIdentifier(String identifier);
+
     List<TsmKUserEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKUserEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);

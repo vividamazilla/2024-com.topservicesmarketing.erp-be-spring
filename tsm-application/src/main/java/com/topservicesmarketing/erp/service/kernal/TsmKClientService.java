@@ -14,40 +14,40 @@ import java.util.Set;
  */
 public interface TsmKClientService {
 
-      TsmKClientDto save(TsmKClientDto dto);
+    TsmKClientDto save(TsmKClientDto dto);
 
-      TsmKClientDto remove(Integer id);
+    TsmKClientDto remove(Integer id);
 
-      TsmKClientDto remove(String reference);
+    TsmKClientDto remove(String reference);
 
-      TsmKClientDto remove(TsmKClientDto dto);
+    TsmKClientDto remove(TsmKClientDto dto);
 
-      TsmKClientDto find(Integer id);
+    TsmKClientDto find(Integer id);
 
-      TsmKClientDto find(String reference);
+    TsmKClientDto find(String reference);
 
-      List<TsmKClientDto> save(List<TsmKClientDto> dto);
+    List<TsmKClientDto> save(List<TsmKClientDto> dto);
 
-      List<TsmKClientDto> remove(List<TsmKClientDto> dto);
+    List<TsmKClientDto> remove(List<TsmKClientDto> dto);
 
-      List<TsmKClientDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKClientDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKClientDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKClientDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKClientDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKClientDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKClientDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size);
+    Page<TsmKClientDto> findBySalesFollowUpActivePurgedIsNullOrderByIdDesc(TsmKUserDto salesFollowUp, Integer active, Integer page, Integer size);
 
-      Page<TsmKClientDto> findByExampleOrderByIdDesc(TsmKClientDto tsmKClientDto, Integer page, Integer size);
+    Page<TsmKClientDto> findByExampleOrderByIdDesc(TsmKClientDto tsmKClientDto, Integer page, Integer size);
 
-      Page<TsmKClientDto> findByExampleOrderByIdDesc(TsmKClientDto tsmKClientDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKClientDto> findByExampleOrderByIdDesc(TsmKClientDto tsmKClientDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKClientDto> map(List<TsmKClientEntity> source);
+    List<TsmKClientDto> map(List<TsmKClientEntity> source);
 
-      Page<TsmKClientDto> map(Page<TsmKClientEntity> source);
+    Page<TsmKClientDto> map(Page<TsmKClientEntity> source);
 
-      List<TsmKClientEntity> mapReversed(List<TsmKClientDto> source);
+    List<TsmKClientEntity> mapReversed(List<TsmKClientDto> source);
 
-      Page<TsmKClientEntity> mapReversed(Page<TsmKClientDto> source);
+    Page<TsmKClientEntity> mapReversed(Page<TsmKClientDto> source);
 
 }

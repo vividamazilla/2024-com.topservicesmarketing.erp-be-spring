@@ -1,6 +1,5 @@
 package com.topservicesmarketing.erp.repository.miscellaneous;
 
-
 import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLStoreGradeEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
@@ -20,6 +19,8 @@ public interface TsmLStoreGradeRepository extends TsmXJpaRangeRepository<TsmLSto
     List<TsmLStoreGradeEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmLStoreGradeEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmLStoreGradeEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
 
     Page<TsmLStoreGradeEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

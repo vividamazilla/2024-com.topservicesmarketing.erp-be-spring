@@ -16,12 +16,12 @@ public class TsmXExampleSpecification<T> implements Specification<T> {
     private final Example<T> example;
 
     public TsmXExampleSpecification(Example<T> example) {
-        Assert.notNull(example, "Example must not be null!");
-        this.example = example;
+      Assert.notNull(example, "Example must not be null!");
+      this.example = example;
     }
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        return getPredicate(root, criteriaBuilder, example);
+      return getPredicate(root, criteriaBuilder, example);
     }
 }

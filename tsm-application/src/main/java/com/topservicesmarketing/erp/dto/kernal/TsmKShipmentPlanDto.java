@@ -22,98 +22,98 @@ public class TsmKShipmentPlanDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKCampaignDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKCampaignDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKCampaignDto getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignDto campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public TsmKMerchantDto getMerchant() {
-        return merchant;
+      return merchant;
     }
 
     public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+      this.merchant = merchant;
     }
 
     public TsmKStoreDto getStore() {
-        return store;
+      return store;
     }
 
     public void setStore(TsmKStoreDto store) {
-        this.store = store;
+      this.store = store;
     }
 
     public TsmKStoreZoneDto getStoreZone() {
-        return storeZone;
+      return storeZone;
     }
 
     public void setStoreZone(TsmKStoreZoneDto storeZone) {
-        this.storeZone = storeZone;
+      this.storeZone = storeZone;
     }
 
     public TsmKProductDto getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductDto product) {
-        this.product = product;
+      this.product = product;
     }
 
     public Integer getQuantity() {
-        return quantity;
+      return quantity;
     }
 
     public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
+      this.quantity = quantity;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

@@ -35,11 +35,11 @@ public final  class TsmQRCodeUtil {
     private static String objStaticPath = TsmQRCodeUtil.class.getClassLoader().getResource("/").getPath().replace("classes", "static");
 
     public static boolean isLinux() {
-        return System.getProperty("os.name").toLowerCase().contains("linux");
+      return System.getProperty("os.name").toLowerCase().contains("linux");
     }
 
     public static boolean isWindows() {
-        return System.getProperty("os.name").toLowerCase().contains("windows");
+      return System.getProperty("os.name").toLowerCase().contains("windows");
     }
 
     /**
@@ -54,33 +54,33 @@ public final  class TsmQRCodeUtil {
      */
     public static String generateQRCode(String text, int width, int height, String format) throws Exception {
 
-        Hashtable<EncodeHintType, Object> hints = new Hashtable<>();
-        // 解码设置编码方式为：utf-8，
-        hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
-        //优化精度
-        BitMatrix bitMatrix = new MultiFormatWriter().encode(text, BarcodeFormat.QR_CODE, width, height, hints);
+      Hashtable<EncodeHintType, Object> hints = new Hashtable<>();
+      // 解码设置编码方式为：utf-8，
+      hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
+      //优化精度
+      BitMatrix bitMatrix = new MultiFormatWriter().encode(text, BarcodeFormat.QR_CODE, width, height, hints);
 
-        String osName = System.getProperties().getProperty("os.name");
-        String pathName=null;
-        String nowTime = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
-        if(isLinux()){
-            pathName  = "/home/lockis/"+nowTime+"QrCode.jpg";
-        }else if (isWindows()){
-           //target\b1b73a5a-1361-11eb-adc1-0242ac120002
-            String strPath = ContextLoader.getCurrentWebApplicationContext().getServletContext().getRealPath("/");
-            pathName  =strPath+"lockis\\"+nowTime+"QrCode.jpg";
-        }else {
-            return "other system";
-        }
+      String osName = System.getProperties().getProperty("os.name");
+      String pathName=null;
+      String nowTime = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
+      if(isLinux()){
+          pathName  = "/home/lockis/"+nowTime+"QrCode.jpg";
+      }else if (isWindows()){
+         //target\b1b73a5a-1361-11eb-adc1-0242ac120002
+          String strPath = ContextLoader.getCurrentWebApplicationContext().getServletContext().getRealPath("/");
+          pathName  =strPath+"lockis\\"+nowTime+"QrCode.jpg";
+      }else {
+          return "other system";
+      }
 
-        File outputFile = new File(pathName);
-        if (!outputFile.exists()) {
-            outputFile.mkdirs();
-        }
-        MatrixToImageWriter.writeToFile(bitMatrix, format, outputFile);//已过时
-        //FileOutputStream outputStream = new FileOutputStream(pathName);
-        // MatrixToImageWriter.writeToStream(bitMatrix,format,outputStream);
-        return pathName;
+      File outputFile = new File(pathName);
+      if (!outputFile.exists()) {
+          outputFile.mkdirs();
+      }
+      MatrixToImageWriter.writeToFile(bitMatrix, format, outputFile);//已过时
+      //FileOutputStream outputStream = new FileOutputStream(pathName);
+      // MatrixToImageWriter.writeToStream(bitMatrix,format,outputStream);
+      return pathName;
     }
 
 
@@ -91,33 +91,33 @@ public final  class TsmQRCodeUtil {
 
 
     public static BufferedImage toBufferedImage(BitMatrix matrix) {
-        int width = matrix.getWidth();
-        int height = matrix.getHeight();
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                image.setRGB(x, y, matrix.get(x, y) ? BLACK : WHITE);
-            }
-        }
-        return image;
+      int width = matrix.getWidth();
+      int height = matrix.getHeight();
+      BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+      for (int x = 0; x < width; x++) {
+          for (int y = 0; y < height; y++) {
+              image.setRGB(x, y, matrix.get(x, y) ? BLACK : WHITE);
+          }
+      }
+      return image;
     }
 
     //输出为文件
     public static void writeToFile(BitMatrix matrix, String format, File file)
-            throws IOException {
-        BufferedImage image = toBufferedImage(matrix);
-        if (!ImageIO.write(image, format, file)) {
-            throw new IOException("Could not write an image of format " + format + " to " + file);
-        }
+          throws IOException {
+      BufferedImage image = toBufferedImage(matrix);
+      if (!ImageIO.write(image, format, file)) {
+          throw new IOException("Could not write an image of format " + format + " to " + file);
+      }
     }
 
     //输出为流
     public static void writeToStream(BitMatrix matrix, String format, OutputStream stream)
-            throws IOException {
-        BufferedImage image = toBufferedImage(matrix);
-        if (!ImageIO.write(image, format, stream)) {
-            throw new IOException("Could not write an image of format " + format);
-        }
+          throws IOException {
+      BufferedImage image = toBufferedImage(matrix);
+      if (!ImageIO.write(image, format, stream)) {
+          throw new IOException("Could not write an image of format " + format);
+      }
     }
     /**
      * 解析指定路径下的二维码图片
@@ -125,31 +125,31 @@ public final  class TsmQRCodeUtil {
      * @return
      */
     public static String parseQRCode(String filePath) {
-        String content = "";
-        try {
-            File file = new File(filePath);
-            BufferedImage image = ImageIO.read(file);
-            LuminanceSource source = new BufferedImageLuminanceSource(image);
-            Binarizer binarizer = new HybridBinarizer(source);
-            BinaryBitmap binaryBitmap = new BinaryBitmap(binarizer);
-            Map<DecodeHintType, Object> hints = new HashMap<>();
-            // 解码设置编码方式为：utf-8，
-            hints.put(DecodeHintType.CHARACTER_SET, "UTF-8");
-            //优化精度
-            hints.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
-            //复杂模式，开启PURE_BARCODE模式
-            hints.put(DecodeHintType.PURE_BARCODE, Boolean.TRUE);
-            MultiFormatReader formatReader = new MultiFormatReader();
-            Result result = formatReader.decode(binaryBitmap, hints);
+      String content = "";
+      try {
+          File file = new File(filePath);
+          BufferedImage image = ImageIO.read(file);
+          LuminanceSource source = new BufferedImageLuminanceSource(image);
+          Binarizer binarizer = new HybridBinarizer(source);
+          BinaryBitmap binaryBitmap = new BinaryBitmap(binarizer);
+          Map<DecodeHintType, Object> hints = new HashMap<>();
+          // 解码设置编码方式为：utf-8，
+          hints.put(DecodeHintType.CHARACTER_SET, "UTF-8");
+          //优化精度
+          hints.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
+          //复杂模式，开启PURE_BARCODE模式
+          hints.put(DecodeHintType.PURE_BARCODE, Boolean.TRUE);
+          MultiFormatReader formatReader = new MultiFormatReader();
+          Result result = formatReader.decode(binaryBitmap, hints);
 
-            System.out.println("result 为：" + result.toString());
-            System.out.println("resultFormat 为：" + result.getBarcodeFormat());
-            System.out.println("resultText 为：" + result.getText());
-            //设置返回值
-            content = result.getText();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return content;
+          System.out.println("result 为：" + result.toString());
+          System.out.println("resultFormat 为：" + result.getBarcodeFormat());
+          System.out.println("resultText 为：" + result.getText());
+          //设置返回值
+          content = result.getText();
+      } catch (Exception e) {
+          e.printStackTrace();
+      }
+      return content;
     }
 }

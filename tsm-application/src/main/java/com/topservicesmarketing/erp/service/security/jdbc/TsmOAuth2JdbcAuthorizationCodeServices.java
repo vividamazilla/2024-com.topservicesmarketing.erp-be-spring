@@ -14,10 +14,10 @@ public class TsmOAuth2JdbcAuthorizationCodeServices extends JdbcAuthorizationCod
     private static final String TSM_DEFAULT_DELETE_STATEMENT = "delete from tsm_xOAuth2_code where code = ?";
 
     public TsmOAuth2JdbcAuthorizationCodeServices(DataSource dataSource) {
-        super(dataSource);
-        this.setSelectAuthenticationSql(TSM_DEFAULT_SELECT_STATEMENT);
-        this.setInsertAuthenticationSql(TSM_DEFAULT_INSERT_STATEMENT);
-        this.setDeleteAuthenticationSql(TSM_DEFAULT_DELETE_STATEMENT);
+      super(dataSource);
+      this.setSelectAuthenticationSql(TSM_DEFAULT_SELECT_STATEMENT);
+      this.setInsertAuthenticationSql(TSM_DEFAULT_INSERT_STATEMENT);
+      this.setDeleteAuthenticationSql(TSM_DEFAULT_DELETE_STATEMENT);
     }
 
 }

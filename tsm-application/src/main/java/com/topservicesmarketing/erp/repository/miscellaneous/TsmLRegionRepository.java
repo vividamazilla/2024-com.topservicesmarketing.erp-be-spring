@@ -20,6 +20,8 @@ public interface TsmLRegionRepository extends TsmXJpaRangeRepository<TsmLRegionE
 
     List<TsmLRegionEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmLRegionEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmLRegionEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLRegionEntity> findAllByOrderByIdDesc(Example<TsmLRegionEntity> example, Pageable pageable);

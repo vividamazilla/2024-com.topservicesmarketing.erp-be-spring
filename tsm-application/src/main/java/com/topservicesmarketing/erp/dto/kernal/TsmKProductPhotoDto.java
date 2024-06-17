@@ -1,8 +1,5 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
-import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Time;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -20,58 +17,58 @@ public class TsmKProductPhotoDto {
     private Long purged;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKProductDto getProduct() {
-        return product;
+      return product;
     }
 
     public void setProduct(TsmKProductDto product) {
-        this.product = product;
+      this.product = product;
     }
 
     public String getPhoto() {
-        return photo;
+      return photo;
     }
 
     public void setPhoto(String photo) {
-        this.photo = photo;
+      this.photo = photo;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

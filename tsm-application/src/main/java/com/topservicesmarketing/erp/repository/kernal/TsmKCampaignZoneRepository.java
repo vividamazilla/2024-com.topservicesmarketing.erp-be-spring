@@ -1,6 +1,5 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-
 import com.topservicesmarketing.erp.jpa.entity.kernal.*;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
@@ -20,6 +19,8 @@ public interface TsmKCampaignZoneRepository extends TsmXJpaRangeRepository<TsmKC
     List<TsmKCampaignZoneEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKCampaignZoneEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKCampaignZoneEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
 
     Page<TsmKCampaignZoneEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

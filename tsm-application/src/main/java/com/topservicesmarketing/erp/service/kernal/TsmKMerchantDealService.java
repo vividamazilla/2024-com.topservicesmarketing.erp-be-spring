@@ -14,40 +14,40 @@ import java.util.Set;
  */
 public interface TsmKMerchantDealService {
 
-      TsmKMerchantDealDto save(TsmKMerchantDealDto dto);
+    TsmKMerchantDealDto save(TsmKMerchantDealDto dto);
 
-      TsmKMerchantDealDto remove(Integer id);
+    TsmKMerchantDealDto remove(Integer id);
 
-      TsmKMerchantDealDto remove(String reference);
+    TsmKMerchantDealDto remove(String reference);
 
-      TsmKMerchantDealDto remove(TsmKMerchantDealDto dto);
+    TsmKMerchantDealDto remove(TsmKMerchantDealDto dto);
 
-      TsmKMerchantDealDto find(Integer id);
+    TsmKMerchantDealDto find(Integer id);
 
-      TsmKMerchantDealDto find(String reference);
+    TsmKMerchantDealDto find(String reference);
 
-      List<TsmKMerchantDealDto> save(List<TsmKMerchantDealDto> dto);
+    List<TsmKMerchantDealDto> save(List<TsmKMerchantDealDto> dto);
 
-      List<TsmKMerchantDealDto> remove(List<TsmKMerchantDealDto> dto);
+    List<TsmKMerchantDealDto> remove(List<TsmKMerchantDealDto> dto);
 
-      List<TsmKMerchantDealDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKMerchantDealDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKMerchantDealDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKMerchantDealDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKMerchantDealDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKMerchantDealDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKMerchantDealDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+    Page<TsmKMerchantDealDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
 
-      Page<TsmKMerchantDealDto> findByExampleOrderByIdDesc(TsmKMerchantDealDto tsmKMerchantDealDto, Integer page, Integer size);
+    Page<TsmKMerchantDealDto> findByExampleOrderByIdDesc(TsmKMerchantDealDto tsmKMerchantDealDto, Integer page, Integer size);
 
-      Page<TsmKMerchantDealDto> findByExampleOrderByIdDesc(TsmKMerchantDealDto tsmKMerchantDealDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKMerchantDealDto> findByExampleOrderByIdDesc(TsmKMerchantDealDto tsmKMerchantDealDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKMerchantDealDto> map(List<TsmKMerchantDealEntity> source);
+    List<TsmKMerchantDealDto> map(List<TsmKMerchantDealEntity> source);
 
-      Page<TsmKMerchantDealDto> map(Page<TsmKMerchantDealEntity> source);
+    Page<TsmKMerchantDealDto> map(Page<TsmKMerchantDealEntity> source);
 
-      List<TsmKMerchantDealEntity> mapReversed(List<TsmKMerchantDealDto> source);
+    List<TsmKMerchantDealEntity> mapReversed(List<TsmKMerchantDealDto> source);
 
-      Page<TsmKMerchantDealEntity> mapReversed(Page<TsmKMerchantDealDto> source);
+    Page<TsmKMerchantDealEntity> mapReversed(Page<TsmKMerchantDealDto> source);
 
 }

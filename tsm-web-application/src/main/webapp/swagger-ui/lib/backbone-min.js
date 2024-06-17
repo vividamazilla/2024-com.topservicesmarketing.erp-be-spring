@@ -7,9 +7,9 @@
 // automatically to views in the constructor - we need to keep that.
 Backbone.View = (function(View) {
    return View.extend({
-        constructor: function(options) {
-            this.options = options || {};
-            View.apply(this, arguments);
-        }
+      constructor: function(options) {
+          this.options = options || {};
+          View.apply(this, arguments);
+      }
     });
 })(Backbone.View);

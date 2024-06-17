@@ -57,65 +57,65 @@ public class TsmFCMUtil {
      * @return
      */
     public static StringBuffer refreshAccessToken() {
-        try {
+      try {
 
-            /**
-             * 创建消息json对象
-             * {
-             *   "client_id": "1081604779310-s3v433f124mtvdul7f32bofrlhlspe4q.apps.googleusercontent.com",
-             *   "client_secret": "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",
-             *   "refresh_token": "1//0eCqULrA8_qiACgYIARAAGA4SNwF-L9Ir6mXmoNjBymrMhbhi2r-2OqukoNKKk5onxs3_xp3yO_gZEBn4PDKScjFJO9mEsPBB_zc",
-             *     "scope": "https://www.googleapis.com/auth/firebase.messaging",
-             *   "grant_type": "refresh_token"
-             * }
-             */
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("client_id",CLIENT_ID);
-            jsonObject.put("client_secret",CLIENT_SECRET);
-            jsonObject.put("refresh_token",REFRESH_TOKEN);
-            jsonObject.put("scope",SCOPE);
-            jsonObject.put("grant_type",GRANT_TYPE);
+          /**
+           * 创建消息json对象
+           * {
+           *   "client_id": "1081604779310-s3v433f124mtvdul7f32bofrlhlspe4q.apps.googleusercontent.com",
+           *   "client_secret": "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",
+           *   "refresh_token": "1//0eCqULrA8_qiACgYIARAAGA4SNwF-L9Ir6mXmoNjBymrMhbhi2r-2OqukoNKKk5onxs3_xp3yO_gZEBn4PDKScjFJO9mEsPBB_zc",
+           *     "scope": "https://www.googleapis.com/auth/firebase.messaging",
+           *   "grant_type": "refresh_token"
+           * }
+           */
+          JSONObject jsonObject = new JSONObject();
+          jsonObject.put("client_id",CLIENT_ID);
+          jsonObject.put("client_secret",CLIENT_SECRET);
+          jsonObject.put("refresh_token",REFRESH_TOKEN);
+          jsonObject.put("scope",SCOPE);
+          jsonObject.put("grant_type",GRANT_TYPE);
 
-            /**
-             * 创建URL链接
-             */
-            URL url = new URL(REFRESH_TOKEN_URL);
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestProperty("Content-Type", "application/json; UTF-8");
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setDoInput(true);
+          /**
+           * 创建URL链接
+           */
+          URL url = new URL(REFRESH_TOKEN_URL);
+          HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+          connection.setRequestProperty("Content-Type", "application/json; UTF-8");
+          connection.setRequestMethod("POST");
+          connection.setDoOutput(true);
+          connection.setDoInput(true);
 
-            PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
-            pw.print(jsonObject);
-            pw.flush();
-            pw.close();
-            //链接http
-            connection.connect();
+          PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
+          pw.print(jsonObject);
+          pw.flush();
+          pw.close();
+          //链接http
+          connection.connect();
 
-            //获取响应码
-            int code = connection.getResponseCode();
-            if (code == 200){
-                //请求成功
-                System.out.println("Refresh Token 成功");
-            }else {
-                //请求失败 错误反馈
-                System.out.println("Refresh Token 失败");
-            }
-            //获取响应正文
-            BufferedReader reader = null;
-            StringBuffer resultBuffer = new StringBuffer();
-            String tempLine = null;
-            reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            while ((tempLine = reader.readLine()) != null) {
-                resultBuffer.append(tempLine);
-            }
-            reader.close();
+          //获取响应码
+          int code = connection.getResponseCode();
+          if (code == 200){
+              //请求成功
+              System.out.println("Refresh Token 成功");
+          }else {
+              //请求失败 错误反馈
+              System.out.println("Refresh Token 失败");
+          }
+          //获取响应正文
+          BufferedReader reader = null;
+          StringBuffer resultBuffer = new StringBuffer();
+          String tempLine = null;
+          reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+          while ((tempLine = reader.readLine()) != null) {
+              resultBuffer.append(tempLine);
+          }
+          reader.close();
 
-            return resultBuffer;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+          return resultBuffer;
+      } catch (IOException e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -127,73 +127,73 @@ public class TsmFCMUtil {
      * @return 请求结果
      */
     public static StringBuffer sendToSpecificDeviceHttp(String accessToken,String devToken,String body,String title) {
-        try {
+      try {
 
-            /**
-             * 创建消息json对象
-             * (需要优化写法)
-             * {
-             *    "message":{
-             *       "token":"c3XgZcuRRKe......ZyqdaFwlv585M",
-             *       "notification":{
-             *         "body":"hello!",
-             *         "title":"EC Match Message"
-             *       }
-             *    }
-             * }
-             */
-            JSONObject notificationJson = new JSONObject();
-            notificationJson.put("body",body);
-            notificationJson.put("title",title);
+          /**
+           * 创建消息json对象
+           * (需要优化写法)
+           * {
+           *    "message":{
+           *       "token":"c3XgZcuRRKe......ZyqdaFwlv585M",
+           *       "notification":{
+           *         "body":"hello!",
+           *         "title":"EC Match Message"
+           *       }
+           *    }
+           * }
+           */
+          JSONObject notificationJson = new JSONObject();
+          notificationJson.put("body",body);
+          notificationJson.put("title",title);
 
-            JSONObject messageJson = new JSONObject();
-            messageJson.put("token",devToken);
-            messageJson.put("notification",notificationJson);
+          JSONObject messageJson = new JSONObject();
+          messageJson.put("token",devToken);
+          messageJson.put("notification",notificationJson);
 
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("message",messageJson);
+          JSONObject jsonObject = new JSONObject();
+          jsonObject.put("message",messageJson);
 
-            /**
-             * 创建URL链接
-             */
-            URL url = new URL(SEND_MESSAGE_URL);
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestProperty("Authorization", "Bearer " + accessToken);
-            connection.setRequestProperty("Content-Type", "application/json; UTF-8");
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setDoInput(true);
+          /**
+           * 创建URL链接
+           */
+          URL url = new URL(SEND_MESSAGE_URL);
+          HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+          connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+          connection.setRequestProperty("Content-Type", "application/json; UTF-8");
+          connection.setRequestMethod("POST");
+          connection.setDoOutput(true);
+          connection.setDoInput(true);
 
-            PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
-            pw.print(jsonObject);
-            pw.flush();
-            pw.close();
-            //链接http
-            connection.connect();
+          PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
+          pw.print(jsonObject);
+          pw.flush();
+          pw.close();
+          //链接http
+          connection.connect();
 
-            //获取响应码
-            int code = connection.getResponseCode();
-            if (code == 200){
-                //请求成功
-                System.out.println("成功");
-            }else {
-                //请求失败 错误反馈
-                System.out.println("失败");
-            }
-            //获取响应正文
-            BufferedReader reader = null;
-            StringBuffer resultBuffer = new StringBuffer();
-            String tempLine = null;
-            reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            while ((tempLine = reader.readLine()) != null) {
-                resultBuffer.append(tempLine);
-            }
-            reader.close();
+          //获取响应码
+          int code = connection.getResponseCode();
+          if (code == 200){
+              //请求成功
+              System.out.println("成功");
+          }else {
+              //请求失败 错误反馈
+              System.out.println("失败");
+          }
+          //获取响应正文
+          BufferedReader reader = null;
+          StringBuffer resultBuffer = new StringBuffer();
+          String tempLine = null;
+          reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+          while ((tempLine = reader.readLine()) != null) {
+              resultBuffer.append(tempLine);
+          }
+          reader.close();
 
-            return resultBuffer;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+          return resultBuffer;
+      } catch (IOException e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -205,76 +205,76 @@ public class TsmFCMUtil {
      * @return
      */
     public static StringBuffer sendToTopicHttp(String accessToken,String topic,String body,String title) {
-        try {
+      try {
 
-            /**
-             * 创建消息json对象
-             * (需要优化写法)
-             * {
-             *     "message": {
-             *         "topic": "news",  //必须是英文
-             *         "notification": {
-             *             "title": "Breaking News",
-             *             "body": "New news story available."
-             *         }
-             *     }
-             * }
-             */
-            JSONObject notificationJson = new JSONObject();
-            notificationJson.put("body",body);
-            notificationJson.put("title",title);
+          /**
+           * 创建消息json对象
+           * (需要优化写法)
+           * {
+           *     "message": {
+           *         "topic": "news",  //必须是英文
+           *         "notification": {
+           *             "title": "Breaking News",
+           *             "body": "New news story available."
+           *         }
+           *     }
+           * }
+           */
+          JSONObject notificationJson = new JSONObject();
+          notificationJson.put("body",body);
+          notificationJson.put("title",title);
 
-            JSONObject messageJson = new JSONObject();
-            //topic必须是英文!!
-            messageJson.put("topic",topic);
-            messageJson.put("notification",notificationJson);
+          JSONObject messageJson = new JSONObject();
+          //topic必须是英文!!
+          messageJson.put("topic",topic);
+          messageJson.put("notification",notificationJson);
 
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("message",messageJson);
+          JSONObject jsonObject = new JSONObject();
+          jsonObject.put("message",messageJson);
 
-            System.out.println(jsonObject);
+          System.out.println(jsonObject);
 
-            /**
-             * 创建URL链接
-             */
-            URL url = new URL(SEND_MESSAGE_URL);
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestProperty("Authorization", "Bearer " + accessToken);
-            connection.setRequestProperty("Content-Type", "application/json; UTF-8");
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setDoInput(true);
+          /**
+           * 创建URL链接
+           */
+          URL url = new URL(SEND_MESSAGE_URL);
+          HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+          connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+          connection.setRequestProperty("Content-Type", "application/json; UTF-8");
+          connection.setRequestMethod("POST");
+          connection.setDoOutput(true);
+          connection.setDoInput(true);
 
-            PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
-            pw.print(jsonObject);
-            pw.flush();
-            pw.close();
-            //链接http
-            connection.connect();
+          PrintWriter pw = new PrintWriter(new OutputStreamWriter(connection.getOutputStream()));
+          pw.print(jsonObject);
+          pw.flush();
+          pw.close();
+          //链接http
+          connection.connect();
 
-            //获取响应码
-            int code = connection.getResponseCode();
-            if (code == 200){
-                //请求成功
-                System.out.println("成功");
-            }else {
-                //请求失败 错误反馈
-                System.out.println("失败");
-            }
-            //获取响应正文
-            BufferedReader reader = null;
-            StringBuffer resultBuffer = new StringBuffer();
-            String tempLine = null;
-            reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            while ((tempLine = reader.readLine()) != null) {
-                resultBuffer.append(tempLine);
-            }
-            reader.close();
+          //获取响应码
+          int code = connection.getResponseCode();
+          if (code == 200){
+              //请求成功
+              System.out.println("成功");
+          }else {
+              //请求失败 错误反馈
+              System.out.println("失败");
+          }
+          //获取响应正文
+          BufferedReader reader = null;
+          StringBuffer resultBuffer = new StringBuffer();
+          String tempLine = null;
+          reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+          while ((tempLine = reader.readLine()) != null) {
+              resultBuffer.append(tempLine);
+          }
+          reader.close();
 
-            return resultBuffer;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+          return resultBuffer;
+      } catch (IOException e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /* === using Firebase Admin === */
@@ -284,7 +284,7 @@ public class TsmFCMUtil {
      * @return
      */
     private static boolean isInit(String appName) {
-        return firebaseAppMap.get(appName) != null;
+      return firebaseAppMap.get(appName) != null;
     }
 
     /**
@@ -292,18 +292,18 @@ public class TsmFCMUtil {
      * @throws IOException
      */
     private static void initSDK(){
-        try {
-            InputStream serviceAccount = Thread.currentThread().getContextClassLoader().getResourceAsStream(SECRET_PATH);
-            FirebaseOptions options = new FirebaseOptions.Builder()
-                    .setCredentials(GoogleCredentials.fromStream(serviceAccount))
-                    .setDatabaseUrl(DATA_URL).build();
-            //初始化firebaseApp
-            FirebaseApp firebaseApp = FirebaseApp.initializeApp(options);
-            //存放
-            firebaseAppMap.put(APP_NAME,firebaseApp);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+      try {
+          InputStream serviceAccount = Thread.currentThread().getContextClassLoader().getResourceAsStream(SECRET_PATH);
+          FirebaseOptions options = new FirebaseOptions.Builder()
+                  .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                  .setDatabaseUrl(DATA_URL).build();
+          //初始化firebaseApp
+          FirebaseApp firebaseApp = FirebaseApp.initializeApp(options);
+          //存放
+          firebaseAppMap.put(APP_NAME,firebaseApp);
+      } catch (IOException e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -314,34 +314,34 @@ public class TsmFCMUtil {
      * @return
      */
     public static String sendToSpecificDevice(String token, String title, String body){
-        try {
-            if (firebaseAppMap.get(APP_NAME) == null){
-                //初始化应用
-                TsmFCMUtil.initSDK();
-            }
-            //获取实例
-            FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
-            //实例不存在的情况
-            if(firebaseApp == null) {
-                return "500 Fail to init FirebaseApp";
-            }
-            //构建消息
+      try {
+          if (firebaseAppMap.get(APP_NAME) == null){
+              //初始化应用
+              TsmFCMUtil.initSDK();
+          }
+          //获取实例
+          FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
+          //实例不存在的情况
+          if(firebaseApp == null) {
+              return "500 Fail to init FirebaseApp";
+          }
+          //构建消息
 //            Notification notification = Notification.builder()
 //                    .setBody(body)
 //                    .setTitle(title)
 //                    .setImage(image)
 //                    .build();
-            Message message = Message.builder()
+          Message message = Message.builder()
 //                    .setNotification(notification)
-                    .setNotification(new Notification(title,body))
-                    .setToken(token)
-                    .build();
-            //发送后，返回messageID
-            FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
-            return "200 Send To Specific Device Finished";
-        }  catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+                  .setNotification(new Notification(title,body))
+                  .setToken(token)
+                  .build();
+          //发送后，返回messageID
+          FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
+          return "200 Send To Specific Device Finished";
+      }  catch (Exception e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -352,35 +352,35 @@ public class TsmFCMUtil {
      * @return
      */
     public static String sendToSpecificDevice(String token, String title, String body,HashMap<String,String> data){
-        try {
-            if (firebaseAppMap.get(APP_NAME) == null){
-                //初始化应用
-                TsmFCMUtil.initSDK();
-            }
-            //获取实例
-            FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
-            //实例不存在的情况
-            if(firebaseApp == null) {
-                return "500 Fail to init FirebaseApp";
-            }
-            //构建消息
+      try {
+          if (firebaseAppMap.get(APP_NAME) == null){
+              //初始化应用
+              TsmFCMUtil.initSDK();
+          }
+          //获取实例
+          FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
+          //实例不存在的情况
+          if(firebaseApp == null) {
+              return "500 Fail to init FirebaseApp";
+          }
+          //构建消息
 //            Notification notification = Notification.builder()
 //                    .setBody(body)
 //                    .setTitle(title)
 //                    .setImage(image)
 //                    .build();
-            Message message = Message.builder()
+          Message message = Message.builder()
 //                    .setNotification(notification)
-                    .setNotification(new Notification(title,body))
-                    .setToken(token)
-                    .putAllData(data)
-                    .build();
-            //发送后，返回messageID
-            FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
-            return "200 Send To Specific Device Finished";
-        }  catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+                  .setNotification(new Notification(title,body))
+                  .setToken(token)
+                  .putAllData(data)
+                  .build();
+          //发送后，返回messageID
+          FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
+          return "200 Send To Specific Device Finished";
+      }  catch (Exception e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -391,34 +391,34 @@ public class TsmFCMUtil {
      * @return
      */
     public static String sendToTopic(String topic, String title, String body) {
-        try {
-            if (firebaseAppMap.get(APP_NAME) == null){
-                //初始化应用
-                initSDK();
-            }
-            //获取实例
-            FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
-            //实例不存在的情况
-            if(firebaseApp == null) {
-                return "500 Fail to init FirebaseApp";
-            }
-            //构建消息
+      try {
+          if (firebaseAppMap.get(APP_NAME) == null){
+              //初始化应用
+              initSDK();
+          }
+          //获取实例
+          FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
+          //实例不存在的情况
+          if(firebaseApp == null) {
+              return "500 Fail to init FirebaseApp";
+          }
+          //构建消息
 //            Notification notification = Notification.builder()
 //                    .setBody(body)
 //                    .setTitle(title)
 //                    .setImage(image)
 //                    .build();
-            Message message = Message.builder()
+          Message message = Message.builder()
 //                    .setNotification(notification)
-                    .setNotification(new Notification(title,body))
-                    .setTopic(topic)
-                    .build();
-            //发送后，返回messageID
-            FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
-            return "200 Send To Topic Finished";
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+                  .setNotification(new Notification(title,body))
+                  .setTopic(topic)
+                  .build();
+          //发送后，返回messageID
+          FirebaseMessaging.getInstance(firebaseApp).sendAsync(message);
+          return "200 Send To Topic Finished";
+      } catch (Exception e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -428,23 +428,23 @@ public class TsmFCMUtil {
      * @return
      */
     public static String subscribeTopic(List<String> tokens, String topic) {
-        try {
-            if (firebaseAppMap.get(APP_NAME) == null){
-                //初始化应用
-                initSDK();
-            }
-            //获取实例
-            FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
-            //实例不存在的情况
-            if(firebaseApp == null) {
-                return "500 Fail to init FirebaseApp";
-            }
-            //订阅，返回主题管理结果对象。
-            FirebaseMessaging.getInstance(firebaseApp).subscribeToTopicAsync(tokens,topic);
-            return "200 Subscribe To Topic Finished";
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+      try {
+          if (firebaseAppMap.get(APP_NAME) == null){
+              //初始化应用
+              initSDK();
+          }
+          //获取实例
+          FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
+          //实例不存在的情况
+          if(firebaseApp == null) {
+              return "500 Fail to init FirebaseApp";
+          }
+          //订阅，返回主题管理结果对象。
+          FirebaseMessaging.getInstance(firebaseApp).subscribeToTopicAsync(tokens,topic);
+          return "200 Subscribe To Topic Finished";
+      } catch (Exception e) {
+          throw new RuntimeException(e);
+      }
     }
 
     /**
@@ -453,22 +453,22 @@ public class TsmFCMUtil {
      * @param topic     退订主题
      */
     public static String unsubscribeTopic(List<String> tokens, String topic) {
-        try {
-            if (firebaseAppMap.get(APP_NAME) == null){
-                //初始化应用
-                initSDK();
-            }
-            //获取实例
-            FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
-            //实例不存在的情况
-            if(firebaseApp == null) {
-                return "500 Fail to init FirebaseApp";
-            }
-            //取消订阅，返回主题管理结果对象。
-            FirebaseMessaging.getInstance(firebaseApp).unsubscribeFromTopicAsync(tokens,topic);
-            return "200 Unsubscribe Topic Finished";
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+      try {
+          if (firebaseAppMap.get(APP_NAME) == null){
+              //初始化应用
+              initSDK();
+          }
+          //获取实例
+          FirebaseApp firebaseApp = firebaseAppMap.get(APP_NAME);
+          //实例不存在的情况
+          if(firebaseApp == null) {
+              return "500 Fail to init FirebaseApp";
+          }
+          //取消订阅，返回主题管理结果对象。
+          FirebaseMessaging.getInstance(firebaseApp).unsubscribeFromTopicAsync(tokens,topic);
+          return "200 Unsubscribe Topic Finished";
+      } catch (Exception e) {
+          throw new RuntimeException(e);
+      }
     }
 }

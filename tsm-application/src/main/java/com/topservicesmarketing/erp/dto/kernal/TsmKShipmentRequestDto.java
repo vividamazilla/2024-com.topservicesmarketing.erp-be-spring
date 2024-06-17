@@ -30,130 +30,130 @@ public class TsmKShipmentRequestDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKUserDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKCampaignDto getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignDto campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public TsmKMerchantDto getMerchant() {
-        return merchant;
+      return merchant;
     }
 
     public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+      this.merchant = merchant;
     }
 
     public TsmKStoreDto getStore() {
-        return store;
+      return store;
     }
 
     public void setStore(TsmKStoreDto store) {
-        this.store = store;
+      this.store = store;
     }
 
     public TsmKStoreZoneDto getStoreZone() {
-        return storeZone;
+      return storeZone;
     }
 
     public void setStoreZone(TsmKStoreZoneDto storeZone) {
-        this.storeZone = storeZone;
+      this.storeZone = storeZone;
     }
 
     public BigDecimal getTotal() {
-        return total;
+      return total;
     }
 
     public void setTotal(BigDecimal total) {
-        this.total = total;
+      this.total = total;
     }
 
     public BigDecimal getDiscount() {
-        return discount;
+      return discount;
     }
 
     public void setDiscount(BigDecimal discount) {
-        this.discount = discount;
+      this.discount = discount;
     }
 
     public BigDecimal getGrandTotal() {
-        return grandTotal;
+      return grandTotal;
     }
 
     public void setGrandTotal(BigDecimal grandTotal) {
-        this.grandTotal = grandTotal;
+      this.grandTotal = grandTotal;
     }
 
     public TsmLPaymentStatusDto getPaymentStatus() {
-        return paymentStatus;
+      return paymentStatus;
     }
 
     public void setPaymentStatus(TsmLPaymentStatusDto paymentStatus) {
-        this.paymentStatus = paymentStatus;
+      this.paymentStatus = paymentStatus;
     }
 
     public Long getDelvierEstimated() {
-        return delvierEstimated;
+      return delvierEstimated;
     }
 
     public void setDelvierEstimated(Long delvierEstimated) {
-        this.delvierEstimated = delvierEstimated;
+      this.delvierEstimated = delvierEstimated;
     }
 
     public TsmLDeliverStatusDto getDeliverStatus() {
-        return deliverStatus;
+      return deliverStatus;
     }
 
     public void setDeliverStatus(TsmLDeliverStatusDto deliverStatus) {
-        this.deliverStatus = deliverStatus;
+      this.deliverStatus = deliverStatus;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

@@ -15,49 +15,49 @@ public class TsmException extends RuntimeException {
     private List<String> hints;
 
     public TsmException(TsmErrors error) {
-        super(error.name());
-        this.error = error;
-        this.code = error.getCode();
+      super(error.name());
+      this.error = error;
+      this.code = error.getCode();
     }
 
     public TsmErrors getError() {
-        return error;
+      return error;
     }
 
     public void setError(TsmErrors error) {
-        this.error = error;
+      this.error = error;
     }
 
     public Integer getCode() {
-        return code;
+      return code;
     }
 
     public TsmException setCode(Integer code) {
-        this.code = code;
-        return this;
+      this.code = code;
+      return this;
     }
 
     public List<Object> getDto() {
-        return dto;
+      return dto;
     }
 
     public TsmException setDto(Object dto) {
-        if (this.dto == null) {
-            this.dto = new ArrayList<Object>();
-        }
-        this.dto.add(dto);
-        return this;
+      if (this.dto == null) {
+          this.dto = new ArrayList<Object>();
+      }
+      this.dto.add(dto);
+      return this;
     }
 
     public List<String> getHints() {
-        return hints;
+      return hints;
     }
 
     public TsmException setHint(String hint) {
-        if (this.hints == null) {
-            this.hints = new ArrayList<String>();
-        }
-        this.hints.add(hint);
-        return this;
+      if (this.hints == null) {
+          this.hints = new ArrayList<String>();
+      }
+      this.hints.add(hint);
+      return this;
     }
 }

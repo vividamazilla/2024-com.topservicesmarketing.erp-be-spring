@@ -24,146 +24,146 @@ public class TsmKClientReducedEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @Basic
     @Column(name = "name")
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     @Basic
     @Column(name = "sales_follow_up")
     public Integer getSalesFollowUp() {
-        return salesFollowUp;
+      return salesFollowUp;
     }
 
     public void setSalesFollowUp(Integer salesFollowUp) {
-        this.salesFollowUp = salesFollowUp;
+      this.salesFollowUp = salesFollowUp;
     }
 
     @Basic
     @Column(name = "profile")
     public String getProfile() {
-        return profile;
+      return profile;
     }
 
     public void setProfile(String profile) {
-        this.profile = profile;
+      this.profile = profile;
     }
 
     @Basic
     @Column(name = "contact_email")
     public String getContactEmail() {
-        return contactEmail;
+      return contactEmail;
     }
 
     public void setContactEmail(String contactEmail) {
-        this.contactEmail = contactEmail;
+      this.contactEmail = contactEmail;
     }
 
     @Basic
     @Column(name = "contact")
     public String getContact() {
-        return contact;
+      return contact;
     }
 
     public void setContact(String contact) {
-        this.contact = contact;
+      this.contact = contact;
     }
 
     @Basic
     @Column(name = "contact_person")
     public String getContactPerson() {
-        return contactPerson;
+      return contactPerson;
     }
 
     public void setContactPerson(String contactPerson) {
-        this.contactPerson = contactPerson;
+      this.contactPerson = contactPerson;
     }
 
     @Basic
     @Column(name = "active")
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmKClientReducedEntity that = (TsmKClientReducedEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                Objects.equals(reference, that.reference) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(salesFollowUp, that.salesFollowUp) &&
-                Objects.equals(profile, that.profile) &&
-                Objects.equals(contactEmail, that.contactEmail) &&
-                Objects.equals(contact, that.contact) &&
-                Objects.equals(contactPerson, that.contactPerson) &&
-                Objects.equals(active, that.active) &&
-                Objects.equals(made, that.made) &&
-                Objects.equals(revised, that.revised) &&
-                Objects.equals(purged, that.purged) &&
-                true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmKClientReducedEntity that = (TsmKClientReducedEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+              Objects.equals(reference, that.reference) &&
+              Objects.equals(name, that.name) &&
+              Objects.equals(salesFollowUp, that.salesFollowUp) &&
+              Objects.equals(profile, that.profile) &&
+              Objects.equals(contactEmail, that.contactEmail) &&
+              Objects.equals(contact, that.contact) &&
+              Objects.equals(contactPerson, that.contactPerson) &&
+              Objects.equals(active, that.active) &&
+              Objects.equals(made, that.made) &&
+              Objects.equals(revised, that.revised) &&
+              Objects.equals(purged, that.purged) &&
+              true;
 }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, name, salesFollowUp, profile, contactEmail, contact, contactPerson, active, made, revised, purged);
+      return Objects.hash(id, reference, name, salesFollowUp, profile, contactEmail, contact, contactPerson, active, made, revised, purged);
     }
 }

@@ -4,9 +4,6 @@ import javax.validation.constraints.NotNull;
 
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignGiftEntity;
 
-
-
-
 /**
  * Created by Tree.Yip on 11/06/2024 08:45:11.
  */
@@ -28,106 +25,106 @@ public class TsmKCampaignGiftDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public Integer getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(Integer campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public TsmKProductDto getGift() {
-        return gift;
+      return gift;
     }
 
     public void setGift(TsmKProductDto gift) {
-        this.gift = gift;
+      this.gift = gift;
     }
 
     public TsmKCampaignGiftEntity.GiftCondition getGiftCondition() {
-        return giftCondition;
+      return giftCondition;
     }
 
     public void setGiftCondition(TsmKCampaignGiftEntity.GiftCondition giftCondition) {
-        this.giftCondition = giftCondition;
+      this.giftCondition = giftCondition;
     }
 
     public TsmKCampaignGiftEntity.GiftMode getGiftMode() {
-        return giftMode;
+      return giftMode;
     }
 
     public void setGiftMode(TsmKCampaignGiftEntity.GiftMode giftMode) {
-        this.giftMode = giftMode;
+      this.giftMode = giftMode;
     }
 
     public Integer getReqReceipt() {
-        return reqReceipt;
+      return reqReceipt;
     }
 
     public void setReqReceipt(Integer reqReceipt) {
-        this.reqReceipt = reqReceipt;
+      this.reqReceipt = reqReceipt;
     }
 
     public String getAltText() {
-        return altText;
+      return altText;
     }
 
     public void setAltText(String altText) {
-        this.altText = altText;
+      this.altText = altText;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

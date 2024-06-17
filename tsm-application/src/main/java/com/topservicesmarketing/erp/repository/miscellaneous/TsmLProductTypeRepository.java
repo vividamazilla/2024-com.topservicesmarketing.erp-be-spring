@@ -20,6 +20,8 @@ public interface TsmLProductTypeRepository extends TsmXJpaRangeRepository<TsmLPr
 
     List<TsmLProductTypeEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmLProductTypeEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmLProductTypeEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLProductTypeEntity> findAllByOrderByIdDesc(Example<TsmLProductTypeEntity> example, Pageable pageable);

@@ -24,98 +24,98 @@ public class TsmKStaffRosterDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKUserDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKCampaignDto getCampaign() {
-        return campaign;
+      return campaign;
     }
 
     public void setCampaign(TsmKCampaignDto campaign) {
-        this.campaign = campaign;
+      this.campaign = campaign;
     }
 
     public TsmKCampaignZoneDto getCampaignZone() {
-        return campaignZone;
+      return campaignZone;
     }
 
     public void setCampaignZone(TsmKCampaignZoneDto campaignZone) {
-        this.campaignZone = campaignZone;
+      this.campaignZone = campaignZone;
     }
 
     public Date getDutyDate() {
-        return dutyDate;
+      return dutyDate;
     }
 
     public void setDutyDate(Date dutyDate) {
-        this.dutyDate = dutyDate;
+      this.dutyDate = dutyDate;
     }
 
     public Time getDutyTimeFrom() {
-        return dutyTimeFrom;
+      return dutyTimeFrom;
     }
 
     public void setDutyTimeFrom(Time dutyTimeFrom) {
-        this.dutyTimeFrom = dutyTimeFrom;
+      this.dutyTimeFrom = dutyTimeFrom;
     }
 
     public Time getDutyTimeTil() {
-        return dutyTimeTil;
+      return dutyTimeTil;
     }
 
     public void setDutyTimeTil(Time dutyTimeTil) {
-        this.dutyTimeTil = dutyTimeTil;
+      this.dutyTimeTil = dutyTimeTil;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

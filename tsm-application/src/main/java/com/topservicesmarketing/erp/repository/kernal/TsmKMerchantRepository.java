@@ -22,6 +22,8 @@ public interface TsmKMerchantRepository extends TsmXJpaRangeRepository<TsmKMerch
 
     List<TsmKMerchantEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKMerchantEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmKMerchantEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKMerchantEntity> findAllBySalesReferrerEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity salesReferrer, Integer active, Pageable pageable);

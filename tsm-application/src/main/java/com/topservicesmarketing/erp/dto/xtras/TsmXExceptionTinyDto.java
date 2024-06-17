@@ -16,59 +16,59 @@ public class TsmXExceptionTinyDto {
     private List<String> hints;
 
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public Integer getCode() {
-        return code;
+      return code;
     }
 
     public void setCode(Integer code) {
-        this.code = code;
+      this.code = code;
     }
 
     public String getMessage() {
-        return message;
+      return message;
     }
 
     public void setMessage(String message) {
-        this.message = message;
+      this.message = message;
     }
 
     public String getLocalized() {
-        return localized;
+      return localized;
     }
 
     public void setLocalized(String localized) {
-        this.localized = localized;
+      this.localized = localized;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public List<String> getHints() {
-        return hints;
+      return hints;
     }
 
     public TsmXExceptionTinyDto setHints(List<String> hints) {
-        this.hints = hints;
-        return this;
+      this.hints = hints;
+      return this;
     }
 
     public TsmXExceptionTinyDto setHint(String hint) {
-        if (this.hints == null) {
-            this.hints = new ArrayList<String>();
-        }
-        this.hints.add(hint);
-        return this;
+      if (this.hints == null) {
+          this.hints = new ArrayList<String>();
+      }
+      this.hints.add(hint);
+      return this;
     }
 }

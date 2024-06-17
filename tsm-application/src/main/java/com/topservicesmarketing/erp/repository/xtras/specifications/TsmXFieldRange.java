@@ -10,30 +10,30 @@ public class TsmXFieldRange<T extends Comparable<T>> {
     private Range<T> range;
 
     public TsmXFieldRange(String field, T lower, T upper) {
-        this.field = field;
-        this.range = of(lower, upper);
+      this.field = field;
+      this.range = of(lower, upper);
     }
 
     private Range<T> of(T lower, T upper) {
-        Bound<T> lowerBound = Bound.unbounded();
-        Bound<T> upperBound = Bound.unbounded();
+      Bound<T> lowerBound = Bound.unbounded();
+      Bound<T> upperBound = Bound.unbounded();
 
-        if (lower != null) {
-            lowerBound = inclusive(lower);
-        }
+      if (lower != null) {
+          lowerBound = inclusive(lower);
+      }
 
-        if (upper != null) {
-            upperBound = inclusive(upper);
-        }
+      if (upper != null) {
+          upperBound = inclusive(upper);
+      }
 
-        return Range.of(lowerBound, upperBound);
+      return Range.of(lowerBound, upperBound);
     }
 
     public String getField() {
-        return field;
+      return field;
     }
 
     public Range<T> getRange() {
-        return range;
+      return range;
     }
 }

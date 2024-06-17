@@ -14,48 +14,48 @@ import java.util.Set;
  */
 public interface TsmKCampaignService {
 
-      TsmKCampaignDto save(TsmKCampaignDto dto);
+    TsmKCampaignDto save(TsmKCampaignDto dto);
 
-      TsmKCampaignDto remove(Integer id);
+    TsmKCampaignDto remove(Integer id);
 
-      TsmKCampaignDto remove(String reference);
+    TsmKCampaignDto remove(String reference);
 
-      TsmKCampaignDto remove(TsmKCampaignDto dto);
+    TsmKCampaignDto remove(TsmKCampaignDto dto);
 
-      TsmKCampaignDto find(Integer id);
+    TsmKCampaignDto find(Integer id);
 
-      TsmKCampaignDto find(String reference);
+    TsmKCampaignDto find(String reference);
 
-      List<TsmKCampaignDto> save(List<TsmKCampaignDto> dto);
+    List<TsmKCampaignDto> save(List<TsmKCampaignDto> dto);
 
-      List<TsmKCampaignDto> remove(List<TsmKCampaignDto> dto);
+    List<TsmKCampaignDto> remove(List<TsmKCampaignDto> dto);
 
-      List<TsmKCampaignDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKCampaignDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKCampaignDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKCampaignDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKCampaignDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(Integer client, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByClientActivePurgedIsNullOrderByIdDesc(Integer client, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(Integer clientAgent, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(Integer clientAgent, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByMerchantActivePurgedIsNullOrderByIdDesc(TsmKMerchantDto merchant, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByTargetRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto targetRegion, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByTargetRegionActivePurgedIsNullOrderByIdDesc(TsmLRegionDto targetRegion, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, Integer page, Integer size);
+    Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, Integer page, Integer size);
 
-      Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKCampaignDto> findByExampleOrderByIdDesc(TsmKCampaignDto tsmKCampaignDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKCampaignDto> map(List<TsmKCampaignEntity> source);
+    List<TsmKCampaignDto> map(List<TsmKCampaignEntity> source);
 
-      Page<TsmKCampaignDto> map(Page<TsmKCampaignEntity> source);
+    Page<TsmKCampaignDto> map(Page<TsmKCampaignEntity> source);
 
-      List<TsmKCampaignEntity> mapReversed(List<TsmKCampaignDto> source);
+    List<TsmKCampaignEntity> mapReversed(List<TsmKCampaignDto> source);
 
-      Page<TsmKCampaignEntity> mapReversed(Page<TsmKCampaignDto> source);
+    Page<TsmKCampaignEntity> mapReversed(Page<TsmKCampaignDto> source);
 
 }

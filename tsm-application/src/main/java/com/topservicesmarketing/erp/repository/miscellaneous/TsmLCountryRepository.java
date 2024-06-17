@@ -20,6 +20,8 @@ public interface TsmLCountryRepository extends TsmXJpaRangeRepository<TsmLCountr
 
     List<TsmLCountryEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmLCountryEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmLCountryEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmLCountryEntity> findAllByOrderByIdDesc(Example<TsmLCountryEntity> example, Pageable pageable);

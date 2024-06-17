@@ -25,106 +25,106 @@ public class TsmKStoreEnquiryDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public TsmKStoreEnquiryEntity.Direction getDirection() {
-        return direction;
+      return direction;
     }
 
     public void setDirection(TsmKStoreEnquiryEntity.Direction direction) {
-        this.direction = direction;
+      this.direction = direction;
     }
 
     public TsmKUserDto getUser() {
-        return user;
+      return user;
     }
 
     public void setUser(TsmKUserDto user) {
-        this.user = user;
+      this.user = user;
     }
 
     public TsmKMerchantDto getMerchant() {
-        return merchant;
+      return merchant;
     }
 
     public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+      this.merchant = merchant;
     }
 
     public TsmKStoreDto getStore() {
-        return store;
+      return store;
     }
 
     public void setStore(TsmKStoreDto store) {
-        this.store = store;
+      this.store = store;
     }
 
     public String getMessage() {
-        return message;
+      return message;
     }
 
     public void setMessage(String message) {
-        this.message = message;
+      this.message = message;
     }
 
     public String getAttachment() {
-        return attachment;
+      return attachment;
     }
 
     public void setAttachment(String attachment) {
-        this.attachment = attachment;
+      this.attachment = attachment;
     }
 
     public Integer getRead() {
-        return read;
+      return read;
     }
 
     public void setRead(Integer read) {
-        this.read = read;
+      this.read = read;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

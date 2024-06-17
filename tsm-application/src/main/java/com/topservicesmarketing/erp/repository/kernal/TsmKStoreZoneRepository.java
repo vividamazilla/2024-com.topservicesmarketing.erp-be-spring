@@ -23,11 +23,11 @@ public interface TsmKStoreZoneRepository extends TsmXJpaRangeRepository<TsmKStor
 
     Page<TsmKStoreZoneEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKStoreZoneEntity> findAllByMerchantDealEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantDealEntity merchantDeal, Integer active, Pageable pageable);
+    Page<TsmKStoreZoneEntity> findAllByMerchantDealEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer merchantDeal, Integer active, Pageable pageable);
 
-    Page<TsmKStoreZoneEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKMerchantEntity merchant, Integer active, Pageable pageable);
+    Page<TsmKStoreZoneEntity> findAllByMerchantEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer merchant, Integer active, Pageable pageable);
 
-    Page<TsmKStoreZoneEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreEntity store, Integer active, Pageable pageable);
+    Page<TsmKStoreZoneEntity> findAllByStoreEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer store, Integer active, Pageable pageable);
 
     Page<TsmKStoreZoneEntity> findAllByOrderByIdDesc(Example<TsmKStoreZoneEntity> example, Pageable pageable);
 

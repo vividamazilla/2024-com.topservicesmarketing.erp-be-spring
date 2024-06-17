@@ -14,15 +14,15 @@ public class SpringProfilesActiveApplicationContextInitializer implements Applic
 
     @Override
     public void initialize(ConfigurableApplicationContext configurableApplicationContext) {
-        String[] profilesActive;
-        JndiLocatorDelegate jndiLocatorDelegate = JndiLocatorDelegate.createDefaultResourceRefLocator();
-        try {
-            profilesActive = jndiLocatorDelegate.lookup("java:/comp/env/tsm/springProfilesActive", String.class).split(",");
-        } catch (NamingException e) {
-            profilesActive = DEFAULT_PROFILES_ACTIVE;
-        }
+      String[] profilesActive;
+      JndiLocatorDelegate jndiLocatorDelegate = JndiLocatorDelegate.createDefaultResourceRefLocator();
+      try {
+          profilesActive = jndiLocatorDelegate.lookup("java:/comp/env/tsm/springProfilesActive", String.class).split(",");
+      } catch (NamingException e) {
+          profilesActive = DEFAULT_PROFILES_ACTIVE;
+      }
 
-        configurableApplicationContext.getEnvironment().setActiveProfiles(profilesActive);
+      configurableApplicationContext.getEnvironment().setActiveProfiles(profilesActive);
     }
 
 }

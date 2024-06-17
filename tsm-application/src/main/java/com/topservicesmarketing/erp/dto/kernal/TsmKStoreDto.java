@@ -18,9 +18,9 @@ public class TsmKStoreDto {
     private String information;
     private String addressLine;
     private String tel;
-    private TsmLRegionDto region;
-    private TsmKMerchantDto merchant;
-    private TsmKUserDto salesFollowUp;
+    private Integer region;
+    private Integer merchant;
+    private Integer salesFollowUp;
     private BigDecimal geoLatitude;
     private BigDecimal geoLongitude;
     private TsmKStoreEntity.GeoSystem geoSystem;
@@ -32,146 +32,146 @@ public class TsmKStoreDto {
     private Long purged;
     
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
     public String getInformation() {
-        return information;
+      return information;
     }
 
     public void setInformation(String information) {
-        this.information = information;
+      this.information = information;
     }
 
     public String getAddressLine() {
-        return addressLine;
+      return addressLine;
     }
 
     public void setAddressLine(String addressLine) {
-        this.addressLine = addressLine;
+      this.addressLine = addressLine;
     }
 
     public String getTel() {
-        return tel;
+      return tel;
     }
 
     public void setTel(String tel) {
-        this.tel = tel;
+      this.tel = tel;
     }
 
-    public TsmLRegionDto getRegion() {
-        return region;
+    public Integer getRegion() {
+      return region;
     }
 
-    public void setRegion(TsmLRegionDto region) {
-        this.region = region;
+    public void setRegion(Integer region) {
+      this.region = region;
     }
 
-    public TsmKMerchantDto getMerchant() {
-        return merchant;
+    public Integer getMerchant() {
+      return merchant;
     }
 
-    public void setMerchant(TsmKMerchantDto merchant) {
-        this.merchant = merchant;
+    public void setMerchant(Integer merchant) {
+      this.merchant = merchant;
     }
 
-    public TsmKUserDto getSalesFollowUp() {
-        return salesFollowUp;
+    public Integer getSalesFollowUp() {
+      return salesFollowUp;
     }
 
-    public void setSalesFollowUp(TsmKUserDto salesFollowUp) {
-        this.salesFollowUp = salesFollowUp;
+    public void setSalesFollowUp(Integer salesFollowUp) {
+      this.salesFollowUp = salesFollowUp;
     }
 
     public BigDecimal getGeoLatitude() {
-        return geoLatitude;
+      return geoLatitude;
     }
 
     public void setGeoLatitude(BigDecimal geoLatitude) {
-        this.geoLatitude = geoLatitude;
+      this.geoLatitude = geoLatitude;
     }
 
     public BigDecimal getGeoLongitude() {
-        return geoLongitude;
+      return geoLongitude;
     }
 
     public void setGeoLongitude(BigDecimal geoLongitude) {
-        this.geoLongitude = geoLongitude;
+      this.geoLongitude = geoLongitude;
     }
 
     public TsmKStoreEntity.GeoSystem getGeoSystem() {
-        return geoSystem;
+      return geoSystem;
     }
 
     public void setGeoSystem(TsmKStoreEntity.GeoSystem geoSystem) {
-        this.geoSystem = geoSystem;
+      this.geoSystem = geoSystem;
     }
 
     public Integer getGeoPin() {
-        return geoPin;
+      return geoPin;
     }
 
     public void setGeoPin(Integer geoPin) {
-        this.geoPin = geoPin;
+      this.geoPin = geoPin;
     }
 
     public TsmLStoreGradeDto getStoreGrade() {
-        return storeGrade;
+      return storeGrade;
     }
 
     public void setStoreGrade(TsmLStoreGradeDto storeGrade) {
-        this.storeGrade = storeGrade;
+      this.storeGrade = storeGrade;
     }
 
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     public Long getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Long made) {
-        this.made = made;
+      this.made = made;
     }
 
     public Long getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Long revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     public Long getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Long purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 }

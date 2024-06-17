@@ -13,38 +13,40 @@ import java.util.Set;
  */
 public interface TsmLProductTypeService {
 
-      TsmLProductTypeDto save(TsmLProductTypeDto dto);
+    TsmLProductTypeDto save(TsmLProductTypeDto dto);
 
-      TsmLProductTypeDto remove(Integer id);
+    TsmLProductTypeDto remove(Integer id);
 
-      TsmLProductTypeDto remove(String reference);
+    TsmLProductTypeDto remove(String reference);
 
-      TsmLProductTypeDto remove(TsmLProductTypeDto dto);
+    TsmLProductTypeDto remove(TsmLProductTypeDto dto);
 
-      TsmLProductTypeDto find(Integer id);
+    TsmLProductTypeDto find(Integer id);
 
-      TsmLProductTypeDto find(String reference);
+    TsmLProductTypeDto find(String reference);
 
-      List<TsmLProductTypeDto> save(List<TsmLProductTypeDto> dto);
+    List<TsmLProductTypeDto> save(List<TsmLProductTypeDto> dto);
 
-      List<TsmLProductTypeDto> remove(List<TsmLProductTypeDto> dto);
+    List<TsmLProductTypeDto> remove(List<TsmLProductTypeDto> dto);
 
-      List<TsmLProductTypeDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmLProductTypeDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmLProductTypeDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmLProductTypeDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmLProductTypeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmLProductTypeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
 
-      Page<TsmLProductTypeDto> findByExampleOrderByIdDesc(TsmLProductTypeDto tsmLProductTypeDto, Integer page, Integer size);
+    Page<TsmLProductTypeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmLProductTypeDto> findByExampleOrderByIdDesc(TsmLProductTypeDto tsmLProductTypeDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmLProductTypeDto> findByExampleOrderByIdDesc(TsmLProductTypeDto tsmLProductTypeDto, Integer page, Integer size);
 
-      List<TsmLProductTypeDto> map(List<TsmLProductTypeEntity> source);
+    Page<TsmLProductTypeDto> findByExampleOrderByIdDesc(TsmLProductTypeDto tsmLProductTypeDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      Page<TsmLProductTypeDto> map(Page<TsmLProductTypeEntity> source);
+    List<TsmLProductTypeDto> map(List<TsmLProductTypeEntity> source);
 
-      List<TsmLProductTypeEntity> mapReversed(List<TsmLProductTypeDto> source);
+    Page<TsmLProductTypeDto> map(Page<TsmLProductTypeEntity> source);
 
-      Page<TsmLProductTypeEntity> mapReversed(Page<TsmLProductTypeDto> source);
+    List<TsmLProductTypeEntity> mapReversed(List<TsmLProductTypeDto> source);
+
+    Page<TsmLProductTypeEntity> mapReversed(Page<TsmLProductTypeDto> source);
 
 }

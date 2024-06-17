@@ -12,9 +12,9 @@ import java.security.NoSuchAlgorithmException;
 public class TsmString2MD5Util {
 
     public static synchronized String convert(String in) throws NoSuchAlgorithmException {
-        MessageDigest messageDigest = MessageDigest.getInstance("MD5");
-        messageDigest.reset();
-        messageDigest.update(in.getBytes(Charset.forName("UTF8")));
-        return new String(Hex.encodeHex(messageDigest.digest()));
+      MessageDigest messageDigest = MessageDigest.getInstance("MD5");
+      messageDigest.reset();
+      messageDigest.update(in.getBytes(Charset.forName("UTF8")));
+      return new String(Hex.encodeHex(messageDigest.digest()));
     }
 }

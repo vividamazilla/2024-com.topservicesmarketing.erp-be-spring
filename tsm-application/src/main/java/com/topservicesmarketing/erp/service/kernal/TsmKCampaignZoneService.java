@@ -13,52 +13,52 @@ import java.util.Set;
  */
 public interface TsmKCampaignZoneService {
 
-      TsmKCampaignZoneDto save(TsmKCampaignZoneDto dto);
+    TsmKCampaignZoneDto save(TsmKCampaignZoneDto dto);
 
-      TsmKCampaignZoneDto remove(Integer id);
+    TsmKCampaignZoneDto remove(Integer id);
 
-      TsmKCampaignZoneDto remove(String reference);
+    TsmKCampaignZoneDto remove(String reference);
 
-      TsmKCampaignZoneDto remove(TsmKCampaignZoneDto dto);
+    TsmKCampaignZoneDto remove(TsmKCampaignZoneDto dto);
 
-      TsmKCampaignZoneDto find(Integer id);
+    TsmKCampaignZoneDto find(Integer id);
 
-      TsmKCampaignZoneDto find(String reference);
+    TsmKCampaignZoneDto find(String reference);
 
-      List<TsmKCampaignZoneDto> save(List<TsmKCampaignZoneDto> dto);
+    List<TsmKCampaignZoneDto> save(List<TsmKCampaignZoneDto> dto);
 
-      List<TsmKCampaignZoneDto> remove(List<TsmKCampaignZoneDto> dto);
+    List<TsmKCampaignZoneDto> remove(List<TsmKCampaignZoneDto> dto);
 
-      List<TsmKCampaignZoneDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKCampaignZoneDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-      List<TsmKCampaignZoneDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKCampaignZoneDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-      Page<TsmKCampaignZoneDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByCampaignActivePurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByCampaignActivePurgedIsNullOrderByIdDesc(Integer campaign, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByMerchantActivePurgedIsNullOrderByIdDesc(Integer merchant, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByMerchantActivePurgedIsNullOrderByIdDesc(Integer merchant, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByStoreActivePurgedIsNullOrderByIdDesc(Integer store, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByStoreActivePurgedIsNullOrderByIdDesc(Integer store, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByStoreZoneActivePurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByClientActivePurgedIsNullOrderByIdDesc(TsmKClientDto client, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByClientAgentActivePurgedIsNullOrderByIdDesc(TsmKClientDto clientAgent, Integer active, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByExampleOrderByIdDesc(TsmKCampaignZoneDto tsmKCampaignZoneDto, Integer page, Integer size);
+    Page<TsmKCampaignZoneDto> findByExampleOrderByIdDesc(TsmKCampaignZoneDto tsmKCampaignZoneDto, Integer page, Integer size);
 
-      Page<TsmKCampaignZoneDto> findByExampleOrderByIdDesc(TsmKCampaignZoneDto tsmKCampaignZoneDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKCampaignZoneDto> findByExampleOrderByIdDesc(TsmKCampaignZoneDto tsmKCampaignZoneDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-      List<TsmKCampaignZoneDto> map(List<TsmKCampaignZoneEntity> source);
+    List<TsmKCampaignZoneDto> map(List<TsmKCampaignZoneEntity> source);
 
-      Page<TsmKCampaignZoneDto> map(Page<TsmKCampaignZoneEntity> source);
+    Page<TsmKCampaignZoneDto> map(Page<TsmKCampaignZoneEntity> source);
 
-      List<TsmKCampaignZoneEntity> mapReversed(List<TsmKCampaignZoneDto> source);
+    List<TsmKCampaignZoneEntity> mapReversed(List<TsmKCampaignZoneDto> source);
 
-      Page<TsmKCampaignZoneEntity> mapReversed(Page<TsmKCampaignZoneDto> source);
+    Page<TsmKCampaignZoneEntity> mapReversed(Page<TsmKCampaignZoneDto> source);
 
 }

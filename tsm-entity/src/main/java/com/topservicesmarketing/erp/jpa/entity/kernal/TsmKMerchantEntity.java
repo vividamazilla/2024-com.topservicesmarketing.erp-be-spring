@@ -16,8 +16,8 @@ public class TsmKMerchantEntity {
     private Integer id;
     private String reference;
     private String name;
-    private TsmKUserEntity salesReferrer;
-    private TsmKUserEntity salesFollowUp;
+    private Integer salesReferrer;
+    private Integer salesFollowUp;
     private String profile;
     private TsmLMerchantGradeEntity merchantGrade;
     private Integer active;
@@ -28,135 +28,135 @@ public class TsmKMerchantEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     public Integer getId() {
-        return id;
+      return id;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+      this.id = id;
     }
 
     @Basic
     @Column(name = "reference")
     public String getReference() {
-        return reference;
+      return reference;
     }
 
     public void setReference(String reference) {
-        this.reference = reference;
+      this.reference = reference;
     }
 
     @Basic
     @Column(name = "name")
     public String getName() {
-        return name;
+      return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+      this.name = name;
     }
 
-    @OneToOne
-    @JoinColumn(name = "sales_referrer")
-    public TsmKUserEntity getSalesReferrer() {
-        return salesReferrer;
+    @Basic
+    @Column(name = "sales_referrer")
+    public Integer getSalesReferrer() {
+      return salesReferrer;
     }
 
-    public void setSalesReferrer(TsmKUserEntity salesReferrer) {
-        this.salesReferrer = salesReferrer;
+    public void setSalesReferrer(Integer salesReferrer) {
+      this.salesReferrer = salesReferrer;
     }
 
-    @OneToOne
-    @JoinColumn(name = "sales_follow_up")
-    public TsmKUserEntity getSalesFollowUp() {
-        return salesFollowUp;
+    @Basic
+    @Column(name = "sales_follow_up")
+    public Integer getSalesFollowUp() {
+      return salesFollowUp;
     }
 
-    public void setSalesFollowUp(TsmKUserEntity salesFollowUp) {
-        this.salesFollowUp = salesFollowUp;
+    public void setSalesFollowUp(Integer salesFollowUp) {
+      this.salesFollowUp = salesFollowUp;
     }
 
     @Basic
     @Column(name = "profile")
     public String getProfile() {
-        return profile;
+      return profile;
     }
 
     public void setProfile(String profile) {
-        this.profile = profile;
+      this.profile = profile;
     }
 
     @OneToOne
     @JoinColumn(name = "merchant_grade")
     public TsmLMerchantGradeEntity getMerchantGrade() {
-        return merchantGrade;
+      return merchantGrade;
     }
 
     public void setMerchantGrade(TsmLMerchantGradeEntity merchantGrade) {
-        this.merchantGrade = merchantGrade;
+      this.merchantGrade = merchantGrade;
     }
 
     @Basic
     @Column(name = "active")
     public Integer getActive() {
-        return active;
+      return active;
     }
 
     public void setActive(Integer active) {
-        this.active = active;
+      this.active = active;
     }
 
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
-        return made;
+      return made;
     }
 
     public void setMade(Timestamp made) {
-        this.made = made;
+      this.made = made;
     }
 
     @Basic
     @Column(name = "revised")
     public Timestamp getRevised() {
-        return revised;
+      return revised;
     }
 
     public void setRevised(Timestamp revised) {
-        this.revised = revised;
+      this.revised = revised;
     }
 
     @Basic
     @Column(name = "purged")
     public Timestamp getPurged() {
-        return purged;
+      return purged;
     }
 
     public void setPurged(Timestamp purged) {
-        this.purged = purged;
+      this.purged = purged;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TsmKMerchantEntity that = (TsmKMerchantEntity) o;
-        return
-                Objects.equals(id, that.id) &&
-                        Objects.equals(reference, that.reference) &&
-                        Objects.equals(name, that.name) &&
-                        Objects.equals(salesReferrer, that.salesReferrer) &&
-                        Objects.equals(salesFollowUp, that.salesFollowUp) &&
-                        Objects.equals(profile, that.profile) &&
-                        Objects.equals(merchantGrade, that.merchantGrade) &&
-                        Objects.equals(active, that.active) &&
-                        Objects.equals(made, that.made) &&
-                        Objects.equals(revised, that.revised) &&
-                        Objects.equals(purged, that.purged) &&
-                        true;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+      TsmKMerchantEntity that = (TsmKMerchantEntity) o;
+      return
+              Objects.equals(id, that.id) &&
+                      Objects.equals(reference, that.reference) &&
+                      Objects.equals(name, that.name) &&
+                      Objects.equals(salesReferrer, that.salesReferrer) &&
+                      Objects.equals(salesFollowUp, that.salesFollowUp) &&
+                      Objects.equals(profile, that.profile) &&
+                      Objects.equals(merchantGrade, that.merchantGrade) &&
+                      Objects.equals(active, that.active) &&
+                      Objects.equals(made, that.made) &&
+                      Objects.equals(revised, that.revised) &&
+                      Objects.equals(purged, that.purged) &&
+                      true;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, name, salesReferrer, salesFollowUp, profile, merchantGrade, active, made, revised, purged);
+      return Objects.hash(id, reference, name, salesReferrer, salesFollowUp, profile, merchantGrade, active, made, revised, purged);
     }
 }

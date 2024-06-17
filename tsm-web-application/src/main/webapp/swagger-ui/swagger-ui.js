@@ -114,9 +114,9 @@ function log(){
 // Handle browsers that do console incorrectly (IE9 and below, see http://stackoverflow.com/a/5539378/7913)
 if (Function.prototype.bind && console && typeof console.log === "object") {
     [
-      "log","info","warn","error","assert","dir","clear","profile","profileEnd"
+    "log","info","warn","error","assert","dir","clear","profile","profileEnd"
     ].forEach(function (method) {
-        console[method] = this.bind(console[method], console);
+      console[method] = this.bind(console[method], console);
     }, Function.prototype.call);
 }
 
@@ -140,11 +140,11 @@ window.Docs = {
 			case 2:
 				// Refer to the endpoint DOM element, e.g. #words_get_search
 
-        // Expand Resource
-        Docs.expandEndpointListForResource(fragments[0]);
-        $("#"+dom_id).slideto({highlight: false});
+      // Expand Resource
+      Docs.expandEndpointListForResource(fragments[0]);
+      $("#"+dom_id).slideto({highlight: false});
 
-        // Expand operation
+      // Expand operation
 				var li_dom_id = fragments.join('_');
 				var li_content_dom_id = li_dom_id + "_content";
 
@@ -829,7 +829,7 @@ var deprecationWrapper = function (url, options) {
 if (!Array.prototype.indexOf) {
   Array.prototype.indexOf = function(obj, start) {
     for (var i = (start || 0), j = this.length; i < j; i++) {
-      if (this[i] === obj) { return i; }
+    if (this[i] === obj) { return i; }
     }
     return -1;
   };
@@ -880,35 +880,20 @@ SwaggerAuthorizations.prototype.apply = function (obj, authorizations) {
   // if the 'authorizations' key is undefined, or has an empty array, add all keys
   if (typeof authorizations === 'undefined' || Object.keys(authorizations).length === 0) {
     for (key in this.authz) {
-      value = this.authz[key];
-      result = value.apply(obj, authorizations);
+    value = this.authz[key];
+    result = value.apply(obj, authorizations);
 
-      if (result === true) {
-        status = true;
-      }
+    if (result === true) {
+      status = true;
+    }
     }
   } else {
     // 2.0 support
     if (Array.isArray(authorizations)) {
-      for (var i = 0; i < authorizations.length; i++) {
-        var auth = authorizations[i];
+    for (var i = 0; i < authorizations.length; i++) {
+      var auth = authorizations[i];
 
-        for (name in auth) {
-          for (key in this.authz) {
-            if (key === name) {
-              value = this.authz[key];
-              result = value.apply(obj, authorizations);
-
-              if (result === true) {
-                status = true;
-              }
-            }
-          }
-        }
-      }
-    } else {
-      // 1.2 support
-      for (name in authorizations) {
+      for (name in auth) {
         for (key in this.authz) {
           if (key === name) {
             value = this.authz[key];
@@ -920,6 +905,21 @@ SwaggerAuthorizations.prototype.apply = function (obj, authorizations) {
           }
         }
       }
+    }
+    } else {
+    // 1.2 support
+    for (name in authorizations) {
+      for (key in this.authz) {
+        if (key === name) {
+          value = this.authz[key];
+          result = value.apply(obj, authorizations);
+
+          if (result === true) {
+            status = true;
+          }
+        }
+      }
+    }
     }
   }
 
@@ -938,9 +938,9 @@ var ApiKeyAuthorization = module.exports.ApiKeyAuthorization = function (name, v
 ApiKeyAuthorization.prototype.apply = function (obj) {
   if (this.type === 'query') {
     if (obj.url.indexOf('?') > 0) {
-      obj.url = obj.url + '&' + this.name + '=' + this.value;
+    obj.url = obj.url + '&' + this.name + '=' + this.value;
     } else {
-      obj.url = obj.url + '?' + this.name + '=' + this.value;
+    obj.url = obj.url + '?' + this.name + '=' + this.value;
     }
 
     return true;
@@ -1134,51 +1134,51 @@ SwaggerClient.prototype.build = function (mock) {
     url: this.url,
     method: 'get',
     headers: {
-      accept: this.swaggerRequestHeaders
+    accept: this.swaggerRequestHeaders
     },
     on: {
-      error: function (response) {
-        if (self.url.substring(0, 4) !== 'http') {
-          return self.fail('Please specify the protocol for ' + self.url);
-        } else if (response.status === 0) {
-          return self.fail('Can\'t read from server.  It may not have the appropriate access-control-origin settings.');
-        } else if (response.status === 404) {
-          return self.fail('Can\'t read swagger JSON from ' + self.url);
-        } else {
-          return self.fail(response.status + ' : ' + response.statusText + ' ' + self.url);
-        }
-      },
-      response: function (resp) {
-        var responseObj = resp.obj || JSON.parse(resp.data);
-        self.swaggerVersion = responseObj.swaggerVersion;
-
-        if (responseObj.swagger && parseInt(responseObj.swagger) === 2) {
-          self.swaggerVersion = responseObj.swagger;
-
-          new Resolver().resolve(responseObj, self.buildFromSpec, self);
-
-          self.isValid = true;
-        } else {
-          var converter = new SwaggerSpecConverter();
-          converter.setDocumentationLocation(self.url);
-          converter.convert(responseObj, function(spec) {
-            new Resolver().resolve(spec, self.buildFromSpec, self);
-            self.isValid = true;
-          });
-        }
+    error: function (response) {
+      if (self.url.substring(0, 4) !== 'http') {
+        return self.fail('Please specify the protocol for ' + self.url);
+      } else if (response.status === 0) {
+        return self.fail('Can\'t read from server.  It may not have the appropriate access-control-origin settings.');
+      } else if (response.status === 404) {
+        return self.fail('Can\'t read swagger JSON from ' + self.url);
+      } else {
+        return self.fail(response.status + ' : ' + response.statusText + ' ' + self.url);
       }
+    },
+    response: function (resp) {
+      var responseObj = resp.obj || JSON.parse(resp.data);
+      self.swaggerVersion = responseObj.swaggerVersion;
+
+      if (responseObj.swagger && parseInt(responseObj.swagger) === 2) {
+        self.swaggerVersion = responseObj.swagger;
+
+        new Resolver().resolve(responseObj, self.buildFromSpec, self);
+
+        self.isValid = true;
+      } else {
+        var converter = new SwaggerSpecConverter();
+        converter.setDocumentationLocation(self.url);
+        converter.convert(responseObj, function(spec) {
+          new Resolver().resolve(spec, self.buildFromSpec, self);
+          self.isValid = true;
+        });
+      }
+    }
     }
   };
 
   if (this.spec) {
     setTimeout(function () {
-      new Resolver().resolve(self.spec, self.buildFromSpec, self);
+    new Resolver().resolve(self.spec, self.buildFromSpec, self);
    }, 10);
   } else {
     this.clientAuthorizations.apply(obj);
 
     if (mock) {
-      return obj;
+    return obj;
     }
 
     new SwaggerHttp().execute(obj);
@@ -1217,9 +1217,9 @@ SwaggerClient.prototype.buildFromSpec = function (response) {
     definedTags = {};
 
     for (k = 0; k < response.tags.length; k++) {
-      var t = response.tags[k];
+    var t = response.tags[k];
 
-      definedTags[t.name] = t;
+    definedTags[t.name] = t;
     }
   }
 
@@ -1239,7 +1239,7 @@ SwaggerClient.prototype.buildFromSpec = function (response) {
     this.host = location.host;
 
     if (location.port) {
-      this.host = this.host + ':' + location.port;
+    this.host = this.host + ':' + location.port;
     }
   }
 
@@ -1251,7 +1251,7 @@ SwaggerClient.prototype.buildFromSpec = function (response) {
     var model = new Model(key, this.definitions[key], this.models);
 
     if (model) {
-      this.models[key] = model;
+    this.models[key] = model;
     }
   }
 
@@ -1264,99 +1264,99 @@ SwaggerClient.prototype.buildFromSpec = function (response) {
   _.forEach(response.paths, function (pathObj, path) {
     // Only process a path if it's an object
     if (!_.isPlainObject(pathObj)) {
-      return;
+    return;
     }
 
     _.forEach(supportedOperationMethods, function (method) {
-      var operation = pathObj[method];
+    var operation = pathObj[method];
 
-      if (_.isUndefined(operation)) {
-        // Operation does not exist
-        return;
-      } else if (!_.isPlainObject(operation)) {
-        // Operation exists but it is not an Operation Object.  Since this is invalid, log it.
-        helpers.log('The \'' + method + '\' operation for \'' + path + '\' path is not an Operation Object');
+    if (_.isUndefined(operation)) {
+      // Operation does not exist
+      return;
+    } else if (!_.isPlainObject(operation)) {
+      // Operation exists but it is not an Operation Object.  Since this is invalid, log it.
+      helpers.log('The \'' + method + '\' operation for \'' + path + '\' path is not an Operation Object');
 
-        return;
+      return;
+    }
+    
+    var tags = operation.tags;
+
+    if (_.isUndefined(tags) || !_.isArray(tags) || tags.length === 0) {
+      tags = operation.tags = [ 'default' ];
+    }
+
+    var operationId = self.idFromOp(path, method, operation);
+    var operationObject = new Operation(self, operation.scheme, operationId, method, path, operation,
+                                        self.definitions, self.models, self.clientAuthorizations);
+
+    // bind self operation's execute command to the api
+    _.forEach(tags, function (tag) {
+      var clientProperty = _.indexOf(reservedClientTags, tag) > -1 ? '_' + tag : tag;
+      var apiProperty = _.indexOf(reservedApiTags, tag) > -1 ? '_' + tag : tag;
+      var operationGroup = self[clientProperty];
+
+      if (clientProperty !== tag) {
+        helpers.log('The \'' + tag + '\' tag conflicts with a SwaggerClient function/property name.  Use \'client.' +
+                    clientProperty + '\' or \'client.apis.' + tag + '\' instead of \'client.' + tag + '\'.');
       }
-      
-      var tags = operation.tags;
 
-      if (_.isUndefined(tags) || !_.isArray(tags) || tags.length === 0) {
-        tags = operation.tags = [ 'default' ];
+      if (apiProperty !== tag) {
+        helpers.log('The \'' + tag + '\' tag conflicts with a SwaggerClient operation function/property name.  Use ' +
+                    '\'client.apis.' + apiProperty + '\' instead of \'client.apis.' + tag + '\'.');
       }
 
-      var operationId = self.idFromOp(path, method, operation);
-      var operationObject = new Operation(self, operation.scheme, operationId, method, path, operation,
-                                          self.definitions, self.models, self.clientAuthorizations);
+      if (_.indexOf(reservedApiTags, operationId) > -1) {
+        helpers.log('The \'' + operationId + '\' operationId conflicts with a SwaggerClient operation ' +
+                    'function/property name.  Use \'client.apis.' + apiProperty + '._' + operationId +
+                    '\' instead of \'client.apis.' + apiProperty + '.' + operationId + '\'.');
 
-      // bind self operation's execute command to the api
-      _.forEach(tags, function (tag) {
-        var clientProperty = _.indexOf(reservedClientTags, tag) > -1 ? '_' + tag : tag;
-        var apiProperty = _.indexOf(reservedApiTags, tag) > -1 ? '_' + tag : tag;
-        var operationGroup = self[clientProperty];
+        operationId = '_' + operationId;
+        operationObject.nickname = operationId; // So 'client.apis.[tag].operationId.help() works properly
+      }
 
-        if (clientProperty !== tag) {
-          helpers.log('The \'' + tag + '\' tag conflicts with a SwaggerClient function/property name.  Use \'client.' +
-                      clientProperty + '\' or \'client.apis.' + tag + '\' instead of \'client.' + tag + '\'.');
+      if (_.isUndefined(operationGroup)) {
+        operationGroup = self[clientProperty] = self.apis[apiProperty] = {};
+
+        operationGroup.operations = {};
+        operationGroup.label = apiProperty;
+        operationGroup.apis = {};
+
+        var tagDef = definedTags[tag];
+
+        if (!_.isUndefined(tagDef)) {
+          operationGroup.description = tagDef.description;
+          operationGroup.externalDocs = tagDef.externalDocs;
         }
 
-        if (apiProperty !== tag) {
-          helpers.log('The \'' + tag + '\' tag conflicts with a SwaggerClient operation function/property name.  Use ' +
-                      '\'client.apis.' + apiProperty + '\' instead of \'client.apis.' + tag + '\'.');
-        }
+        self[clientProperty].help = _.bind(self.help, operationGroup);
+        self.apisArray.push(new OperationGroup(tag, operationGroup.description, operationGroup.externalDocs, operationObject));
+      }
 
-        if (_.indexOf(reservedApiTags, operationId) > -1) {
-          helpers.log('The \'' + operationId + '\' operationId conflicts with a SwaggerClient operation ' +
-                      'function/property name.  Use \'client.apis.' + apiProperty + '._' + operationId +
-                      '\' instead of \'client.apis.' + apiProperty + '.' + operationId + '\'.');
+      // Bind tag help
+      if (!_.isFunction(operationGroup.help)) {
+        operationGroup.help = _.bind(self.help, operationGroup);
+      }
 
-          operationId = '_' + operationId;
-          operationObject.nickname = operationId; // So 'client.apis.[tag].operationId.help() works properly
-        }
+      // bind to the apis object
+      self.apis[apiProperty][operationId] = operationGroup[operationId]= _.bind(operationObject.execute,
+                                                                                operationObject);
+      self.apis[apiProperty][operationId].help = operationGroup[operationId].help = _.bind(operationObject.help,
+                                                                                           operationObject);
+      self.apis[apiProperty][operationId].asCurl = operationGroup[operationId].asCurl = _.bind(operationObject.asCurl,
+                                                                                               operationObject);
 
-        if (_.isUndefined(operationGroup)) {
-          operationGroup = self[clientProperty] = self.apis[apiProperty] = {};
+      operationGroup.apis[operationId] = operationGroup.operations[operationId] = operationObject;
 
-          operationGroup.operations = {};
-          operationGroup.label = apiProperty;
-          operationGroup.apis = {};
-
-          var tagDef = definedTags[tag];
-
-          if (!_.isUndefined(tagDef)) {
-            operationGroup.description = tagDef.description;
-            operationGroup.externalDocs = tagDef.externalDocs;
-          }
-
-          self[clientProperty].help = _.bind(self.help, operationGroup);
-          self.apisArray.push(new OperationGroup(tag, operationGroup.description, operationGroup.externalDocs, operationObject));
-        }
-
-        // Bind tag help
-        if (!_.isFunction(operationGroup.help)) {
-          operationGroup.help = _.bind(self.help, operationGroup);
-        }
-
-        // bind to the apis object
-        self.apis[apiProperty][operationId] = operationGroup[operationId]= _.bind(operationObject.execute,
-                                                                                  operationObject);
-        self.apis[apiProperty][operationId].help = operationGroup[operationId].help = _.bind(operationObject.help,
-                                                                                             operationObject);
-        self.apis[apiProperty][operationId].asCurl = operationGroup[operationId].asCurl = _.bind(operationObject.asCurl,
-                                                                                                 operationObject);
-
-        operationGroup.apis[operationId] = operationGroup.operations[operationId] = operationObject;
-
-        // legacy UI feature
-        var api = _.find(self.apisArray, function (api) {
-          return api.tag === tag;
-        });
-
-        if (api) {
-          api.operationsArray.push(operationObject);
-        }
+      // legacy UI feature
+      var api = _.find(self.apisArray, function (api) {
+        return api.tag === tag;
       });
+
+      if (api) {
+        api.operationsArray.push(operationObject);
+      }
+    });
     });
   });
 
@@ -1388,19 +1388,19 @@ SwaggerClient.prototype.help = function (dontPrint) {
 
   if (this instanceof SwaggerClient) {
     _.forEach(this.apis, function (api, name) {
-      if (_.isPlainObject(api)) {
-        output += 'operations for the \'' + name + '\' tag\n';
+    if (_.isPlainObject(api)) {
+      output += 'operations for the \'' + name + '\' tag\n';
 
-        _.forEach(api.operations, function (operation, name) {
-          output += '  * ' + name + ': ' + operation.summary + '\n';
-        });
-      }
+      _.forEach(api.operations, function (operation, name) {
+        output += '  * ' + name + ': ' + operation.summary + '\n';
+      });
+    }
     });
   } else if (this instanceof OperationGroup || _.isPlainObject(this)) {
     output += 'operations for the \'' + this.label + '\' tag\n';
 
     _.forEach(this.apis, function (operation, name) {
-      output += '  * ' + name + ': ' + operation.summary + '\n';
+    output += '  * ' + name + ': ' + operation.summary + '\n';
     });
   }
 
@@ -1513,11 +1513,11 @@ var getStringSignature = module.exports.getStringSignature = function (obj, base
     str += 'object';
   } else if (obj.type === 'array') {
     if (baseComponent) {
-      str += getStringSignature((obj.items || obj.$ref || {}));
+    str += getStringSignature((obj.items || obj.$ref || {}));
     } else {
-      str += 'Array[';
-      str += getStringSignature((obj.items || obj.$ref || {}));
-      str += ']';
+    str += 'Array[';
+    str += getStringSignature((obj.items || obj.$ref || {}));
+    str += ']';
     }
   } else if (obj.type === 'integer' && obj.format === 'int32') {
     str += 'integer';
@@ -1582,12 +1582,12 @@ SwaggerHttp.prototype.execute = function (obj, opts) {
   if (obj && typeof obj.body === 'object') {
     // special processing for file uploads via jquery
     if (obj.body.type && obj.body.type === 'formData'){
-      obj.contentType = false;
-      obj.processData = false;
+    obj.contentType = false;
+    obj.processData = false;
 
-      delete obj.headers['Content-Type'];
+    delete obj.headers['Content-Type'];
     } else {
-      obj.body = JSON.stringify(obj.body);
+    obj.body = JSON.stringify(obj.body);
     }
   }
 
@@ -1605,11 +1605,11 @@ SwaggerHttp.prototype.isIE8 = function () {
     var nav = navigator.userAgent.toLowerCase();
 
     if (nav.indexOf('msie') !== -1) {
-      var version = parseInt(nav.split('msie')[1]);
+    var version = parseInt(nav.split('msie')[1]);
 
-      if (version <= 8) {
-        detectedIE = true;
-      }
+    if (version <= 8) {
+      detectedIE = true;
+    }
     }
   }
 
@@ -1628,17 +1628,17 @@ JQueryHttpClient.prototype.execute = function (obj) {
   obj.beforeSend = function (xhr) {
     var key, results;
     if (obj.headers) {
-      results = [];
-      for (key in obj.headers) {
-        if (key.toLowerCase() === 'content-type') {
-          results.push(obj.contentType = obj.headers[key]);
-        } else if (key.toLowerCase() === 'accept') {
-          results.push(obj.accepts = obj.headers[key]);
-        } else {
-          results.push(xhr.setRequestHeader(key, obj.headers[key]));
-        }
+    results = [];
+    for (key in obj.headers) {
+      if (key.toLowerCase() === 'content-type') {
+        results.push(obj.contentType = obj.headers[key]);
+      } else if (key.toLowerCase() === 'accept') {
+        results.push(obj.accepts = obj.headers[key]);
+      } else {
+        results.push(xhr.setRequestHeader(key, obj.headers[key]));
       }
-      return results;
+    }
+    return results;
     }
   };*/
 
@@ -1651,55 +1651,55 @@ JQueryHttpClient.prototype.execute = function (obj) {
     var headerArray = response.getAllResponseHeaders().split('\n');
 
     for (var i = 0; i < headerArray.length; i++) {
-      var toSplit = headerArray[i].trim();
+    var toSplit = headerArray[i].trim();
 
-      if (toSplit.length === 0) {
-        continue;
-      }
+    if (toSplit.length === 0) {
+      continue;
+    }
 
-      var separator = toSplit.indexOf(':');
+    var separator = toSplit.indexOf(':');
 
-      if (separator === -1) {
-        // Name but no value in the header
-        headers[toSplit] = null;
+    if (separator === -1) {
+      // Name but no value in the header
+      headers[toSplit] = null;
 
-        continue;
-      }
+      continue;
+    }
 
-      var name = toSplit.substring(0, separator).trim();
-      var value = toSplit.substring(separator + 1).trim();
+    var name = toSplit.substring(0, separator).trim();
+    var value = toSplit.substring(separator + 1).trim();
 
-      headers[name] = value;
+    headers[name] = value;
     }
 
     var out = {
-      url: request.url,
-      method: request.method,
-      status: response.status,
-      statusText: response.statusText,
-      data: response.responseText,
-      headers: headers
+    url: request.url,
+    method: request.method,
+    status: response.status,
+    statusText: response.statusText,
+    data: response.responseText,
+    headers: headers
     };
 
     var contentType = (headers['content-type'] || headers['Content-Type'] || null);
 
     if (contentType) {
-      if (contentType.indexOf('application/json') === 0 || contentType.indexOf('+json') > 0) {
-        try {
-          out.obj = response.responseJSON || JSON.parse(out.data) || {};
-        } catch (ex) {
-          // do not set out.obj
-          helpers.log('unable to parse JSON content');
-        }
+    if (contentType.indexOf('application/json') === 0 || contentType.indexOf('+json') > 0) {
+      try {
+        out.obj = response.responseJSON || JSON.parse(out.data) || {};
+      } catch (ex) {
+        // do not set out.obj
+        helpers.log('unable to parse JSON content');
       }
+    }
     }
 
     if (response.status >= 200 && response.status < 300) {
-      cb.response(out);
+    cb.response(out);
     } else if (response.status === 0 || (response.status >= 400 && response.status < 599)) {
-      cb.error(out);
+    cb.error(out);
     } else {
-      return cb.response(out);
+    return cb.response(out);
     }
   };
 
@@ -1729,35 +1729,35 @@ SuperagentHttpClient.prototype.execute = function (obj) {
 
   r.end(function (err, res) {
     res = res || {
-      status: 0,
-      headers: {error: 'no response from server'}
+    status: 0,
+    headers: {error: 'no response from server'}
     };
     var response = {
-      url: obj.url,
-      method: obj.method,
-      headers: res.headers
+    url: obj.url,
+    method: obj.method,
+    headers: res.headers
     };
     var cb;
 
     if (!err && res.error) {
-      err = res.error;
+    err = res.error;
     }
 
     if (err && obj.on && obj.on.error) {
-      response.obj = err;
-      response.status = res ? res.status : 500;
-      response.statusText = res ? res.text : err.message;
-      cb = obj.on.error;
+    response.obj = err;
+    response.status = res ? res.status : 500;
+    response.statusText = res ? res.text : err.message;
+    cb = obj.on.error;
     } else if (res && obj.on && obj.on.response) {
-      response.obj = (typeof res.body !== 'undefined') ? res.body : res.text;
-      response.status = res.status;
-      response.statusText = res.text;
-      cb = obj.on.response;
+    response.obj = (typeof res.body !== 'undefined') ? res.body : res.text;
+    response.status = res.status;
+    response.statusText = res.text;
+    cb = obj.on.response;
     }
     response.data = response.statusText;
 
     if (cb) {
-      cb(response);
+    cb(response);
     }
   });
 };
@@ -1785,9 +1785,9 @@ Resolver.prototype.resolve = function (spec, callback, scope) {
     var model = spec.definitions[name];
 
     for (propertyName in model.properties) {
-      property = model.properties[propertyName];
+    property = model.properties[propertyName];
 
-      this.resolveTo(property, resolutionTable);
+    this.resolveTo(property, resolutionTable);
     }
   }
 
@@ -1798,41 +1798,41 @@ Resolver.prototype.resolve = function (spec, callback, scope) {
     path = spec.paths[name];
 
     for (method in path) {
-      // operation reference
-      if(method === '$ref') {
-        this.resolveInline(spec, path, resolutionTable, unresolvedRefs);
-      }
-      else {
-        operation = path[method];
+    // operation reference
+    if(method === '$ref') {
+      this.resolveInline(spec, path, resolutionTable, unresolvedRefs);
+    }
+    else {
+      operation = path[method];
 
-        var i, parameters = operation.parameters;
+      var i, parameters = operation.parameters;
 
-        for (i in parameters) {
-          var parameter = parameters[i];
+      for (i in parameters) {
+        var parameter = parameters[i];
 
-          if (parameter.in === 'body' && parameter.schema) {
-            this.resolveTo(parameter.schema, resolutionTable);
-          }
-
-          if (parameter.$ref) {
-            // parameter reference
-            this.resolveInline(spec, parameter, resolutionTable, unresolvedRefs);
-          }
+        if (parameter.in === 'body' && parameter.schema) {
+          this.resolveTo(parameter.schema, resolutionTable);
         }
 
-        for (responseCode in operation.responses) {
-          var response = operation.responses[responseCode];
-          if(typeof response === 'object') {
-            if(response.$ref) {
-              // response reference
-              this.resolveInline(spec, response, resolutionTable, unresolvedRefs);
-            }
-          }
-          if (response.schema && response.schema.$ref) {
-            this.resolveTo(response.schema, resolutionTable);
-          }
+        if (parameter.$ref) {
+          // parameter reference
+          this.resolveInline(spec, parameter, resolutionTable, unresolvedRefs);
         }
       }
+
+      for (responseCode in operation.responses) {
+        var response = operation.responses[responseCode];
+        if(typeof response === 'object') {
+          if(response.$ref) {
+            // response reference
+            this.resolveInline(spec, response, resolutionTable, unresolvedRefs);
+          }
+        }
+        if (response.schema && response.schema.$ref) {
+          this.resolveTo(response.schema, resolutionTable);
+        }
+      }
+    }
     }
   }
 
@@ -1843,22 +1843,22 @@ Resolver.prototype.resolve = function (spec, callback, scope) {
     var parts = name.split('#');
 
     if (parts.length === 2) {
-      host = parts[0]; path = parts[1];
+    host = parts[0]; path = parts[1];
 
-      if (!Array.isArray(opts[host])) {
-        opts[host] = [];
-        expectedCalls += 1;
-      }
+    if (!Array.isArray(opts[host])) {
+      opts[host] = [];
+      expectedCalls += 1;
+    }
 
-      opts[host].push(path);
+    opts[host].push(path);
     }
     else {
-      if (!Array.isArray(opts[name])) {
-        opts[name] = [];
-        expectedCalls += 1;
-      }
+    if (!Array.isArray(opts[name])) {
+      opts[name] = [];
+      expectedCalls += 1;
+    }
 
-      opts[name].push(null);
+    opts[name].push(null);
     }
   }
 
@@ -1868,91 +1868,91 @@ Resolver.prototype.resolve = function (spec, callback, scope) {
     host = name;
 
     var obj = {
-      useJQuery: false,  // TODO
-      url: host,
-      method: 'get',
-      headers: {
-        accept: this.scope.swaggerRequestHeaders || 'application/json'
-      },
-      on: {
-        error: function () {
-          processedCalls += 1;
+    useJQuery: false,  // TODO
+    url: host,
+    method: 'get',
+    headers: {
+      accept: this.scope.swaggerRequestHeaders || 'application/json'
+    },
+    on: {
+      error: function () {
+        processedCalls += 1;
 
-          var i;
+        var i;
 
-          for (i = 0; i < opt.length; i++) {
-            // fail all of these
-            var resolved = host + '#' + opt[i];
+        for (i = 0; i < opt.length; i++) {
+          // fail all of these
+          var resolved = host + '#' + opt[i];
 
-            unresolvedRefs[resolved] = null;
+          unresolvedRefs[resolved] = null;
+        }
+
+        if (processedCalls === expectedCalls) {
+          self.finish(spec, resolutionTable, resolvedRefs, unresolvedRefs, callback);
+        }
+      },  // jshint ignore:line
+      response: function (response) {
+        var i, j, swagger = response.obj;
+
+        if(swagger === null || Object.keys(swagger).length === 0) {
+          try {
+            swagger = JSON.parse(response.data);
           }
-
-          if (processedCalls === expectedCalls) {
-            self.finish(spec, resolutionTable, resolvedRefs, unresolvedRefs, callback);
-          }
-        },  // jshint ignore:line
-        response: function (response) {
-          var i, j, swagger = response.obj;
-
-          if(swagger === null || Object.keys(swagger).length === 0) {
-            try {
-              swagger = JSON.parse(response.data);
-            }
-            catch (e){
-              swagger = {};
-            }
-          }
-
-          processedCalls += 1;
-
-          for (i = 0; i < opt.length; i++) {
-            var path = opt[i];
-            if(path == null) {
-              resolvedRefs[name] = {
-                name: name,
-                obj: swagger
-              };
-            }
-            else {
-              var location = swagger, parts = path.split('/');
-              for (j = 0; j < parts.length; j++) {
-                var segment = parts[j];
-                if(segment.indexOf('~1') !== -1) {
-                  segment = parts[j].replace(/~0/g, '~').replace(/~1/g, '/');
-                  if(segment.charAt(0) !== '/') {
-                    segment = '/' + segment;
-                  }
-                }
-
-                if (typeof location === 'undefined') {
-                  break;
-                }
-
-                if (segment.length > 0) {
-                  location = location[segment];
-                }
-              }
-              var resolved = host + '#' + path, resolvedName = parts[j-1];
-
-              if (typeof location !== 'undefined') {
-                resolvedRefs[resolved] = {
-                  name: resolvedName,
-                  obj: location
-                };
-              } else {
-                unresolvedRefs[resolved] = null;
-              }
-            }
-          }
-          if (processedCalls === expectedCalls) {
-            self.finish(spec, resolutionTable, resolvedRefs, unresolvedRefs, callback);
+          catch (e){
+            swagger = {};
           }
         }
-      } // jshint ignore:line
+
+        processedCalls += 1;
+
+        for (i = 0; i < opt.length; i++) {
+          var path = opt[i];
+          if(path == null) {
+            resolvedRefs[name] = {
+              name: name,
+              obj: swagger
+            };
+          }
+          else {
+            var location = swagger, parts = path.split('/');
+            for (j = 0; j < parts.length; j++) {
+              var segment = parts[j];
+              if(segment.indexOf('~1') !== -1) {
+                segment = parts[j].replace(/~0/g, '~').replace(/~1/g, '/');
+                if(segment.charAt(0) !== '/') {
+                  segment = '/' + segment;
+                }
+              }
+
+              if (typeof location === 'undefined') {
+                break;
+              }
+
+              if (segment.length > 0) {
+                location = location[segment];
+              }
+            }
+            var resolved = host + '#' + path, resolvedName = parts[j-1];
+
+            if (typeof location !== 'undefined') {
+              resolvedRefs[resolved] = {
+                name: resolvedName,
+                obj: location
+              };
+            } else {
+              unresolvedRefs[resolved] = null;
+            }
+          }
+        }
+        if (processedCalls === expectedCalls) {
+          self.finish(spec, resolutionTable, resolvedRefs, unresolvedRefs, callback);
+        }
+      }
+    } // jshint ignore:line
     };
 
     if (scope && scope.clientAuthorizations) {
-      scope.clientAuthorizations.apply(obj);
+    scope.clientAuthorizations.apply(obj);
     }
 
     new SwaggerHttp().execute(obj);
@@ -1971,27 +1971,27 @@ Resolver.prototype.finish = function (spec, resolutionTable, resolvedRefs, unres
     var i, locations = resolutionTable[ref];
 
     for (i = 0; i < locations.length; i++) {
-      var resolvedTo = resolvedRefs[locations[i].obj.$ref];
+    var resolvedTo = resolvedRefs[locations[i].obj.$ref];
 
-      if (resolvedTo) {
-        if (!spec.definitions) {
-          spec.definitions = {};
-        }
+    if (resolvedTo) {
+      if (!spec.definitions) {
+        spec.definitions = {};
+      }
 
-        if (locations[i].resolveAs === '$ref') {
-          spec.definitions[resolvedTo.name] = resolvedTo.obj;
-          locations[i].obj.$ref = '#/definitions/' + resolvedTo.name;
-        } else if (locations[i].resolveAs === 'inline') {
-          var targetObj = locations[i].obj;
-          var key;
+      if (locations[i].resolveAs === '$ref') {
+        spec.definitions[resolvedTo.name] = resolvedTo.obj;
+        locations[i].obj.$ref = '#/definitions/' + resolvedTo.name;
+      } else if (locations[i].resolveAs === 'inline') {
+        var targetObj = locations[i].obj;
+        var key;
 
-          delete targetObj.$ref;
+        delete targetObj.$ref;
 
-          for (key in resolvedTo.obj) {
-            targetObj[key] = resolvedTo.obj[key];
-          }
+        for (key in resolvedTo.obj) {
+          targetObj[key] = resolvedTo.obj[key];
         }
       }
+    }
     }
   }
 
@@ -2014,35 +2014,35 @@ Resolver.prototype.resolveInline = function (spec, property, objs, unresolvedRef
 
   if (ref) {
     if (ref.indexOf('http') === 0) {
-      if (Array.isArray(objs[ref])) {
-        objs[ref].push({obj: property, resolveAs: 'inline'});
-      } else {
-        objs[ref] = [{obj: property, resolveAs: 'inline'}];
-      }
+    if (Array.isArray(objs[ref])) {
+      objs[ref].push({obj: property, resolveAs: 'inline'});
+    } else {
+      objs[ref] = [{obj: property, resolveAs: 'inline'}];
+    }
     } else if (ref.indexOf('#') === 0) {
-      // local resolve
-      var shortenedRef = ref.substring(1);
-      var i, parts = shortenedRef.split('/'), location = spec;
+    // local resolve
+    var shortenedRef = ref.substring(1);
+    var i, parts = shortenedRef.split('/'), location = spec;
 
-      for (i = 0; i < parts.length; i++) {
-        var part = parts[i];
+    for (i = 0; i < parts.length; i++) {
+      var part = parts[i];
 
-        if (part.length > 0) {
-          location = location[part];
-        }
+      if (part.length > 0) {
+        location = location[part];
       }
+    }
 
-      if (location) {
-        delete property.$ref;
+    if (location) {
+      delete property.$ref;
 
-        var key;
+      var key;
 
-        for (key in location) {
-          property[key] = location[key];
-        }
-      } else {
-        unresolvedRefs[ref] = null;
+      for (key in location) {
+        property[key] = location[key];
       }
+    } else {
+      unresolvedRefs[ref] = null;
+    }
     }
   } else if (property.type === 'array') {
     this.resolveTo(property.items, objs);
@@ -2054,11 +2054,11 @@ Resolver.prototype.resolveTo = function (property, objs) {
 
   if (ref) {
     if (ref.indexOf('http') === 0) {
-      if (Array.isArray(objs[ref])) {
-        objs[ref].push({obj: property, resolveAs: '$ref'});
-      } else {
-        objs[ref] = [{obj: property, resolveAs: '$ref'}];
-      }
+    if (Array.isArray(objs[ref])) {
+      objs[ref].push({obj: property, resolveAs: '$ref'});
+    } else {
+      objs[ref] = [{obj: property, resolveAs: '$ref'}];
+    }
     }
   } else if (property.type === 'array') {
     var items = property.items;
@@ -2114,7 +2114,7 @@ SwaggerSpecConverter.prototype.convert = function (obj, callback) {
   for(i = 0; i < obj.apis.length; i++) {
     var api = obj.apis[i];
     if(Array.isArray(api.operations)) {
-      isSingleFileSwagger = true;
+    isSingleFileSwagger = true;
     }
   }
   if(isSingleFileSwagger) {
@@ -2137,12 +2137,12 @@ SwaggerSpecConverter.prototype.declaration = function(obj, swagger) {
     var p = obj.basePath.substring('http://'.length);
     var pos = p.indexOf('/');
     if(pos > 0) {
-      swagger.host = p.substring(0, pos);
-      swagger.basePath = p.substring(pos);
+    swagger.host = p.substring(0, pos);
+    swagger.basePath = p.substring(pos);
     }
     else{
-      swagger.host = p;
-      swagger.basePath = '/';
+    swagger.host = p;
+    swagger.basePath = '/';
     }
   }
   var resourceLevelAuth;
@@ -2159,9 +2159,9 @@ SwaggerSpecConverter.prototype.declaration = function(obj, swagger) {
   // build a mapping of id to name for 1.0 model resolutions
   if(typeof obj === 'object') {
     for(name in obj.models) {
-      var existingModel = obj.models[name];
-      var key = (existingModel.id || name);
-      this.modelMap[key] = name;
+    var existingModel = obj.models[name];
+    var key = (existingModel.id || name);
+    this.modelMap[key] = name;
     }
   }
 
@@ -2189,25 +2189,25 @@ SwaggerSpecConverter.prototype.models = function(obj, swagger) {
     var schema = { properties: {}};
     var propertyName;
     for(propertyName in existingModel.properties) {
-      var existingProperty = existingModel.properties[propertyName];
-      var property = {};
-      this.dataType(existingProperty, property);
-      if(existingProperty.description) {
-        property.description = existingProperty.description;
-      }
-      if(existingProperty['enum']) {
-        property['enum'] = existingProperty['enum'];
-      }
-      if(typeof existingProperty.required === 'boolean' && existingProperty.required === true) {
-        _enum.push(propertyName);
-      }
-      if(typeof existingProperty.required === 'string' && existingProperty.required === 'true') {
-        _enum.push(propertyName);
-      }
-      schema.properties[propertyName] = property;
+    var existingProperty = existingModel.properties[propertyName];
+    var property = {};
+    this.dataType(existingProperty, property);
+    if(existingProperty.description) {
+      property.description = existingProperty.description;
+    }
+    if(existingProperty['enum']) {
+      property['enum'] = existingProperty['enum'];
+    }
+    if(typeof existingProperty.required === 'boolean' && existingProperty.required === true) {
+      _enum.push(propertyName);
+    }
+    if(typeof existingProperty.required === 'string' && existingProperty.required === 'true') {
+      _enum.push(propertyName);
+    }
+    schema.properties[propertyName] = property;
     }
     if(_enum.length > 0) {
-      schema['enum'] = _enum;
+    schema['enum'] = _enum;
     }
     swagger.definitions[name] = schema;
   }
@@ -2239,7 +2239,7 @@ SwaggerSpecConverter.prototype.operations = function(path, resourcePath, obj, re
   for(i = 0; i < swagger.tags.length; i++) {
     var tagObject = swagger.tags[i];
     if(tagObject.name === tag) {
-      matched = true;
+    matched = true;
     }
   }
   if(!matched) {
@@ -2253,53 +2253,53 @@ SwaggerSpecConverter.prototype.operations = function(path, resourcePath, obj, re
     var existingAuthorizations = existingOperation.authorizations;
 
     if(existingAuthorizations && Object.keys(existingAuthorizations).length === 0) {
-      existingAuthorizations = resourceLevelAuth;
+    existingAuthorizations = resourceLevelAuth;
     }
 
     if(typeof existingAuthorizations !== 'undefined') {
-      for(var key in existingAuthorizations) {
-        operation.security = operation.security || [];
-        var scopes = existingAuthorizations[key];
-        if(scopes) {
-          var securityScopes = [];
-          for(var j in scopes) {
-            securityScopes.push(scopes[j].scope);
-          }
-          var scopesObject = {};
-          scopesObject[key] = securityScopes;
-          operation.security.push(scopesObject);
+    for(var key in existingAuthorizations) {
+      operation.security = operation.security || [];
+      var scopes = existingAuthorizations[key];
+      if(scopes) {
+        var securityScopes = [];
+        for(var j in scopes) {
+          securityScopes.push(scopes[j].scope);
         }
-        else {
-          var scopesObject = {};
-          scopesObject[key] = [];
-          operation.security.push(scopesObject);
-        }
+        var scopesObject = {};
+        scopesObject[key] = securityScopes;
+        operation.security.push(scopesObject);
       }
+      else {
+        var scopesObject = {};
+        scopesObject[key] = [];
+        operation.security.push(scopesObject);
+      }
+    }
     }
 
     if(existingOperation.consumes) {
-      operation.consumes = existingOperation.consumes;
+    operation.consumes = existingOperation.consumes;
     }
     else if(swagger.consumes) {
-      operation.consumes = swagger.consumes;
+    operation.consumes = swagger.consumes;
     }
     if(existingOperation.produces) {
-      operation.produces = existingOperation.produces;
+    operation.produces = existingOperation.produces;
     }
     else if(swagger.produces) {
-      operation.produces = swagger.produces;
+    operation.produces = swagger.produces;
     }
     if(existingOperation.summary) {
-      operation.summary = existingOperation.summary;
+    operation.summary = existingOperation.summary;
     }
     if(existingOperation.notes) {
-      operation.description = existingOperation.notes;
+    operation.description = existingOperation.notes;
     }
     if(existingOperation.nickname) {
-      operation.operationId = existingOperation.nickname;
+    operation.operationId = existingOperation.nickname;
     }
     if(existingOperation.deprecated) {
-      operation.deprecated = existingOperation.deprecated;
+    operation.deprecated = existingOperation.deprecated;
     }
 
     this.authorizations(existingAuthorizations, swagger);
@@ -2331,13 +2331,13 @@ SwaggerSpecConverter.prototype.responseMessages = function(operation, existingOp
     var i;
     var existingResponses = existingOperation.responseMessages;
     for(i = 0; i < existingResponses.length; i++) {
-      var existingResponse = existingResponses[i];
-      var response = { description: existingResponse.message };
-      if(existingResponse.code === 200) {
-        has200 = true;
-      }
-      operation.responses['' + existingResponse.code] = response;
-      // TODO: schema
+    var existingResponse = existingResponses[i];
+    var response = { description: existingResponse.message };
+    if(existingResponse.code === 200) {
+      has200 = true;
+    }
+    operation.responses['' + existingResponse.code] = response;
+    // TODO: schema
     }
   }
 
@@ -2371,27 +2371,27 @@ SwaggerSpecConverter.prototype.parameters = function(operation, obj, swagger) {
 
     // per #168
     if(parameter.in === 'body') {
-      parameter.name = 'body';
+    parameter.name = 'body';
     }
     if(parameter.in === 'form') {
-      parameter.in = 'formData';
+    parameter.in = 'formData';
     }
 
     if(existingParameter.allowMultiple === true || existingParameter.allowMultiple === 'true') {
-      var innerType = {};
-      this.dataType(existingParameter, innerType);
-      parameter.type = 'array';
-      parameter.items = innerType;
+    var innerType = {};
+    this.dataType(existingParameter, innerType);
+    parameter.type = 'array';
+    parameter.items = innerType;
 
-      if(existingParameter.allowableValues) {
-        var av = existingParameter.allowableValues;
-        if(av.valueType === 'LIST') {
-          parameter['enum'] = av.values;
-        }
+    if(existingParameter.allowableValues) {
+      var av = existingParameter.allowableValues;
+      if(av.valueType === 'LIST') {
+        parameter['enum'] = av.values;
       }
     }
+    }
     else {
-      this.dataType(existingParameter, parameter);
+    this.dataType(existingParameter, parameter);
     }
 
     operation.parameters = operation.parameters || [];
@@ -2418,16 +2418,16 @@ SwaggerSpecConverter.prototype.dataType = function(source, target) {
   if(jsonSchemaType) {
     target = target || {};
     if(jsonSchemaType.type) {
-      target.type = jsonSchemaType.type;
+    target.type = jsonSchemaType.type;
     }
     if(jsonSchemaType.format) {
-      target.format = jsonSchemaType.format;
+    target.format = jsonSchemaType.format;
     }
     if(jsonSchemaType.$ref) {
-      target.schema = {$ref: jsonSchemaType.$ref};
+    target.schema = {$ref: jsonSchemaType.$ref};
     }
     if(jsonSchemaType.items) {
-      target.items = jsonSchemaType.items;
+    target.items = jsonSchemaType.items;
     }
   }
 };
@@ -2465,11 +2465,11 @@ SwaggerSpecConverter.prototype.toJsonSchema = function(source) {
     {return {type: 'boolean'};}
   else if(lcType === 'array' || lcType === 'list') {
     if(source.items) {
-      var it = this.toJsonSchema(source.items);
-      return {type: 'array', items: it};
+    var it = this.toJsonSchema(source.items);
+    return {type: 'array', items: it};
     }
     else {
-      return {type: 'array', items: {type: 'object'}};
+    return {type: 'array', items: {type: 'object'}};
     }
   }
   else if(source.$ref) {
@@ -2496,33 +2496,33 @@ SwaggerSpecConverter.prototype.resourceListing = function(obj, swagger, callback
     var absolutePath = this.getAbsolutePath(obj.swaggerVersion, this.docLocation, path);
 
     if(api.description) {
-      swagger.tags = swagger.tags || [];
-      swagger.tags.push({
-        name : this.extractTag(api.path),
-        description : api.description || ''
-      });
+    swagger.tags = swagger.tags || [];
+    swagger.tags.push({
+      name : this.extractTag(api.path),
+      description : api.description || ''
+    });
     };
     var http = {
-      url: absolutePath,
-      headers: {accept: 'application/json'},
-      on: {},
-      method: 'get'
+    url: absolutePath,
+    headers: {accept: 'application/json'},
+    on: {},
+    method: 'get'
     };
     http.on.response = function(data) {
-      processedCount += 1;
-      if(data.obj) {
-        self.declaration(data.obj, _swagger);
-      }
-      if(processedCount === expectedCount) {
-        self.finish(callback, _swagger);
-      }
+    processedCount += 1;
+    if(data.obj) {
+      self.declaration(data.obj, _swagger);
+    }
+    if(processedCount === expectedCount) {
+      self.finish(callback, _swagger);
+    }
     };
     http.on.error = function(data) {
-      console.error(data);
-      processedCount += 1;
-      if(processedCount === expectedCount) {
-        self.finish(callback, _swagger);
-      }
+    console.error(data);
+    processedCount += 1;
+    if(processedCount === expectedCount) {
+      self.finish(callback, _swagger);
+    }
     };
     new SwaggerHttp().execute(http);
   }
@@ -2531,11 +2531,11 @@ SwaggerSpecConverter.prototype.resourceListing = function(obj, swagger, callback
 SwaggerSpecConverter.prototype.getAbsolutePath = function(version, docLocation, path)  {
   if(version === '1.0') {
     if(docLocation.endsWith('.json')) {
-      // get root path
-      var pos = docLocation.lastIndexOf('/');
-      if(pos > 0) {
-        docLocation = docLocation.substring(0, pos);
-      }
+    // get root path
+    var pos = docLocation.lastIndexOf('/');
+    if(pos > 0) {
+      docLocation = docLocation.substring(0, pos);
+    }
     }
   }
 
@@ -2545,7 +2545,7 @@ SwaggerSpecConverter.prototype.getAbsolutePath = function(version, docLocation, 
   }
   else {
     if(docLocation.endsWith('/')) {
-      location = docLocation.substring(0, docLocation.length - 1);
+    location = docLocation.substring(0, docLocation.length - 1);
     }
     location += path;
   }
@@ -2557,50 +2557,50 @@ SwaggerSpecConverter.prototype.securityDefinitions = function(obj, swagger) {
   if(obj.authorizations) {
     var name;
     for(name in obj.authorizations) {
-      var isValid = false;
-      var securityDefinition = {};
-      var definition = obj.authorizations[name];
-      if(definition.type === 'apiKey') {
-        securityDefinition.type = 'apiKey';
-        securityDefinition.in = definition.passAs;
-        securityDefinition.name = definition.keyname || name;
-        isValid = true;
+    var isValid = false;
+    var securityDefinition = {};
+    var definition = obj.authorizations[name];
+    if(definition.type === 'apiKey') {
+      securityDefinition.type = 'apiKey';
+      securityDefinition.in = definition.passAs;
+      securityDefinition.name = definition.keyname || name;
+      isValid = true;
+    }
+    else if(definition.type === 'oauth2') {
+      var existingScopes = definition.scopes || [];
+      var scopes = {};
+      var i;
+      for(i in existingScopes) {
+        var scope = existingScopes[i];
+        scopes[scope.scope] = scope.description;
       }
-      else if(definition.type === 'oauth2') {
-        var existingScopes = definition.scopes || [];
-        var scopes = {};
-        var i;
-        for(i in existingScopes) {
-          var scope = existingScopes[i];
-          scopes[scope.scope] = scope.description;
+      securityDefinition.type = 'oauth2';
+      if(i > 0) {
+        securityDefinition.scopes = scopes;        
+      }
+      if(definition.grantTypes) {
+        if(definition.grantTypes.implicit) {
+          var implicit = definition.grantTypes.implicit;
+          securityDefinition.flow = 'implicit';
+          securityDefinition.authorizationUrl = implicit.loginEndpoint;
+          isValid = true;
         }
-        securityDefinition.type = 'oauth2';
-        if(i > 0) {
-          securityDefinition.scopes = scopes;        
-        }
-        if(definition.grantTypes) {
-          if(definition.grantTypes.implicit) {
-            var implicit = definition.grantTypes.implicit;
-            securityDefinition.flow = 'implicit';
-            securityDefinition.authorizationUrl = implicit.loginEndpoint;
+        if(definition.grantTypes.authorization_code) {
+          if(!securityDefinition.flow) {
+            // cannot set if flow is already defined
+            var authCode = definition.grantTypes.authorization_code;
+            securityDefinition.flow = 'accessCode';
+            securityDefinition.authorizationUrl = authCode.tokenRequestEndpoint.url;
+            securityDefinition.tokenUrl = authCode.tokenEndpoint.url;
             isValid = true;
           }
-          if(definition.grantTypes.authorization_code) {
-            if(!securityDefinition.flow) {
-              // cannot set if flow is already defined
-              var authCode = definition.grantTypes.authorization_code;
-              securityDefinition.flow = 'accessCode';
-              securityDefinition.authorizationUrl = authCode.tokenRequestEndpoint.url;
-              securityDefinition.tokenUrl = authCode.tokenEndpoint.url;
-              isValid = true;
-            }
-          }
         }
       }
-      if(isValid) {
-        swagger.securityDefinitions = swagger.securityDefinitions || {};
-        swagger.securityDefinitions[name] = securityDefinition;
-      }
+    }
+    if(isValid) {
+      swagger.securityDefinitions = swagger.securityDefinitions || {};
+      swagger.securityDefinitions[name] = securityDefinition;
+    }
     }
   }
 };
@@ -2612,26 +2612,26 @@ SwaggerSpecConverter.prototype.apiInfo = function(obj, swagger) {
     swagger.info = {};
 
     if(info.contact) {
-      swagger.info.contact = {};
-      swagger.info.contact.email = info.contact;
+    swagger.info.contact = {};
+    swagger.info.contact.email = info.contact;
     }
     if(info.description) {
-      swagger.info.description = info.description;
+    swagger.info.description = info.description;
     }
     if(info.title) {
-      swagger.info.title = info.title;
+    swagger.info.title = info.title;
     }
     if(info.termsOfServiceUrl) {
-      swagger.info.termsOfService = info.termsOfServiceUrl;
+    swagger.info.termsOfService = info.termsOfServiceUrl;
     }
     if(info.license || info.licenseUrl) {
-      swagger.license = {};
-      if(info.license) {
-        swagger.license.name = info.license;
-      }
-      if(info.licenseUrl) {
-        swagger.license.url = info.licenseUrl;
-      }
+    swagger.license = {};
+    if(info.license) {
+      swagger.license.name = info.license;
+    }
+    if(info.licenseUrl) {
+      swagger.license.url = info.licenseUrl;
+    }
     }
   }
   else {
@@ -2703,15 +2703,15 @@ var schemaToHTML = function (name, schema, models) {
     var model;
 
     if (schema.$ref) {
-      modelName = schema.title || helpers.simpleRef(schema.$ref);
-      model = models[modelName];
+    modelName = schema.title || helpers.simpleRef(schema.$ref);
+    model = models[modelName];
     } else if (_.isUndefined(name)) {
-      modelName = schema.title || 'Inline Model ' + (++inlineModels);
-      model = new Model(modelName, schema, models);
+    modelName = schema.title || 'Inline Model ' + (++inlineModels);
+    model = new Model(modelName, schema, models);
     }
 
     if (skipRef !== true) {
-      references[modelName] = _.isUndefined(model) ? {} : model.definition;
+    references[modelName] = _.isUndefined(model) ? {} : model.definition;
     }
 
     return modelName;
@@ -2721,36 +2721,36 @@ var schemaToHTML = function (name, schema, models) {
     var type = schema.type || 'object';
 
     if (schema.$ref) {
-      html += addReference(schema, helpers.simpleRef(schema.$ref));
+    html += addReference(schema, helpers.simpleRef(schema.$ref));
     } else if (type === 'object') {
-      if (!_.isUndefined(schema.properties)) {
-        html += addReference(schema);
-      } else {
-        html += 'object';
-      }
+    if (!_.isUndefined(schema.properties)) {
+      html += addReference(schema);
+    } else {
+      html += 'object';
+    }
     } else if (type === 'array') {
-      html += 'Array[';
+    html += 'Array[';
 
-      if (_.isArray(schema.items)) {
-        html += _.map(schema.items, addReference).join(',');
-      } else if (_.isPlainObject(schema.items)) {
-        if (_.isUndefined(schema.items.$ref)) {
-          if (!_.isUndefined(schema.items.type) && _.indexOf(['array', 'object'], schema.items.type) === -1) {
-            html += schema.items.type;
-          } else {
-            html += addReference(schema.items);
-          }
+    if (_.isArray(schema.items)) {
+      html += _.map(schema.items, addReference).join(',');
+    } else if (_.isPlainObject(schema.items)) {
+      if (_.isUndefined(schema.items.$ref)) {
+        if (!_.isUndefined(schema.items.type) && _.indexOf(['array', 'object'], schema.items.type) === -1) {
+          html += schema.items.type;
         } else {
-          html += addReference(schema.items, helpers.simpleRef(schema.items.$ref));
+          html += addReference(schema.items);
         }
       } else {
-        helpers.log('Array type\'s \'items\' schema is not an array or an object, cannot process');
-        html += 'object';
+        html += addReference(schema.items, helpers.simpleRef(schema.items.$ref));
       }
-
-      html += ']';
     } else {
-      html += schema.type;
+      helpers.log('Array type\'s \'items\' schema is not an array or an object, cannot process');
+      html += 'object';
+    }
+
+    html += ']';
+    } else {
+    html += schema.type;
     }
 
     html += '</span>';
@@ -2763,90 +2763,90 @@ var schemaToHTML = function (name, schema, models) {
     var isArray = type === 'array';
 
     if (isArray) {
-      if (_.isPlainObject(schema.items) && !_.isUndefined(schema.items.type)) {
-        type = schema.items.type;
-      } else {
-        type = 'object';
-      }
+    if (_.isPlainObject(schema.items) && !_.isUndefined(schema.items.type)) {
+      type = schema.items.type;
+    } else {
+      type = 'object';
+    }
     }
 
     if (!_.isUndefined(schema.default)) {
-      options += helpers.optionHtml('Default', schema.default);
+    options += helpers.optionHtml('Default', schema.default);
     }
 
     switch (type) {
     case 'string':
-      if (schema.minLength) {
-        options += helpers.optionHtml('Min. Length', schema.minLength);
-      }
+    if (schema.minLength) {
+      options += helpers.optionHtml('Min. Length', schema.minLength);
+    }
 
-      if (schema.maxLength) {
-        options += helpers.optionHtml('Max. Length', schema.maxLength);
-      }
+    if (schema.maxLength) {
+      options += helpers.optionHtml('Max. Length', schema.maxLength);
+    }
 
-      if (schema.pattern) {
-        options += helpers.optionHtml('Reg. Exp.', schema.pattern);
-      }
-      break;
+    if (schema.pattern) {
+      options += helpers.optionHtml('Reg. Exp.', schema.pattern);
+    }
+    break;
     case 'integer':
     case 'number':
-      if (schema.minimum) {
-        options += helpers.optionHtml('Min. Value', schema.minimum);
-      }
+    if (schema.minimum) {
+      options += helpers.optionHtml('Min. Value', schema.minimum);
+    }
 
-      if (schema.exclusiveMinimum) {
-        options += helpers.optionHtml('Exclusive Min.', 'true');
-      }
+    if (schema.exclusiveMinimum) {
+      options += helpers.optionHtml('Exclusive Min.', 'true');
+    }
 
-      if (schema.maximum) {
-        options += helpers.optionHtml('Max. Value', schema.maximum);
-      }
+    if (schema.maximum) {
+      options += helpers.optionHtml('Max. Value', schema.maximum);
+    }
 
-      if (schema.exclusiveMaximum) {
-        options += helpers.optionHtml('Exclusive Max.', 'true');
-      }
+    if (schema.exclusiveMaximum) {
+      options += helpers.optionHtml('Exclusive Max.', 'true');
+    }
 
-      if (schema.multipleOf) {
-        options += helpers.optionHtml('Multiple Of', schema.multipleOf);
-      }
+    if (schema.multipleOf) {
+      options += helpers.optionHtml('Multiple Of', schema.multipleOf);
+    }
 
-      break;
+    break;
     }
 
     if (isArray) {
-      if (schema.minItems) {
-        options += helpers.optionHtml('Min. Items', schema.minItems);
-      }
+    if (schema.minItems) {
+      options += helpers.optionHtml('Min. Items', schema.minItems);
+    }
 
-      if (schema.maxItems) {
-        options += helpers.optionHtml('Max. Items', schema.maxItems);
-      }
+    if (schema.maxItems) {
+      options += helpers.optionHtml('Max. Items', schema.maxItems);
+    }
 
-      if (schema.uniqueItems) {
-        options += helpers.optionHtml('Unique Items', 'true');
-      }
+    if (schema.uniqueItems) {
+      options += helpers.optionHtml('Unique Items', 'true');
+    }
 
-      if (schema.collectionFormat) {
-        options += helpers.optionHtml('Coll. Format', schema.collectionFormat);
-      }
+    if (schema.collectionFormat) {
+      options += helpers.optionHtml('Coll. Format', schema.collectionFormat);
+    }
     }
 
     if (_.isUndefined(schema.items)) {
-      if (_.isArray(schema.enum)) {
-        var enumString;
+    if (_.isArray(schema.enum)) {
+      var enumString;
 
-        if (type === 'number' || type === 'integer') {
-          enumString = schema.enum.join(', ');
-        } else {
-          enumString = '"' + schema.enum.join('", "') + '"';
-        }
-
-        options += helpers.optionHtml('Enum', enumString);
+      if (type === 'number' || type === 'integer') {
+        enumString = schema.enum.join(', ');
+      } else {
+        enumString = '"' + schema.enum.join('", "') + '"';
       }
+
+      options += helpers.optionHtml('Enum', enumString);
+    }
     }
 
     if (options.length > 0) {
-      html = '<span class="propWrap">' + html + '<table class="optionsWrapper"><tr><th colspan="2">' + type + '</th></tr>' + options + '</table></span>';
+    html = '<span class="propWrap">' + html + '<table class="optionsWrapper"><tr><th colspan="2">' + type + '</th></tr>' + options + '</table></span>';
     }
 
     return html;
@@ -2857,81 +2857,81 @@ var schemaToHTML = function (name, schema, models) {
     var html = strongOpen + name + ' ' + (isArray ? '[' : '{') + strongClose;
 
     if (name) {
-      seenModels.push(name);
+    seenModels.push(name);
     }
 
     if (isArray) {
-      if (_.isArray(schema.items)) {
-        html += '<div>' + _.map(schema.items, function (item) {
-          var type = item.type || 'object';
+    if (_.isArray(schema.items)) {
+      html += '<div>' + _.map(schema.items, function (item) {
+        var type = item.type || 'object';
 
-          if (_.isUndefined(item.$ref)) {
-            if (_.indexOf(['array', 'object'], type) > -1) {
-              if (type === 'object' && _.isUndefined(item.properties)) {
-                return 'object';
-              } else {
-                return addReference(item);
-              }
+        if (_.isUndefined(item.$ref)) {
+          if (_.indexOf(['array', 'object'], type) > -1) {
+            if (type === 'object' && _.isUndefined(item.properties)) {
+              return 'object';
             } else {
-              return primitiveToOptionsHTML(item, type);
+              return addReference(item);
             }
           } else {
-            return addReference(item, helpers.simpleRef(item.$ref));
-          }
-        }).join(',</div><div>');
-      } else if (_.isPlainObject(schema.items)) {
-        if (_.isUndefined(schema.items.$ref)) {
-          if (_.indexOf(['array', 'object'], schema.items.type || 'object') > -1) {
-            if ((_.isUndefined(schema.items.type) || schema.items.type === 'object') && _.isUndefined(schema.items.properties)) {
-              html += '<div>object</div>';
-            } else {
-              html += '<div>' + addReference(schema.items) + '</div>';
-            }
-          } else {
-            html += '<div>' + primitiveToOptionsHTML(schema.items, schema.items.type) + '</div>';
+            return primitiveToOptionsHTML(item, type);
           }
         } else {
-          html += '<div>' + addReference(schema.items, helpers.simpleRef(schema.items.$ref)) + '</div>';
+          return addReference(item, helpers.simpleRef(item.$ref));
+        }
+      }).join(',</div><div>');
+    } else if (_.isPlainObject(schema.items)) {
+      if (_.isUndefined(schema.items.$ref)) {
+        if (_.indexOf(['array', 'object'], schema.items.type || 'object') > -1) {
+          if ((_.isUndefined(schema.items.type) || schema.items.type === 'object') && _.isUndefined(schema.items.properties)) {
+            html += '<div>object</div>';
+          } else {
+            html += '<div>' + addReference(schema.items) + '</div>';
+          }
+        } else {
+          html += '<div>' + primitiveToOptionsHTML(schema.items, schema.items.type) + '</div>';
         }
       } else {
-        helpers.log('Array type\'s \'items\' property is not an array or an object, cannot process');
-        html += '<div>object</div>';
+        html += '<div>' + addReference(schema.items, helpers.simpleRef(schema.items.$ref)) + '</div>';
       }
     } else {
-      if (schema.$ref) {
-        html += '<div>' + addReference(schema, name) + '</div>';
-      } else if (type === 'object') {
-        html += '<div>';
+      helpers.log('Array type\'s \'items\' property is not an array or an object, cannot process');
+      html += '<div>object</div>';
+    }
+    } else {
+    if (schema.$ref) {
+      html += '<div>' + addReference(schema, name) + '</div>';
+    } else if (type === 'object') {
+      html += '<div>';
 
-        if (_.isPlainObject(schema.properties)) {
-          html += _.map(schema.properties, function (property, name) {
-            var required = _.indexOf(schema.required || [], name) > -1;
-            var html = '<span class="propName ' + required + '">' + name + '</span> (';
+      if (_.isPlainObject(schema.properties)) {
+        html += _.map(schema.properties, function (property, name) {
+          var required = _.indexOf(schema.required || [], name) > -1;
+          var html = '<span class="propName ' + required + '">' + name + '</span> (';
 
-            html += primitiveToHTML(property);
+          html += primitiveToHTML(property);
 
-            if (!required) {
-              html += ', <span class="propOptKey">optional</span>';
-            }
+          if (!required) {
+            html += ', <span class="propOptKey">optional</span>';
+          }
 
-            html += ')';
+          html += ')';
 
-            if (!_.isUndefined(property.description)) {
-              html += ': ' + property.description;
-            }
+          if (!_.isUndefined(property.description)) {
+            html += ': ' + property.description;
+          }
 
-            if (property.enum) {
-              html += ' = <span class="propVals">[\'' + property.enum.join('\' or \'') + '\']</span>';
-            }
+          if (property.enum) {
+            html += ' = <span class="propVals">[\'' + property.enum.join('\' or \'') + '\']</span>';
+          }
 
-            return primitiveToOptionsHTML(property, html);
-          }).join(',</div><div>');
-        }
-
-        html += '</div>';
-      } else {
-        html = '<div>' + primitiveToOptionsHTML(schema, type) + '</div>';
+          return primitiveToOptionsHTML(property, html);
+        }).join(',</div><div>');
       }
+
+      html += '</div>';
+    } else {
+      html = '<div>' + primitiveToOptionsHTML(schema, type) + '</div>';
+    }
     }
 
     return html + strongOpen + (isArray ? ']' : '}') + strongClose;
@@ -2944,15 +2944,15 @@ var schemaToHTML = function (name, schema, models) {
   // Generate references HTML
   while (_.keys(references).length > 0) {
     _.forEach(references, function (schema, name) {
-      var seenModel = _.indexOf(seenModels, name) > -1;
+    var seenModel = _.indexOf(seenModels, name) > -1;
 
-      delete references[name];
+    delete references[name];
 
-      if (!seenModel) {
-        seenModels.push(name);
+    if (!seenModel) {
+      seenModels.push(name);
 
-        html += '<br />' + processModel(schema, name);
-      }
+      html += '<br />' + processModel(schema, name);
+    }
     });
   }
 
@@ -2972,61 +2972,61 @@ var schemaToJSON = function (schema, models, modelsToIgnore) {
 
   if (_.isUndefined(output)) {
     if (schema.$ref) {
-      model = models[helpers.simpleRef(schema.$ref)];
+    model = models[helpers.simpleRef(schema.$ref)];
 
-      if (!_.isUndefined(model)) {
-        if (_.isUndefined(modelsToIgnore[model.name])) {
-          modelsToIgnore[model.name] = model;
-          output = schemaToJSON(model.definition, models, modelsToIgnore);
-          delete modelsToIgnore[model.name];
+    if (!_.isUndefined(model)) {
+      if (_.isUndefined(modelsToIgnore[model.name])) {
+        modelsToIgnore[model.name] = model;
+        output = schemaToJSON(model.definition, models, modelsToIgnore);
+        delete modelsToIgnore[model.name];
+      } else {
+        if (model.type === 'array') {
+          output = [];
         } else {
-          if (model.type === 'array') {
-            output = [];
-          } else {
-            output = {};
-          }
+          output = {};
         }
       }
+    }
     } else if (!_.isUndefined(schema.default)) {
-      output = schema.default;
+    output = schema.default;
     } else if (type === 'date-time') {
-      output = new Date().toISOString();
+    output = new Date().toISOString();
     } else if (type === 'date') {
-      output = new Date().toISOString().split('T')[0];
+    output = new Date().toISOString().split('T')[0];
     } else if (type === 'string') {
-      output = 'string';
+    output = 'string';
     } else if (type === 'integer') {
-      output = 0;
+    output = 0;
     } else if (type === 'long') {
-      output = 0;
+    output = 0;
     } else if (type === 'float') {
-      output = 0.0;
+    output = 0.0;
     } else if (type === 'double') {
-      output = 0.0;
+    output = 0.0;
     } else if (type === 'boolean') {
-      output = true;
+    output = true;
     } else if (type === 'number') {
-      output = 0.0;
+    output = 0.0;
     } else if (type === 'object') {
-      output = {};
+    output = {};
 
-      _.forEach(schema.properties, function (property, name) {
-        output[name] = schemaToJSON(property, models, modelsToIgnore);
-      });
+    _.forEach(schema.properties, function (property, name) {
+      output[name] = schemaToJSON(property, models, modelsToIgnore);
+    });
     } else if (type === 'array') {
-      output = [];
+    output = [];
 
-      if (_.isArray(schema.items)) {
-        _.forEach(schema.items, function (item) {
-          output.push(schemaToJSON(item, models, modelsToIgnore));
-        });
-      } else if (_.isPlainObject(schema.items)) {
-        output.push(schemaToJSON(schema.items, models, modelsToIgnore));
-      } else if (_.isUndefined(schema.items)) {
-        output.push({});
-      } else {
-        helpers.log('Array type\'s \'items\' property is not an array or an object, cannot process');
-      }
+    if (_.isArray(schema.items)) {
+      _.forEach(schema.items, function (item) {
+        output.push(schemaToJSON(item, models, modelsToIgnore));
+      });
+    } else if (_.isPlainObject(schema.items)) {
+      output.push(schemaToJSON(schema.items, models, modelsToIgnore));
+    } else if (_.isUndefined(schema.items)) {
+      output.push({});
+    } else {
+      helpers.log('Array type\'s \'items\' property is not an array or an object, cannot process');
+    }
     }
   }
 
@@ -3043,7 +3043,7 @@ Model.prototype.createJSONSample = Model.prototype.getSampleValue = function (mo
     this.definition.example = this.examples['application/json'];
 
     if (_.isString(this.definition.example)) {
-      this.definition.example = JSON.parse(this.definition.example);
+    this.definition.example = JSON.parse(this.definition.example);
     }
   } else {
     this.definition.example = this.examples;
@@ -3099,17 +3099,17 @@ var Operation = module.exports = function (parent, scheme, operationId, httpMeth
 
   if (typeof this.deprecated === 'string') {
     switch(this.deprecated.toLowerCase()) {
-      case 'true': case 'yes': case '1': {
-        this.deprecated = true;
-        break;
-      }
+    case 'true': case 'yes': case '1': {
+      this.deprecated = true;
+      break;
+    }
 
-      case 'false': case 'no': case '0': case null: {
-        this.deprecated = false;
-        break;
-      }
+    case 'false': case 'no': case '0': case null: {
+      this.deprecated = false;
+      break;
+    }
 
-      default: this.deprecated = Boolean(this.deprecated);
+    default: this.deprecated = Boolean(this.deprecated);
     }
   }
 
@@ -3120,53 +3120,53 @@ var Operation = module.exports = function (parent, scheme, operationId, httpMeth
     var key;
 
     for (key in this.definitions) {
-      model = new Model(key, definitions[key], this.models);
+    model = new Model(key, definitions[key], this.models);
 
-      if (model) {
-        this.models[key] = model;
-      }
+    if (model) {
+      this.models[key] = model;
+    }
     }
   }
   for (i = 0; i < this.parameters.length; i++) {
     var param = this.parameters[i];
 
     if (param.type === 'array') {
-      param.isList = true;
-      param.allowMultiple = true;
+    param.isList = true;
+    param.allowMultiple = true;
     }
 
     var innerType = this.getType(param);
 
     if (innerType && innerType.toString().toLowerCase() === 'boolean') {
-      param.allowableValues = {};
-      param.isList = true;
-      param['enum'] = ['true', 'false'];
+    param.allowableValues = {};
+    param.isList = true;
+    param['enum'] = ['true', 'false'];
     }
 
     if (typeof param['enum'] !== 'undefined') {
-      var id;
+    var id;
 
-      param.allowableValues = {};
-      param.allowableValues.values = [];
-      param.allowableValues.descriptiveValues = [];
+    param.allowableValues = {};
+    param.allowableValues.values = [];
+    param.allowableValues.descriptiveValues = [];
 
-      for (id = 0; id < param['enum'].length; id++) {
-        var value = param['enum'][id];
-        var isDefault = (value === param.default) ? true : false;
+    for (id = 0; id < param['enum'].length; id++) {
+      var value = param['enum'][id];
+      var isDefault = (value === param.default) ? true : false;
 
-        param.allowableValues.values.push(value);
-        param.allowableValues.descriptiveValues.push({value : value, isDefault: isDefault});
-      }
+      param.allowableValues.values.push(value);
+      param.allowableValues.descriptiveValues.push({value : value, isDefault: isDefault});
+    }
     }
 
     if (param.type === 'array') {
-      innerType = [innerType];
+    innerType = [innerType];
 
-      if (typeof param.allowableValues === 'undefined') {
-        // can't show as a list if no values to select from
-        delete param.isList;
-        delete param.allowMultiple;
-      }
+    if (typeof param.allowableValues === 'undefined') {
+      // can't show as a list if no values to select from
+      delete param.isList;
+      delete param.allowMultiple;
+    }
     }
 
     param.signature = this.getModelSignature(innerType, this.models).toString();
@@ -3209,31 +3209,31 @@ var Operation = module.exports = function (parent, scheme, operationId, httpMeth
     delete responses[defaultResponseCode];
 
     if (resolvedModel) {
-      this.successResponse = {};
-      successResponse = this.successResponse[defaultResponseCode] = resolvedModel; 
+    this.successResponse = {};
+    successResponse = this.successResponse[defaultResponseCode] = resolvedModel; 
     } else if (!response.schema.type || response.schema.type === 'object' || response.schema.type === 'array') {
-      // Inline model
-      this.successResponse = {};
-      successResponse = this.successResponse[defaultResponseCode] = new Model(undefined, response.schema || {}, this.models);
+    // Inline model
+    this.successResponse = {};
+    successResponse = this.successResponse[defaultResponseCode] = new Model(undefined, response.schema || {}, this.models);
     } else {
-      // Primitive
-      this.successResponse = {};
-      successResponse = this.successResponse[defaultResponseCode] = response.schema;
+    // Primitive
+    this.successResponse = {};
+    successResponse = this.successResponse[defaultResponseCode] = response.schema;
     }
 
     if (successResponse) {
-      // Attach response properties
-      if (response.description) {
-        successResponse.description = response.description;
-      }
+    // Attach response properties
+    if (response.description) {
+      successResponse.description = response.description;
+    }
 
-      if (response.examples) {
-        successResponse.examples = response.examples;
-      }
+    if (response.examples) {
+      successResponse.examples = response.examples;
+    }
 
-      if (response.headers) {
-        successResponse.headers = response.headers;
-      }
+    if (response.headers) {
+      successResponse.headers = response.headers;
+    }
     }
 
     this.type = response;
@@ -3241,7 +3241,7 @@ var Operation = module.exports = function (parent, scheme, operationId, httpMeth
 
   if (errors.length > 0) {
     if (this.resource && this.resource.api && this.resource.api.fail) {
-      this.resource.api.fail(errors);
+    this.resource.api.fail(errors);
     }
   }
 
@@ -3262,11 +3262,11 @@ Operation.prototype.getType = function (param) {
     str = 'integer';
   } else if (type === 'string') {
     if (format === 'date-time') {
-      str = 'date-time';
+    str = 'date-time';
     } else if (format === 'date') {
-      str = 'date';
+    str = 'date';
     } else {
-      str = 'string';
+    str = 'string';
     }
   } else if (type === 'number' && format === 'float') {
     str = 'float';
@@ -3280,7 +3280,7 @@ Operation.prototype.getType = function (param) {
     isArray = true;
 
     if (param.items) {
-      str = this.getType(param.items);
+    str = this.getType(param.items);
     }
   }
 
@@ -3294,15 +3294,15 @@ Operation.prototype.getType = function (param) {
     var ref = schema.$ref;
 
     if (ref) {
-      ref = helpers.simpleRef(ref);
+    ref = helpers.simpleRef(ref);
 
-      if (isArray) {
-        return [ ref ];
-      } else {
-        return ref;
-      }
+    if (isArray) {
+      return [ ref ];
     } else {
-      return this.getType(schema);
+      return ref;
+    }
+    } else {
+    return this.getType(schema);
     }
   }
   if (isArray) {
@@ -3317,11 +3317,11 @@ Operation.prototype.resolveModel = function (schema, definitions) {
     var ref = schema.$ref;
 
     if (ref.indexOf('#/definitions/') === 0) {
-      ref = ref.substring('#/definitions/'.length);
+    ref = ref.substring('#/definitions/'.length);
     }
 
     if (definitions[ref]) {
-      return new Model(ref, definitions[ref], this.models);
+    return new Model(ref, definitions[ref], this.models);
     }
   } else if (schema.type === 'object' || _.isUndefined(schema.type)) {
     return new Model(undefined, schema, this.models);
@@ -3365,15 +3365,15 @@ Operation.prototype.getModelSignature = function (type, definitions) {
 
   if (isPrimitive) {
     if (listType) {
-      return 'Array[' + type + ']';
+    return 'Array[' + type + ']';
     } else {
-      return type.toString();
+    return type.toString();
     }
   } else {
     if (listType) {
-      return 'Array[' + definitions[type].getMockSignature() + ']';
+    return 'Array[' + definitions[type].getMockSignature() + ']';
     } else {
-      return definitions[type].getMockSignature();
+    return definitions[type].getMockSignature();
     }
   }
 };
@@ -3393,15 +3393,15 @@ Operation.prototype.getHeaderParams = function (args) {
     var param = this.parameters[i];
 
     if (typeof args[param.name] !== 'undefined') {
-      if (param.in === 'header') {
-        var value = args[param.name];
+    if (param.in === 'header') {
+      var value = args[param.name];
 
-        if (Array.isArray(value)) {
-          value = value.toString();
-        }
-
-        headers[param.name] = value;
+      if (Array.isArray(value)) {
+        value = value.toString();
       }
+
+      headers[param.name] = value;
+    }
     }
   }
 
@@ -3417,38 +3417,38 @@ Operation.prototype.urlify = function (args) {
     var param = this.parameters[i];
 
     if (typeof args[param.name] !== 'undefined') {
-      if (param.in === 'path') {
-        var reg = new RegExp('\{' + param.name + '\}', 'gi');
-        var value = args[param.name];
+    if (param.in === 'path') {
+      var reg = new RegExp('\{' + param.name + '\}', 'gi');
+      var value = args[param.name];
 
-        if (Array.isArray(value)) {
-          value = this.encodePathCollection(param.collectionFormat, param.name, value);
-        } else {
-          value = this.encodePathParam(value);
-        }
+      if (Array.isArray(value)) {
+        value = this.encodePathCollection(param.collectionFormat, param.name, value);
+      } else {
+        value = this.encodePathParam(value);
+      }
 
-        requestUrl = requestUrl.replace(reg, value);
-      } else if (param.in === 'query' && typeof args[param.name] !== 'undefined') {
-        if (querystring === '') {
-          querystring += '?';
-        } else {
-          querystring += '&';
-        }
+      requestUrl = requestUrl.replace(reg, value);
+    } else if (param.in === 'query' && typeof args[param.name] !== 'undefined') {
+      if (querystring === '') {
+        querystring += '?';
+      } else {
+        querystring += '&';
+      }
 
-        if (typeof param.collectionFormat !== 'undefined') {
-          var qp = args[param.name];
+      if (typeof param.collectionFormat !== 'undefined') {
+        var qp = args[param.name];
 
-          if (Array.isArray(qp)) {
-            querystring += this.encodeQueryCollection(param.collectionFormat, param.name, qp);
-          } else {
-            querystring += this.encodeQueryParam(param.name) + '=' + this.encodeQueryParam(args[param.name]);
-          }
+        if (Array.isArray(qp)) {
+          querystring += this.encodeQueryCollection(param.collectionFormat, param.name, qp);
         } else {
           querystring += this.encodeQueryParam(param.name) + '=' + this.encodeQueryParam(args[param.name]);
         }
-      } else if (param.in === 'formData') {
-        formParams[param.name] = args[param.name];
+      } else {
+        querystring += this.encodeQueryParam(param.name) + '=' + this.encodeQueryParam(args[param.name]);
       }
+    } else if (param.in === 'formData') {
+      formParams[param.name] = args[param.name];
+    }
     }
   }
   var url = this.scheme + '://' + this.host;
@@ -3467,9 +3467,9 @@ Operation.prototype.getMissingParams = function (args) {
     var param = this.parameters[i];
 
     if (param.required === true) {
-      if (typeof args[param.name] === 'undefined') {
-        missingParams = param.name;
-      }
+    if (typeof args[param.name] === 'undefined') {
+      missingParams = param.name;
+    }
     }
   }
 
@@ -3483,11 +3483,11 @@ Operation.prototype.getBody = function (headers, args, opts) {
     var param = this.parameters[i];
 
     if (typeof args[param.name] !== 'undefined') {
-      if (param.in === 'body') {
-        body = args[param.name];
-      } else if (param.in === 'formData') {
-        formParams[param.name] = args[param.name];
-      }
+    if (param.in === 'body') {
+      body = args[param.name];
+    } else if (param.in === 'formData') {
+      formParams[param.name] = args[param.name];
+    }
     }
   }
 
@@ -3496,40 +3496,40 @@ Operation.prototype.getBody = function (headers, args, opts) {
     var encoded = '';
 
     for (key in formParams) {
-      value = formParams[key];
+    value = formParams[key];
 
-      if (typeof value !== 'undefined') {
-        if (encoded !== '') {
-          encoded += '&';
-        }
-
-        encoded += encodeURIComponent(key) + '=' + encodeURIComponent(value);
+    if (typeof value !== 'undefined') {
+      if (encoded !== '') {
+        encoded += '&';
       }
+
+      encoded += encodeURIComponent(key) + '=' + encodeURIComponent(value);
+    }
     }
 
     body = encoded;
   } else if (headers['Content-Type'] && headers['Content-Type'].indexOf('multipart/form-data') >= 0) {
     if (opts.useJQuery) {
-      var bodyParam = new FormData();
+    var bodyParam = new FormData();
 
-      bodyParam.type = 'formData';
+    bodyParam.type = 'formData';
 
-      for (key in formParams) {
-        value = args[key];
+    for (key in formParams) {
+      value = args[key];
 
-        if (typeof value !== 'undefined') {
-          // required for jquery file upload
-          if (value.type === 'file' && value.value) {
-            delete headers['Content-Type'];
+      if (typeof value !== 'undefined') {
+        // required for jquery file upload
+        if (value.type === 'file' && value.value) {
+          delete headers['Content-Type'];
 
-            bodyParam.append(key, value.value);
-          } else {
-            bodyParam.append(key, value);
-          }
+          bodyParam.append(key, value.value);
+        } else {
+          bodyParam.append(key, value);
         }
       }
+    }
 
-      body = bodyParam;
+    body = bodyParam;
     }
   }
 
@@ -3550,23 +3550,23 @@ Operation.prototype.getModelSampleJSON = function (type, models) {
     sampleJson = listType ? [sampleJson] : sampleJson;
 
     if (typeof sampleJson === 'string') {
-      return sampleJson;
+    return sampleJson;
     } else if (typeof sampleJson === 'object') {
-      var t = sampleJson;
+    var t = sampleJson;
 
-      if (sampleJson instanceof Array && sampleJson.length > 0) {
-        t = sampleJson[0];
-      }
+    if (sampleJson instanceof Array && sampleJson.length > 0) {
+      t = sampleJson[0];
+    }
 
-      if (t.nodeName) {
-        var xmlString = new XMLSerializer().serializeToString(t);
+    if (t.nodeName) {
+      var xmlString = new XMLSerializer().serializeToString(t);
 
-        return this.formatXml(xmlString);
-      } else {
-        return JSON.stringify(sampleJson, null, 2);
-      }
+      return this.formatXml(xmlString);
     } else {
-      return sampleJson;
+      return JSON.stringify(sampleJson, null, 2);
+    }
+    } else {
+    return sampleJson;
     }
   }
 };
@@ -3625,13 +3625,13 @@ Operation.prototype.execute = function (arg1, arg2, arg3, arg4, parent) {
 
   if(url.indexOf('.{format}') > 0) {
     if(headers) {
-      var format = headers.Accept || headers.accept;
-      if(format && format.indexOf('json') > 0) {
-        url = url.replace('.{format}', '.json');
-      }
-      else if(format && format.indexOf('xml') > 0) {
-        url = url.replace('.{format}', '.xml');
-      }
+    var format = headers.Accept || headers.accept;
+    if(format && format.indexOf('json') > 0) {
+      url = url.replace('.{format}', '.json');
+    }
+    else if(format && format.indexOf('xml') > 0) {
+      url = url.replace('.{format}', '.xml');
+    }
     }
   }
 
@@ -3642,12 +3642,12 @@ Operation.prototype.execute = function (arg1, arg2, arg3, arg4, parent) {
     useJQuery: this.useJQuery,
     headers: headers,
     on: {
-      response: function (response) {
-        return success(response, parent);
-      },
-      error: function (response) {
-        return error(response, parent);
-      }
+    response: function (response) {
+      return success(response, parent);
+    },
+    error: function (response) {
+      return error(response, parent);
+    }
     }
   };
 
@@ -3675,48 +3675,48 @@ Operation.prototype.setContentTypes = function (args, opts) {
     var param = allDefinedParams[i];
 
     if (param.in === 'formData') {
-      if (param.type === 'file') {
-        definedFileParams.push(param);
-      } else {
-        definedFormParams.push(param);
-      }
+    if (param.type === 'file') {
+      definedFileParams.push(param);
+    } else {
+      definedFormParams.push(param);
+    }
     } else if (param.in === 'header' && opts) {
-      var key = param.name;
-      var headerValue = opts[param.name];
+    var key = param.name;
+    var headerValue = opts[param.name];
 
-      if (typeof opts[param.name] !== 'undefined') {
-        headers[key] = headerValue;
-      }
+    if (typeof opts[param.name] !== 'undefined') {
+      headers[key] = headerValue;
+    }
     } else if (param.in === 'body' && typeof args[param.name] !== 'undefined') {
-      body = args[param.name];
+    body = args[param.name];
     }
   }
 
   // if there's a body, need to set the consumes header via requestContentType
   if (body && (this.method === 'post' || this.method === 'put' || this.method === 'patch' || this.method === 'delete')) {
     if (opts.requestContentType) {
-      consumes = opts.requestContentType;
+    consumes = opts.requestContentType;
     }
   } else {
     // if any form params, content type must be set
     if (definedFormParams.length > 0) {
-      if (opts.requestContentType) {             // override if set
-        consumes = opts.requestContentType;
-      } else if (definedFileParams.length > 0) { // if a file, must be multipart/form-data
-        consumes = 'multipart/form-data';
-      } else {                                   // default to x-www-from-urlencoded
-        consumes = 'application/x-www-form-urlencoded';
-      }
+    if (opts.requestContentType) {             // override if set
+      consumes = opts.requestContentType;
+    } else if (definedFileParams.length > 0) { // if a file, must be multipart/form-data
+      consumes = 'multipart/form-data';
+    } else {                                   // default to x-www-from-urlencoded
+      consumes = 'application/x-www-form-urlencoded';
+    }
     } else if (this.type === 'DELETE') {
-      body = '{}';
+    body = '{}';
     } else if (this.type !== 'DELETE') {
-      consumes = null;
+    consumes = null;
     }
   }
 
   if (consumes && this.consumes) {
     if (this.consumes.indexOf(consumes) === -1) {
-      helpers.log('server doesn\'t consume ' + consumes + ', try ' + JSON.stringify(this.consumes));
+    helpers.log('server doesn\'t consume ' + consumes + ', try ' + JSON.stringify(this.consumes));
     }
   }
 
@@ -3728,7 +3728,7 @@ Operation.prototype.setContentTypes = function (args, opts) {
 
   if (accepts && this.produces) {
     if (this.produces.indexOf(accepts) === -1) {
-      helpers.log('server can\'t produce ' + accepts);
+    helpers.log('server can\'t produce ' + accepts);
     }
   }
 
@@ -3756,7 +3756,7 @@ Operation.prototype.asCurl = function (args) {
     var key;
 
     for (key in obj.headers) {
-      results.push('--header "' + key + ': ' + obj.headers[key] + '"');
+    results.push('--header "' + key + ': ' + obj.headers[key] + '"');
     }
   }
 
@@ -3764,9 +3764,9 @@ Operation.prototype.asCurl = function (args) {
     var body;
 
     if (typeof obj.body === 'object') {
-      body = JSON.stringify(obj.body);
+    body = JSON.stringify(obj.body);
     } else {
-      body = obj.body;
+    body = obj.body;
     }
 
     results.push('-d "' + body.replace(/"/g, '\\"') + '"');
@@ -3792,9 +3792,9 @@ Operation.prototype.encodePathCollection = function (type, name, value) {
 
   for (i = 0; i < value.length; i++) {
     if (i === 0) {
-      encoded = this.encodeQueryParam(value[i]);
+    encoded = this.encodeQueryParam(value[i]);
     } else {
-      encoded += separator + this.encodeQueryParam(value[i]);
+    encoded += separator + this.encodeQueryParam(value[i]);
     }
   }
 
@@ -3807,39 +3807,39 @@ Operation.prototype.encodeQueryCollection = function (type, name, value) {
 
   if (type === 'default' || type === 'multi') {
     for (i = 0; i < value.length; i++) {
-      if (i > 0) {encoded += '&';}
+    if (i > 0) {encoded += '&';}
 
-      encoded += this.encodeQueryParam(name) + '=' + this.encodeQueryParam(value[i]);
+    encoded += this.encodeQueryParam(name) + '=' + this.encodeQueryParam(value[i]);
     }
   } else {
     var separator = '';
 
     if (type === 'csv') {
-      separator = ',';
+    separator = ',';
     } else if (type === 'ssv') {
-      separator = '%20';
+    separator = '%20';
     } else if (type === 'tsv') {
-      separator = '\\t';
+    separator = '\\t';
     } else if (type === 'pipes') {
-      separator = '|';
+    separator = '|';
     } else if (type === 'brackets') { 
-      for (i = 0; i < value.length; i++) {
-        if (i !== 0) {
-          encoded += '&';
-        }
-
-        encoded += this.encodeQueryParam(name) + '[]=' + this.encodeQueryParam(value[i]);
+    for (i = 0; i < value.length; i++) {
+      if (i !== 0) {
+        encoded += '&';
       }
+
+      encoded += this.encodeQueryParam(name) + '[]=' + this.encodeQueryParam(value[i]);
+    }
     }
 
     if (separator !== '') {
-      for (i = 0; i < value.length; i++) {
-        if (i === 0) {
-          encoded = this.encodeQueryParam(name) + '=' + this.encodeQueryParam(value[i]);
-        } else {
-          encoded += separator + this.encodeQueryParam(value[i]);
-        }
+    for (i = 0; i < value.length; i++) {
+      if (i === 0) {
+        encoded = this.encodeQueryParam(name) + '=' + this.encodeQueryParam(value[i]);
+      } else {
+        encoded += separator + this.encodeQueryParam(value[i]);
       }
+    }
     }
   }
 
@@ -3865,7 +3865,7 @@ Operation.prototype.encodePathParam = function (pathParam) {
     encParts = [];
 
     for (i = 0, len = parts.length; i < len; i++) {
-      encParts.push(encodeURIComponent(parts[i]));
+    encParts.push(encodeURIComponent(parts[i]));
     }
 
     return encParts.join('/');
@@ -3938,8 +3938,8 @@ Buffer.TYPED_ARRAY_SUPPORT = (function () {
     var arr = new Uint8Array(buf)
     arr.foo = function () { return 42 }
     return arr.foo() === 42 && // typed array instances can be augmented
-        typeof arr.subarray === 'function' && // chrome 9-10 lack `subarray`
-        new Uint8Array(1).subarray(1, 1).byteLength === 0 // ie10 has broken `subarray`
+      typeof arr.subarray === 'function' && // chrome 9-10 lack `subarray`
+      new Uint8Array(1).subarray(1, 1).byteLength === 0 // ie10 has broken `subarray`
   } catch (e) {
     return false
   }
@@ -3978,7 +3978,7 @@ function Buffer (subject, encoding) {
 
   if (length > kMaxLength) {
     throw new RangeError('Attempt to allocate Buffer larger than maximum size: 0x' +
-      kMaxLength.toString(16) + ' bytes')
+    kMaxLength.toString(16) + ' bytes')
   }
 
   if (length < 0) length = 0
@@ -4000,19 +4000,19 @@ function Buffer (subject, encoding) {
   } else if (isArrayish(subject)) {
     // Treat array-ish objects as a byte array
     if (Buffer.isBuffer(subject)) {
-      for (i = 0; i < length; i++) {
-        self[i] = subject.readUInt8(i)
-      }
+    for (i = 0; i < length; i++) {
+      self[i] = subject.readUInt8(i)
+    }
     } else {
-      for (i = 0; i < length; i++) {
-        self[i] = ((subject[i] % 256) + 256) % 256
-      }
+    for (i = 0; i < length; i++) {
+      self[i] = ((subject[i] % 256) + 256) % 256
+    }
     }
   } else if (type === 'string') {
     self.write(subject, 0, encoding)
   } else if (type === 'number' && !Buffer.TYPED_ARRAY_SUPPORT) {
     for (i = 0; i < length; i++) {
-      self[i] = 0
+    self[i] = 0
     }
   }
 
@@ -4065,9 +4065,9 @@ Buffer.isEncoding = function isEncoding (encoding) {
     case 'ucs-2':
     case 'utf16le':
     case 'utf-16le':
-      return true
+    return true
     default:
-      return false
+    return false
   }
 }
 
@@ -4084,7 +4084,7 @@ Buffer.concat = function concat (list, totalLength) {
   if (totalLength === undefined) {
     totalLength = 0
     for (i = 0; i < list.length; i++) {
-      totalLength += list[i].length
+    totalLength += list[i].length
     }
   }
 
@@ -4105,26 +4105,26 @@ Buffer.byteLength = function byteLength (str, encoding) {
     case 'ascii':
     case 'binary':
     case 'raw':
-      ret = str.length
-      break
+    ret = str.length
+    break
     case 'ucs2':
     case 'ucs-2':
     case 'utf16le':
     case 'utf-16le':
-      ret = str.length * 2
-      break
+    ret = str.length * 2
+    break
     case 'hex':
-      ret = str.length >>> 1
-      break
+    ret = str.length >>> 1
+    break
     case 'utf8':
     case 'utf-8':
-      ret = utf8ToBytes(str).length
-      break
+    ret = utf8ToBytes(str).length
+    break
     case 'base64':
-      ret = base64ToBytes(str).length
-      break
+    ret = base64ToBytes(str).length
+    break
     default:
-      ret = str.length
+    ret = str.length
   }
   return ret
 }
@@ -4147,32 +4147,32 @@ Buffer.prototype.toString = function toString (encoding, start, end) {
 
   while (true) {
     switch (encoding) {
-      case 'hex':
-        return hexSlice(this, start, end)
+    case 'hex':
+      return hexSlice(this, start, end)
 
-      case 'utf8':
-      case 'utf-8':
-        return utf8Slice(this, start, end)
+    case 'utf8':
+    case 'utf-8':
+      return utf8Slice(this, start, end)
 
-      case 'ascii':
-        return asciiSlice(this, start, end)
+    case 'ascii':
+      return asciiSlice(this, start, end)
 
-      case 'binary':
-        return binarySlice(this, start, end)
+    case 'binary':
+      return binarySlice(this, start, end)
 
-      case 'base64':
-        return base64Slice(this, start, end)
+    case 'base64':
+      return base64Slice(this, start, end)
 
-      case 'ucs2':
-      case 'ucs-2':
-      case 'utf16le':
-      case 'utf-16le':
-        return utf16leSlice(this, start, end)
+    case 'ucs2':
+    case 'ucs-2':
+    case 'utf16le':
+    case 'utf-16le':
+      return utf16leSlice(this, start, end)
 
-      default:
-        if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding)
-        encoding = (encoding + '').toLowerCase()
-        loweredCase = true
+    default:
+      if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding)
+      encoding = (encoding + '').toLowerCase()
+      loweredCase = true
     }
   }
 }
@@ -4219,7 +4219,7 @@ Buffer.prototype.indexOf = function indexOf (val, byteOffset) {
   }
   if (typeof val === 'number') {
     if (Buffer.TYPED_ARRAY_SUPPORT && Uint8Array.prototype.indexOf === 'function') {
-      return Uint8Array.prototype.indexOf.call(this, val, byteOffset)
+    return Uint8Array.prototype.indexOf.call(this, val, byteOffset)
     }
     return arrayIndexOf(this, [ val ], byteOffset)
   }
@@ -4227,12 +4227,12 @@ Buffer.prototype.indexOf = function indexOf (val, byteOffset) {
   function arrayIndexOf (arr, val, byteOffset) {
     var foundIndex = -1
     for (var i = 0; byteOffset + i < arr.length; i++) {
-      if (arr[byteOffset + i] === val[foundIndex === -1 ? 0 : i - foundIndex]) {
-        if (foundIndex === -1) foundIndex = i
-        if (i - foundIndex + 1 === val.length) return byteOffset + foundIndex
-      } else {
-        foundIndex = -1
-      }
+    if (arr[byteOffset + i] === val[foundIndex === -1 ? 0 : i - foundIndex]) {
+      if (foundIndex === -1) foundIndex = i
+      if (i - foundIndex + 1 === val.length) return byteOffset + foundIndex
+    } else {
+      foundIndex = -1
+    }
     }
     return -1
   }
@@ -4260,7 +4260,7 @@ function hexWrite (buf, string, offset, length) {
   } else {
     length = Number(length)
     if (length > remaining) {
-      length = remaining
+    length = remaining
     }
   }
 
@@ -4308,8 +4308,8 @@ Buffer.prototype.write = function write (string, offset, length, encoding) {
   // and the legacy (string, encoding, offset, length)
   if (isFinite(offset)) {
     if (!isFinite(length)) {
-      encoding = length
-      length = undefined
+    encoding = length
+    length = undefined
     }
   } else {  // legacy
     var swap = encoding
@@ -4330,7 +4330,7 @@ Buffer.prototype.write = function write (string, offset, length, encoding) {
   } else {
     length = Number(length)
     if (length > remaining) {
-      length = remaining
+    length = remaining
     }
   }
   encoding = String(encoding || 'utf8').toLowerCase()
@@ -4338,29 +4338,29 @@ Buffer.prototype.write = function write (string, offset, length, encoding) {
   var ret
   switch (encoding) {
     case 'hex':
-      ret = hexWrite(this, string, offset, length)
-      break
+    ret = hexWrite(this, string, offset, length)
+    break
     case 'utf8':
     case 'utf-8':
-      ret = utf8Write(this, string, offset, length)
-      break
+    ret = utf8Write(this, string, offset, length)
+    break
     case 'ascii':
-      ret = asciiWrite(this, string, offset, length)
-      break
+    ret = asciiWrite(this, string, offset, length)
+    break
     case 'binary':
-      ret = binaryWrite(this, string, offset, length)
-      break
+    ret = binaryWrite(this, string, offset, length)
+    break
     case 'base64':
-      ret = base64Write(this, string, offset, length)
-      break
+    ret = base64Write(this, string, offset, length)
+    break
     case 'ucs2':
     case 'ucs-2':
     case 'utf16le':
     case 'utf-16le':
-      ret = utf16leWrite(this, string, offset, length)
-      break
+    ret = utf16leWrite(this, string, offset, length)
+    break
     default:
-      throw new TypeError('Unknown encoding: ' + encoding)
+    throw new TypeError('Unknown encoding: ' + encoding)
   }
   return ret
 }
@@ -4387,10 +4387,10 @@ function utf8Slice (buf, start, end) {
 
   for (var i = start; i < end; i++) {
     if (buf[i] <= 0x7F) {
-      res += decodeUtf8Char(tmp) + String.fromCharCode(buf[i])
-      tmp = ''
+    res += decodeUtf8Char(tmp) + String.fromCharCode(buf[i])
+    tmp = ''
     } else {
-      tmp += '%' + buf[i].toString(16)
+    tmp += '%' + buf[i].toString(16)
     }
   }
 
@@ -4467,7 +4467,7 @@ Buffer.prototype.slice = function slice (start, end) {
     var sliceLen = end - start
     newBuf = new Buffer(sliceLen, undefined)
     for (var i = 0; i < sliceLen; i++) {
-      newBuf[i] = this[i + start]
+    newBuf[i] = this[i + start]
     }
   }
 
@@ -4534,9 +4534,9 @@ Buffer.prototype.readUInt32LE = function readUInt32LE (offset, noAssert) {
   if (!noAssert) checkOffset(offset, 4, this.length)
 
   return ((this[offset]) |
-      (this[offset + 1] << 8) |
-      (this[offset + 2] << 16)) +
-      (this[offset + 3] * 0x1000000)
+    (this[offset + 1] << 8) |
+    (this[offset + 2] << 16)) +
+    (this[offset + 3] * 0x1000000)
 }
 
 Buffer.prototype.readUInt32BE = function readUInt32BE (offset, noAssert) {
@@ -4691,7 +4691,7 @@ function objectWriteUInt16 (buf, value, offset, littleEndian) {
   if (value < 0) value = 0xffff + value + 1
   for (var i = 0, j = Math.min(buf.length - offset, 2); i < j; i++) {
     buf[offset + i] = (value & (0xff << (8 * (littleEndian ? i : 1 - i)))) >>>
-      (littleEndian ? i : 1 - i) * 8
+    (littleEndian ? i : 1 - i) * 8
   }
 }
 
@@ -4763,9 +4763,9 @@ Buffer.prototype.writeIntLE = function writeIntLE (value, offset, byteLength, no
   offset = offset >>> 0
   if (!noAssert) {
     checkInt(
-      this, value, offset, byteLength,
-      Math.pow(2, 8 * byteLength - 1) - 1,
-      -Math.pow(2, 8 * byteLength - 1)
+    this, value, offset, byteLength,
+    Math.pow(2, 8 * byteLength - 1) - 1,
+    -Math.pow(2, 8 * byteLength - 1)
     )
   }
 
@@ -4785,9 +4785,9 @@ Buffer.prototype.writeIntBE = function writeIntBE (value, offset, byteLength, no
   offset = offset >>> 0
   if (!noAssert) {
     checkInt(
-      this, value, offset, byteLength,
-      Math.pow(2, 8 * byteLength - 1) - 1,
-      -Math.pow(2, 8 * byteLength - 1)
+    this, value, offset, byteLength,
+    Math.pow(2, 8 * byteLength - 1) - 1,
+    -Math.pow(2, 8 * byteLength - 1)
     )
   }
 
@@ -4936,7 +4936,7 @@ Buffer.prototype.copy = function copy (target, target_start, start, end) {
 
   if (len < 1000 || !Buffer.TYPED_ARRAY_SUPPORT) {
     for (var i = 0; i < len; i++) {
-      target[i + target_start] = this[i + start]
+    target[i + target_start] = this[i + start]
     }
   } else {
     target._set(this.subarray(start, start + len), target_start)
@@ -4963,13 +4963,13 @@ Buffer.prototype.fill = function fill (value, start, end) {
   var i
   if (typeof value === 'number') {
     for (i = start; i < end; i++) {
-      this[i] = value
+    this[i] = value
     }
   } else {
     var bytes = utf8ToBytes(value.toString())
     var len = bytes.length
     for (i = start; i < end; i++) {
-      this[i] = bytes[i % len]
+    this[i] = bytes[i % len]
     }
   }
 
@@ -4983,13 +4983,13 @@ Buffer.prototype.fill = function fill (value, start, end) {
 Buffer.prototype.toArrayBuffer = function toArrayBuffer () {
   if (typeof Uint8Array !== 'undefined') {
     if (Buffer.TYPED_ARRAY_SUPPORT) {
-      return (new Buffer(this)).buffer
+    return (new Buffer(this)).buffer
     } else {
-      var buf = new Uint8Array(this.length)
-      for (var i = 0, len = buf.length; i < len; i += 1) {
-        buf[i] = this[i]
-      }
-      return buf.buffer
+    var buf = new Uint8Array(this.length)
+    for (var i = 0, len = buf.length; i < len; i += 1) {
+      buf[i] = this[i]
+    }
+    return buf.buffer
     }
   } else {
     throw new TypeError('Buffer.toArrayBuffer not supported in this browser')
@@ -5088,8 +5088,8 @@ function stringtrim (str) {
 
 function isArrayish (subject) {
   return isArray(subject) || Buffer.isBuffer(subject) ||
-      subject && typeof subject === 'object' &&
-      typeof subject.length === 'number'
+    subject && typeof subject === 'object' &&
+    typeof subject.length === 'number'
 }
 
 function toHex (n) {
@@ -5110,68 +5110,68 @@ function utf8ToBytes (string, units) {
 
     // is surrogate component
     if (codePoint > 0xD7FF && codePoint < 0xE000) {
-      // last char was a lead
-      if (leadSurrogate) {
-        // 2 leads in a row
-        if (codePoint < 0xDC00) {
-          if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
-          leadSurrogate = codePoint
-          continue
-        } else {
-          // valid surrogate pair
-          codePoint = leadSurrogate - 0xD800 << 10 | codePoint - 0xDC00 | 0x10000
-          leadSurrogate = null
-        }
+    // last char was a lead
+    if (leadSurrogate) {
+      // 2 leads in a row
+      if (codePoint < 0xDC00) {
+        if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
+        leadSurrogate = codePoint
+        continue
       } else {
-        // no lead yet
-
-        if (codePoint > 0xDBFF) {
-          // unexpected trail
-          if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
-          continue
-        } else if (i + 1 === length) {
-          // unpaired lead
-          if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
-          continue
-        } else {
-          // valid lead
-          leadSurrogate = codePoint
-          continue
-        }
+        // valid surrogate pair
+        codePoint = leadSurrogate - 0xD800 << 10 | codePoint - 0xDC00 | 0x10000
+        leadSurrogate = null
       }
+    } else {
+      // no lead yet
+
+      if (codePoint > 0xDBFF) {
+        // unexpected trail
+        if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
+        continue
+      } else if (i + 1 === length) {
+        // unpaired lead
+        if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
+        continue
+      } else {
+        // valid lead
+        leadSurrogate = codePoint
+        continue
+      }
+    }
     } else if (leadSurrogate) {
-      // valid bmp char, but last char was a lead
-      if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
-      leadSurrogate = null
+    // valid bmp char, but last char was a lead
+    if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
+    leadSurrogate = null
     }
 
     // encode utf8
     if (codePoint < 0x80) {
-      if ((units -= 1) < 0) break
-      bytes.push(codePoint)
+    if ((units -= 1) < 0) break
+    bytes.push(codePoint)
     } else if (codePoint < 0x800) {
-      if ((units -= 2) < 0) break
-      bytes.push(
-        codePoint >> 0x6 | 0xC0,
-        codePoint & 0x3F | 0x80
-      )
+    if ((units -= 2) < 0) break
+    bytes.push(
+      codePoint >> 0x6 | 0xC0,
+      codePoint & 0x3F | 0x80
+    )
     } else if (codePoint < 0x10000) {
-      if ((units -= 3) < 0) break
-      bytes.push(
-        codePoint >> 0xC | 0xE0,
-        codePoint >> 0x6 & 0x3F | 0x80,
-        codePoint & 0x3F | 0x80
-      )
+    if ((units -= 3) < 0) break
+    bytes.push(
+      codePoint >> 0xC | 0xE0,
+      codePoint >> 0x6 & 0x3F | 0x80,
+      codePoint & 0x3F | 0x80
+    )
     } else if (codePoint < 0x200000) {
-      if ((units -= 4) < 0) break
-      bytes.push(
-        codePoint >> 0x12 | 0xF0,
-        codePoint >> 0xC & 0x3F | 0x80,
-        codePoint >> 0x6 & 0x3F | 0x80,
-        codePoint & 0x3F | 0x80
-      )
+    if ((units -= 4) < 0) break
+    bytes.push(
+      codePoint >> 0x12 | 0xF0,
+      codePoint >> 0xC & 0x3F | 0x80,
+      codePoint >> 0x6 & 0x3F | 0x80,
+      codePoint & 0x3F | 0x80
+    )
     } else {
-      throw new Error('Invalid code point')
+    throw new Error('Invalid code point')
     }
   }
 
@@ -5352,13 +5352,13 @@ var lookup = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 },{}],13:[function(require,module,exports){
 exports.read = function(buffer, offset, isLE, mLen, nBytes) {
   var e, m,
-      eLen = nBytes * 8 - mLen - 1,
-      eMax = (1 << eLen) - 1,
-      eBias = eMax >> 1,
-      nBits = -7,
-      i = isLE ? (nBytes - 1) : 0,
-      d = isLE ? -1 : 1,
-      s = buffer[offset + i];
+    eLen = nBytes * 8 - mLen - 1,
+    eMax = (1 << eLen) - 1,
+    eBias = eMax >> 1,
+    nBits = -7,
+    i = isLE ? (nBytes - 1) : 0,
+    d = isLE ? -1 : 1,
+    s = buffer[offset + i];
 
   i += d;
 
@@ -5385,13 +5385,13 @@ exports.read = function(buffer, offset, isLE, mLen, nBytes) {
 
 exports.write = function(buffer, value, offset, isLE, mLen, nBytes) {
   var e, m, c,
-      eLen = nBytes * 8 - mLen - 1,
-      eMax = (1 << eLen) - 1,
-      eBias = eMax >> 1,
-      rt = (mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0),
-      i = isLE ? 0 : (nBytes - 1),
-      d = isLE ? 1 : -1,
-      s = value < 0 || (value === 0 && 1 / value < 0) ? 1 : 0;
+    eLen = nBytes * 8 - mLen - 1,
+    eMax = (1 << eLen) - 1,
+    eBias = eMax >> 1,
+    rt = (mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0),
+    i = isLE ? 0 : (nBytes - 1),
+    d = isLE ? 1 : -1,
+    s = value < 0 || (value === 0 && 1 / value < 0) ? 1 : 0;
 
   value = Math.abs(value);
 
@@ -5401,28 +5401,28 @@ exports.write = function(buffer, value, offset, isLE, mLen, nBytes) {
   } else {
     e = Math.floor(Math.log(value) / Math.LN2);
     if (value * (c = Math.pow(2, -e)) < 1) {
-      e--;
-      c *= 2;
+    e--;
+    c *= 2;
     }
     if (e + eBias >= 1) {
-      value += rt / c;
+    value += rt / c;
     } else {
-      value += rt * Math.pow(2, 1 - eBias);
+    value += rt * Math.pow(2, 1 - eBias);
     }
     if (value * c >= 2) {
-      e++;
-      c /= 2;
+    e++;
+    c /= 2;
     }
 
     if (e + eBias >= eMax) {
-      m = 0;
-      e = eMax;
+    m = 0;
+    e = eMax;
     } else if (e + eBias >= 1) {
-      m = (value * c - 1) * Math.pow(2, mLen);
-      e = e + eBias;
+    m = (value * c - 1) * Math.pow(2, mLen);
+    e = e + eBias;
     } else {
-      m = value * Math.pow(2, eBias - 1) * Math.pow(2, mLen);
-      e = 0;
+    m = value * Math.pow(2, eBias - 1) * Math.pow(2, mLen);
+    e = 0;
     }
   }
 
@@ -5479,26 +5479,26 @@ var draining = false;
 
 function drainQueue() {
     if (draining) {
-        return;
+      return;
     }
     draining = true;
     var currentQueue;
     var len = queue.length;
     while(len) {
-        currentQueue = queue;
-        queue = [];
-        var i = -1;
-        while (++i < len) {
-            currentQueue[i]();
-        }
-        len = queue.length;
+      currentQueue = queue;
+      queue = [];
+      var i = -1;
+      while (++i < len) {
+          currentQueue[i]();
+      }
+      len = queue.length;
     }
     draining = false;
 }
 process.nextTick = function (fun) {
     queue.push(fun);
     if (!draining) {
-        setTimeout(drainQueue, 0);
+      setTimeout(drainQueue, 0);
     }
 };
 
@@ -5537,12 +5537,12 @@ process.umask = function() { return 0; };
 
   function btoa(str) {
     var buffer
-      ;
+    ;
 
     if (str instanceof Buffer) {
-      buffer = str;
+    buffer = str;
     } else {
-      buffer = new Buffer(str.toString(), 'binary');
+    buffer = new Buffer(str.toString(), 'binary');
     }
 
     return buffer.toString('base64');
@@ -5559,259 +5559,259 @@ process.umask = function() { return 0; };
     "use strict";
 
     function CookieAccessInfo(domain, path, secure, script) {
-        if (this instanceof CookieAccessInfo) {
-            this.domain = domain || undefined;
-            this.path = path || "/";
-            this.secure = !!secure;
-            this.script = !!script;
-            return this;
-        }
-        return new CookieAccessInfo(domain, path, secure, script);
+      if (this instanceof CookieAccessInfo) {
+          this.domain = domain || undefined;
+          this.path = path || "/";
+          this.secure = !!secure;
+          this.script = !!script;
+          return this;
+      }
+      return new CookieAccessInfo(domain, path, secure, script);
     }
     exports.CookieAccessInfo = CookieAccessInfo;
 
     function Cookie(cookiestr, request_domain, request_path) {
-        if (cookiestr instanceof Cookie) {
-            return cookiestr;
-        }
-        if (this instanceof Cookie) {
-            this.name = null;
-            this.value = null;
-            this.expiration_date = Infinity;
-            this.path = String(request_path || "/");
-            this.explicit_path = false;
-            this.domain = request_domain || null;
-            this.explicit_domain = false;
-            this.secure = false; //how to define default?
-            this.noscript = false; //httponly
-            if (cookiestr) {
-                this.parse(cookiestr, request_domain, request_path);
-            }
-            return this;
-        }
-        return new Cookie(cookiestr);
+      if (cookiestr instanceof Cookie) {
+          return cookiestr;
+      }
+      if (this instanceof Cookie) {
+          this.name = null;
+          this.value = null;
+          this.expiration_date = Infinity;
+          this.path = String(request_path || "/");
+          this.explicit_path = false;
+          this.domain = request_domain || null;
+          this.explicit_domain = false;
+          this.secure = false; //how to define default?
+          this.noscript = false; //httponly
+          if (cookiestr) {
+              this.parse(cookiestr, request_domain, request_path);
+          }
+          return this;
+      }
+      return new Cookie(cookiestr);
     }
     exports.Cookie = Cookie;
 
     Cookie.prototype.toString = function toString() {
-        var str = [this.name + "=" + this.value];
-        if (this.expiration_date !== Infinity) {
-            str.push("expires=" + (new Date(this.expiration_date)).toGMTString());
-        }
-        if (this.domain) {
-            str.push("domain=" + this.domain);
-        }
-        if (this.path) {
-            str.push("path=" + this.path);
-        }
-        if (this.secure) {
-            str.push("secure");
-        }
-        if (this.noscript) {
-            str.push("httponly");
-        }
-        return str.join("; ");
+      var str = [this.name + "=" + this.value];
+      if (this.expiration_date !== Infinity) {
+          str.push("expires=" + (new Date(this.expiration_date)).toGMTString());
+      }
+      if (this.domain) {
+          str.push("domain=" + this.domain);
+      }
+      if (this.path) {
+          str.push("path=" + this.path);
+      }
+      if (this.secure) {
+          str.push("secure");
+      }
+      if (this.noscript) {
+          str.push("httponly");
+      }
+      return str.join("; ");
     };
 
     Cookie.prototype.toValueString = function toValueString() {
-        return this.name + "=" + this.value;
+      return this.name + "=" + this.value;
     };
 
     var cookie_str_splitter = /[:](?=\s*[a-zA-Z0-9_\-]+\s*[=])/g;
     Cookie.prototype.parse = function parse(str, request_domain, request_path) {
-        if (this instanceof Cookie) {
-            var parts = str.split(";").filter(function (value) {
-                    return !!value;
-                }),
-                pair = parts[0].match(/([^=]+)=([\s\S]*)/),
-                key = pair[1],
-                value = pair[2],
-                i;
-            this.name = key;
-            this.value = value;
+      if (this instanceof Cookie) {
+          var parts = str.split(";").filter(function (value) {
+                  return !!value;
+              }),
+              pair = parts[0].match(/([^=]+)=([\s\S]*)/),
+              key = pair[1],
+              value = pair[2],
+              i;
+          this.name = key;
+          this.value = value;
 
-            for (i = 1; i < parts.length; i += 1) {
-                pair = parts[i].match(/([^=]+)(?:=([\s\S]*))?/);
-                key = pair[1].trim().toLowerCase();
-                value = pair[2];
-                switch (key) {
-                case "httponly":
-                    this.noscript = true;
-                    break;
-                case "expires":
-                    this.expiration_date = value ?
-                            Number(Date.parse(value)) :
-                            Infinity;
-                    break;
-                case "path":
-                    this.path = value ?
-                            value.trim() :
-                            "";
-                    this.explicit_path = true;
-                    break;
-                case "domain":
-                    this.domain = value ?
-                            value.trim() :
-                            "";
-                    this.explicit_domain = !!this.domain;
-                    break;
-                case "secure":
-                    this.secure = true;
-                    break;
-                }
-            }
+          for (i = 1; i < parts.length; i += 1) {
+              pair = parts[i].match(/([^=]+)(?:=([\s\S]*))?/);
+              key = pair[1].trim().toLowerCase();
+              value = pair[2];
+              switch (key) {
+              case "httponly":
+                  this.noscript = true;
+                  break;
+              case "expires":
+                  this.expiration_date = value ?
+                          Number(Date.parse(value)) :
+                          Infinity;
+                  break;
+              case "path":
+                  this.path = value ?
+                          value.trim() :
+                          "";
+                  this.explicit_path = true;
+                  break;
+              case "domain":
+                  this.domain = value ?
+                          value.trim() :
+                          "";
+                  this.explicit_domain = !!this.domain;
+                  break;
+              case "secure":
+                  this.secure = true;
+                  break;
+              }
+          }
 
-            if (!this.explicit_path) {
-               this.path = request_path || "/";
-            }
-            if (!this.explicit_domain) {
-               this.domain = request_domain;
-            }
+          if (!this.explicit_path) {
+             this.path = request_path || "/";
+          }
+          if (!this.explicit_domain) {
+             this.domain = request_domain;
+          }
 
-            return this;
-        }
-        return new Cookie().parse(str, request_domain, request_path);
+          return this;
+      }
+      return new Cookie().parse(str, request_domain, request_path);
     };
 
     Cookie.prototype.matches = function matches(access_info) {
-        if (this.noscript && access_info.script ||
-                this.secure && !access_info.secure ||
-                !this.collidesWith(access_info)) {
-            return false;
-        }
-        return true;
+      if (this.noscript && access_info.script ||
+              this.secure && !access_info.secure ||
+              !this.collidesWith(access_info)) {
+          return false;
+      }
+      return true;
     };
 
     Cookie.prototype.collidesWith = function collidesWith(access_info) {
-        if ((this.path && !access_info.path) || (this.domain && !access_info.domain)) {
-            return false;
-        }
-        if (this.path && access_info.path.indexOf(this.path) !== 0) {
-            return false;
-        }
-        if (!this.explicit_path) {
-           if (this.path !== access_info.path) {
-               return false;
-           }
-        }
-        var access_domain = access_info.domain && access_info.domain.replace(/^[\.]/,'');
-        var cookie_domain = this.domain && this.domain.replace(/^[\.]/,'');
-        if (cookie_domain === access_domain) {
-            return true;
-        }
-        if (cookie_domain) {
-            if (!this.explicit_domain) {
-                return false; // we already checked if the domains were exactly the same
-            }
-            var wildcard = access_domain.indexOf(cookie_domain);
-            if (wildcard === -1 || wildcard !== access_domain.length - cookie_domain.length) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+      if ((this.path && !access_info.path) || (this.domain && !access_info.domain)) {
+          return false;
+      }
+      if (this.path && access_info.path.indexOf(this.path) !== 0) {
+          return false;
+      }
+      if (!this.explicit_path) {
+         if (this.path !== access_info.path) {
+             return false;
+         }
+      }
+      var access_domain = access_info.domain && access_info.domain.replace(/^[\.]/,'');
+      var cookie_domain = this.domain && this.domain.replace(/^[\.]/,'');
+      if (cookie_domain === access_domain) {
+          return true;
+      }
+      if (cookie_domain) {
+          if (!this.explicit_domain) {
+              return false; // we already checked if the domains were exactly the same
+          }
+          var wildcard = access_domain.indexOf(cookie_domain);
+          if (wildcard === -1 || wildcard !== access_domain.length - cookie_domain.length) {
+              return false;
+          }
+          return true;
+      }
+      return true;
     };
 
     function CookieJar() {
-        var cookies, cookies_list, collidable_cookie;
-        if (this instanceof CookieJar) {
-            cookies = Object.create(null); //name: [Cookie]
+      var cookies, cookies_list, collidable_cookie;
+      if (this instanceof CookieJar) {
+          cookies = Object.create(null); //name: [Cookie]
 
-            this.setCookie = function setCookie(cookie, request_domain, request_path) {
-                var remove, i;
-                cookie = new Cookie(cookie, request_domain, request_path);
-                //Delete the cookie if the set is past the current time
-                remove = cookie.expiration_date <= Date.now();
-                if (cookies[cookie.name] !== undefined) {
-                    cookies_list = cookies[cookie.name];
-                    for (i = 0; i < cookies_list.length; i += 1) {
-                        collidable_cookie = cookies_list[i];
-                        if (collidable_cookie.collidesWith(cookie)) {
-                            if (remove) {
-                                cookies_list.splice(i, 1);
-                                if (cookies_list.length === 0) {
-                                    delete cookies[cookie.name];
-                                }
-                                return false;
-                            }
-                            cookies_list[i] = cookie;
-                            return cookie;
-                        }
-                    }
-                    if (remove) {
-                        return false;
-                    }
-                    cookies_list.push(cookie);
-                    return cookie;
-                }
-                if (remove) {
-                    return false;
-                }
-                cookies[cookie.name] = [cookie];
-                return cookies[cookie.name];
-            };
-            //returns a cookie
-            this.getCookie = function getCookie(cookie_name, access_info) {
-                var cookie, i;
-                cookies_list = cookies[cookie_name];
-                if (!cookies_list) {
-                    return;
-                }
-                for (i = 0; i < cookies_list.length; i += 1) {
-                    cookie = cookies_list[i];
-                    if (cookie.expiration_date <= Date.now()) {
-                        if (cookies_list.length === 0) {
-                            delete cookies[cookie.name];
-                        }
-                        continue;
-                    }
-                    if (cookie.matches(access_info)) {
-                        return cookie;
-                    }
-                }
-            };
-            //returns a list of cookies
-            this.getCookies = function getCookies(access_info) {
-                var matches = [], cookie_name, cookie;
-                for (cookie_name in cookies) {
-                    cookie = this.getCookie(cookie_name, access_info);
-                    if (cookie) {
-                        matches.push(cookie);
-                    }
-                }
-                matches.toString = function toString() {
-                    return matches.join(":");
-                };
-                matches.toValueString = function toValueString() {
-                    return matches.map(function (c) {
-                        return c.toValueString();
-                    }).join(';');
-                };
-                return matches;
-            };
+          this.setCookie = function setCookie(cookie, request_domain, request_path) {
+              var remove, i;
+              cookie = new Cookie(cookie, request_domain, request_path);
+              //Delete the cookie if the set is past the current time
+              remove = cookie.expiration_date <= Date.now();
+              if (cookies[cookie.name] !== undefined) {
+                  cookies_list = cookies[cookie.name];
+                  for (i = 0; i < cookies_list.length; i += 1) {
+                      collidable_cookie = cookies_list[i];
+                      if (collidable_cookie.collidesWith(cookie)) {
+                          if (remove) {
+                              cookies_list.splice(i, 1);
+                              if (cookies_list.length === 0) {
+                                  delete cookies[cookie.name];
+                              }
+                              return false;
+                          }
+                          cookies_list[i] = cookie;
+                          return cookie;
+                      }
+                  }
+                  if (remove) {
+                      return false;
+                  }
+                  cookies_list.push(cookie);
+                  return cookie;
+              }
+              if (remove) {
+                  return false;
+              }
+              cookies[cookie.name] = [cookie];
+              return cookies[cookie.name];
+          };
+          //returns a cookie
+          this.getCookie = function getCookie(cookie_name, access_info) {
+              var cookie, i;
+              cookies_list = cookies[cookie_name];
+              if (!cookies_list) {
+                  return;
+              }
+              for (i = 0; i < cookies_list.length; i += 1) {
+                  cookie = cookies_list[i];
+                  if (cookie.expiration_date <= Date.now()) {
+                      if (cookies_list.length === 0) {
+                          delete cookies[cookie.name];
+                      }
+                      continue;
+                  }
+                  if (cookie.matches(access_info)) {
+                      return cookie;
+                  }
+              }
+          };
+          //returns a list of cookies
+          this.getCookies = function getCookies(access_info) {
+              var matches = [], cookie_name, cookie;
+              for (cookie_name in cookies) {
+                  cookie = this.getCookie(cookie_name, access_info);
+                  if (cookie) {
+                      matches.push(cookie);
+                  }
+              }
+              matches.toString = function toString() {
+                  return matches.join(":");
+              };
+              matches.toValueString = function toValueString() {
+                  return matches.map(function (c) {
+                      return c.toValueString();
+                  }).join(';');
+              };
+              return matches;
+          };
 
-            return this;
-        }
-        return new CookieJar();
+          return this;
+      }
+      return new CookieJar();
     }
     exports.CookieJar = CookieJar;
 
     //returns list of cookies that were set correctly. Cookies that are expired and removed are not returned.
     CookieJar.prototype.setCookies = function setCookies(cookies, request_domain, request_path) {
-        cookies = Array.isArray(cookies) ?
-                cookies :
-                cookies.split(cookie_str_splitter);
-        var successful = [],
-            i,
-            cookie;
-        cookies = cookies.map(Cookie);
-        for (i = 0; i < cookies.length; i += 1) {
-            cookie = cookies[i];
-            if (this.setCookie(cookie, request_domain, request_path)) {
-                successful.push(cookie);
-            }
-        }
-        return successful;
+      cookies = Array.isArray(cookies) ?
+              cookies :
+              cookies.split(cookie_str_splitter);
+      var successful = [],
+          i,
+          cookie;
+      cookies = cookies.map(Cookie);
+      for (i = 0; i < cookies.length; i += 1) {
+          cookie = cookies[i];
+          if (this.setCookie(cookie, request_domain, request_path)) {
+              successful.push(cookie);
+          }
+      }
+      return successful;
     };
 }());
 
@@ -15069,10 +15069,10 @@ function indexOf(array, value, fromIndex) {
     fromIndex = fromIndex < 0 ? nativeMax(length + fromIndex, 0) : fromIndex;
   } else if (fromIndex) {
     var index = binaryIndex(array, value),
-        other = array[index];
+      other = array[index];
 
     if (value === value ? (value === other) : (other !== other)) {
-      return index;
+    return index;
     }
     return -1;
   }
@@ -15191,10 +15191,10 @@ var hasOwnProperty = objectProto.hasOwnProperty;
 function lodash(value) {
   if (isObjectLike(value) && !isArray(value) && !(value instanceof LazyWrapper)) {
     if (value instanceof LodashWrapper) {
-      return value;
+    return value;
     }
     if (hasOwnProperty.call(value, '__chain__') && hasOwnProperty.call(value, '__wrapped__')) {
-      return wrapperClone(value);
+    return wrapperClone(value);
     }
   }
   return new LodashWrapper(value);
@@ -15492,22 +15492,22 @@ function restParam(func, start) {
   start = nativeMax(typeof start == 'undefined' ? (func.length - 1) : (+start || 0), 0);
   return function() {
     var args = arguments,
-        index = -1,
-        length = nativeMax(args.length - start, 0),
-        rest = Array(length);
+      index = -1,
+      length = nativeMax(args.length - start, 0),
+      rest = Array(length);
 
     while (++index < length) {
-      rest[index] = args[start + index];
+    rest[index] = args[start + index];
     }
     switch (start) {
-      case 0: return func.call(this, rest);
-      case 1: return func.call(this, args[0], rest);
-      case 2: return func.call(this, args[0], args[1], rest);
+    case 0: return func.call(this, rest);
+    case 1: return func.call(this, args[0], rest);
+    case 2: return func.call(this, args[0], args[1], rest);
     }
     var otherArgs = Array(start + 1);
     index = -1;
     while (++index < start) {
-      otherArgs[index] = args[index];
+    otherArgs[index] = args[index];
     }
     otherArgs[start] = rest;
     return func.apply(this, otherArgs);
@@ -15579,7 +15579,7 @@ module.exports = LodashWrapper;
  */
 function arrayCopy(source, array) {
   var index = -1,
-      length = source.length;
+    length = source.length;
 
   array || (array = Array(length));
   while (++index < length) {
@@ -15602,11 +15602,11 @@ module.exports = arrayCopy;
  */
 function arrayEach(array, iteratee) {
   var index = -1,
-      length = array.length;
+    length = array.length;
 
   while (++index < length) {
     if (iteratee(array[index], index, array) === false) {
-      break;
+    break;
     }
   }
   return array;
@@ -15626,8 +15626,8 @@ module.exports = arrayEach;
  */
 function arrayMap(array, iteratee) {
   var index = -1,
-      length = array.length,
-      result = Array(length);
+    length = array.length,
+    result = Array(length);
 
   while (++index < length) {
     result[index] = iteratee(array[index], index, array);
@@ -15658,8 +15658,8 @@ function baseCallback(func, thisArg, argCount) {
   var type = typeof func;
   if (type == 'function') {
     return typeof thisArg == 'undefined'
-      ? func
-      : bindCallback(func, thisArg, argCount);
+    ? func
+    : bindCallback(func, thisArg, argCount);
   }
   if (func == null) {
     return identity;
@@ -15766,24 +15766,24 @@ function baseClone(value, isDeep, customizer, key, object, stackA, stackB) {
   if (isArr) {
     result = initCloneArray(value);
     if (!isDeep) {
-      return arrayCopy(value, result);
+    return arrayCopy(value, result);
     }
   } else {
     var tag = objToString.call(value),
-        isFunc = tag == funcTag;
+      isFunc = tag == funcTag;
 
     if (tag == objectTag || tag == argsTag || (isFunc && !object)) {
-      if (isHostObject(value)) {
-        return object ? value : {};
-      }
-      result = initCloneObject(isFunc ? {} : value);
-      if (!isDeep) {
-        return baseCopy(value, result, keys(value));
-      }
+    if (isHostObject(value)) {
+      return object ? value : {};
+    }
+    result = initCloneObject(isFunc ? {} : value);
+    if (!isDeep) {
+      return baseCopy(value, result, keys(value));
+    }
     } else {
-      return cloneableTags[tag]
-        ? initCloneByTag(value, tag, isDeep)
-        : (object ? value : {});
+    return cloneableTags[tag]
+      ? initCloneByTag(value, tag, isDeep)
+      : (object ? value : {});
     }
   }
   // Check for circular references and return corresponding clone.
@@ -15793,7 +15793,7 @@ function baseClone(value, isDeep, customizer, key, object, stackA, stackB) {
   var length = stackA.length;
   while (length--) {
     if (stackA[length] == value) {
-      return stackB[length];
+    return stackB[length];
     }
   }
   // Add the source value to the stack of traversed objects and associate it with its clone.
@@ -15825,7 +15825,7 @@ function baseCopy(source, object, props) {
     object = {};
   }
   var index = -1,
-      length = props.length;
+    length = props.length;
 
   while (++index < length) {
     var key = props[index];
@@ -15852,9 +15852,9 @@ var baseCreate = (function() {
   function Object() {}
   return function(prototype) {
     if (isObject(prototype)) {
-      Object.prototype = prototype;
-      var result = new Object;
-      Object.prototype = null;
+    Object.prototype = prototype;
+    var result = new Object;
+    Object.prototype = null;
     }
     return result || global.Object();
   };
@@ -15899,8 +15899,8 @@ function baseFind(collection, predicate, eachFunc, retKey) {
   var result;
   eachFunc(collection, function(value, key, collection) {
     if (predicate(value, key, collection)) {
-      result = retKey ? key : value;
-      return false;
+    result = retKey ? key : value;
+    return false;
     }
   });
   return result;
@@ -15921,11 +15921,11 @@ module.exports = baseFind;
  */
 function baseFindIndex(array, predicate, fromRight) {
   var length = array.length,
-      index = fromRight ? length : -1;
+    index = fromRight ? length : -1;
 
   while ((fromRight ? index-- : ++index < length)) {
     if (predicate(array[index], index, array)) {
-      return index;
+    return index;
     }
   }
   return -1;
@@ -16007,11 +16007,11 @@ function baseIndexOf(array, value, fromIndex) {
     return indexOfNaN(array, fromIndex);
   }
   var index = fromIndex - 1,
-      length = array.length;
+    length = array.length;
 
   while (++index < length) {
     if (array[index] === value) {
-      return index;
+    return index;
     }
   }
   return -1;
@@ -16042,11 +16042,11 @@ function baseIsEqual(value, other, customizer, isLoose, stackA, stackB) {
     return value !== 0 || (1 / value == 1 / other);
   }
   var valType = typeof value,
-      othType = typeof other;
+    othType = typeof other;
 
   // Exit early for unlike primitive values.
   if ((valType != 'function' && valType != 'object' && othType != 'function' && othType != 'object') ||
-      value == null || other == null) {
+    value == null || other == null) {
     // Return `false` unless both values are `NaN`.
     return value !== value && other !== other;
   }
@@ -16098,46 +16098,46 @@ var objToString = objectProto.toString;
  */
 function baseIsEqualDeep(object, other, equalFunc, customizer, isLoose, stackA, stackB) {
   var objIsArr = isArray(object),
-      othIsArr = isArray(other),
-      objTag = arrayTag,
-      othTag = arrayTag;
+    othIsArr = isArray(other),
+    objTag = arrayTag,
+    othTag = arrayTag;
 
   if (!objIsArr) {
     objTag = objToString.call(object);
     if (objTag == argsTag) {
-      objTag = objectTag;
+    objTag = objectTag;
     } else if (objTag != objectTag) {
-      objIsArr = isTypedArray(object);
+    objIsArr = isTypedArray(object);
     }
   }
   if (!othIsArr) {
     othTag = objToString.call(other);
     if (othTag == argsTag) {
-      othTag = objectTag;
+    othTag = objectTag;
     } else if (othTag != objectTag) {
-      othIsArr = isTypedArray(other);
+    othIsArr = isTypedArray(other);
     }
   }
   var objIsObj = (objTag == objectTag || (isLoose && objTag == funcTag)) && !isHostObject(object),
-      othIsObj = (othTag == objectTag || (isLoose && othTag == funcTag)) && !isHostObject(other),
-      isSameTag = objTag == othTag;
+    othIsObj = (othTag == objectTag || (isLoose && othTag == funcTag)) && !isHostObject(other),
+    isSameTag = objTag == othTag;
 
   if (isSameTag && !(objIsArr || objIsObj)) {
     return equalByTag(object, other, objTag);
   }
   if (isLoose) {
     if (!isSameTag && !(objIsObj && othIsObj)) {
-      return false;
+    return false;
     }
   } else {
     var valWrapped = objIsObj && hasOwnProperty.call(object, '__wrapped__'),
-        othWrapped = othIsObj && hasOwnProperty.call(other, '__wrapped__');
+      othWrapped = othIsObj && hasOwnProperty.call(other, '__wrapped__');
 
     if (valWrapped || othWrapped) {
-      return equalFunc(valWrapped ? object.value() : object, othWrapped ? other.value() : other, customizer, isLoose, stackA, stackB);
+    return equalFunc(valWrapped ? object.value() : object, othWrapped ? other.value() : other, customizer, isLoose, stackA, stackB);
     }
     if (!isSameTag) {
-      return false;
+    return false;
     }
   }
   // Assume cyclic values are equal.
@@ -16148,7 +16148,7 @@ function baseIsEqualDeep(object, other, equalFunc, customizer, isLoose, stackA, 
   var length = stackA.length;
   while (length--) {
     if (stackA[length] == object) {
-      return stackB[length] == other;
+    return stackB[length] == other;
     }
   }
   // Add `object` and `other` to the stack of traversed objects.
@@ -16199,33 +16199,33 @@ var baseIsEqual = require('./baseIsEqual');
  */
 function baseIsMatch(object, props, values, strictCompareFlags, customizer) {
   var index = -1,
-      length = props.length,
-      noCustomizer = !customizer;
+    length = props.length,
+    noCustomizer = !customizer;
 
   while (++index < length) {
     if ((noCustomizer && strictCompareFlags[index])
-          ? values[index] !== object[props[index]]
-          : !(props[index] in object)
-        ) {
-      return false;
+        ? values[index] !== object[props[index]]
+        : !(props[index] in object)
+      ) {
+    return false;
     }
   }
   index = -1;
   while (++index < length) {
     var key = props[index],
-        objValue = object[key],
-        srcValue = values[index];
+      objValue = object[key],
+      srcValue = values[index];
 
     if (noCustomizer && strictCompareFlags[index]) {
-      var result = typeof objValue != 'undefined' || (key in object);
+    var result = typeof objValue != 'undefined' || (key in object);
     } else {
-      result = customizer ? customizer(objValue, srcValue, key) : undefined;
-      if (typeof result == 'undefined') {
-        result = baseIsEqual(srcValue, objValue, customizer, true);
-      }
+    result = customizer ? customizer(objValue, srcValue, key) : undefined;
+    if (typeof result == 'undefined') {
+      result = baseIsEqual(srcValue, objValue, customizer, true);
+    }
     }
     if (!result) {
-      return false;
+    return false;
     }
   }
   return true;
@@ -16283,24 +16283,24 @@ var baseIsMatch = require('./baseIsMatch'),
  */
 function baseMatches(source) {
   var props = keys(source),
-      length = props.length;
+    length = props.length;
 
   if (!length) {
     return constant(true);
   }
   if (length == 1) {
     var key = props[0],
-        value = source[key];
+      value = source[key];
 
     if (isStrictComparable(value)) {
-      return function(object) {
-        return object != null && object[key] === value &&
-          (typeof value != 'undefined' || (key in toObject(object)));
-      };
+    return function(object) {
+      return object != null && object[key] === value &&
+        (typeof value != 'undefined' || (key in toObject(object)));
+    };
     }
   }
   var values = Array(length),
-      strictCompareFlags = Array(length);
+    strictCompareFlags = Array(length);
 
   while (length--) {
     value = source[props[length]];
@@ -16331,8 +16331,8 @@ var baseIsEqual = require('./baseIsEqual'),
 function baseMatchesProperty(key, value) {
   if (isStrictComparable(value)) {
     return function(object) {
-      return object != null && object[key] === value &&
-        (typeof value != 'undefined' || (key in toObject(object)));
+    return object != null && object[key] === value &&
+      (typeof value != 'undefined' || (key in toObject(object)));
     };
   }
   return function(object) {
@@ -16416,18 +16416,18 @@ var MAX_ARRAY_LENGTH = Math.pow(2, 32) - 1,
  */
 function binaryIndex(array, value, retHighest) {
   var low = 0,
-      high = array ? array.length : low;
+    high = array ? array.length : low;
 
   if (typeof value == 'number' && value === value && high <= HALF_MAX_ARRAY_LENGTH) {
     while (low < high) {
-      var mid = (low + high) >>> 1,
-          computed = array[mid];
+    var mid = (low + high) >>> 1,
+        computed = array[mid];
 
-      if (retHighest ? (computed <= value) : (computed < value)) {
-        low = mid + 1;
-      } else {
-        high = mid;
-      }
+    if (retHighest ? (computed <= value) : (computed < value)) {
+      low = mid + 1;
+    } else {
+      high = mid;
+    }
     }
     return high;
   }
@@ -16464,26 +16464,26 @@ function binaryIndexBy(array, value, iteratee, retHighest) {
   value = iteratee(value);
 
   var low = 0,
-      high = array ? array.length : 0,
-      valIsNaN = value !== value,
-      valIsUndef = typeof value == 'undefined';
+    high = array ? array.length : 0,
+    valIsNaN = value !== value,
+    valIsUndef = typeof value == 'undefined';
 
   while (low < high) {
     var mid = floor((low + high) / 2),
-        computed = iteratee(array[mid]),
-        isReflexive = computed === computed;
+      computed = iteratee(array[mid]),
+      isReflexive = computed === computed;
 
     if (valIsNaN) {
-      var setLow = isReflexive || retHighest;
+    var setLow = isReflexive || retHighest;
     } else if (valIsUndef) {
-      setLow = isReflexive && (retHighest || typeof computed != 'undefined');
+    setLow = isReflexive && (retHighest || typeof computed != 'undefined');
     } else {
-      setLow = retHighest ? (computed <= value) : (computed < value);
+    setLow = retHighest ? (computed <= value) : (computed < value);
     }
     if (setLow) {
-      low = mid + 1;
+    low = mid + 1;
     } else {
-      high = mid;
+    high = mid;
     }
   }
   return nativeMin(high, MAX_ARRAY_INDEX);
@@ -16513,16 +16513,16 @@ function bindCallback(func, thisArg, argCount) {
   }
   switch (argCount) {
     case 1: return function(value) {
-      return func.call(thisArg, value);
+    return func.call(thisArg, value);
     };
     case 3: return function(value, index, collection) {
-      return func.call(thisArg, value, index, collection);
+    return func.call(thisArg, value, index, collection);
     };
     case 4: return function(accumulator, value, index, collection) {
-      return func.call(thisArg, accumulator, value, index, collection);
+    return func.call(thisArg, accumulator, value, index, collection);
     };
     case 5: return function(value, other, key, object, source) {
-      return func.call(thisArg, value, other, key, object, source);
+    return func.call(thisArg, value, other, key, object, source);
     };
   }
   return function() {
@@ -16550,7 +16550,7 @@ var Float64Array = (function() {
   // array's `BYTES_PER_ELEMENT`.
   try {
     var func = isNative(func = global.Float64Array) && func,
-        result = new func(new ArrayBuffer(10), 0, 1) && func;
+      result = new func(new ArrayBuffer(10), 0, 1) && func;
   } catch(e) {}
   return result;
 }());
@@ -16572,17 +16572,17 @@ if (!bufferSlice) {
   // PhantomJS has `ArrayBuffer` and `Uint8Array` but not `Float64Array`.
   bufferClone = !(ArrayBuffer && Uint8Array) ? constant(null) : function(buffer) {
     var byteLength = buffer.byteLength,
-        floatLength = Float64Array ? floor(byteLength / FLOAT64_BYTES_PER_ELEMENT) : 0,
-        offset = floatLength * FLOAT64_BYTES_PER_ELEMENT,
-        result = new ArrayBuffer(byteLength);
+      floatLength = Float64Array ? floor(byteLength / FLOAT64_BYTES_PER_ELEMENT) : 0,
+      offset = floatLength * FLOAT64_BYTES_PER_ELEMENT,
+      result = new ArrayBuffer(byteLength);
 
     if (floatLength) {
-      var view = new Float64Array(result, 0, floatLength);
-      view.set(new Float64Array(buffer, 0, floatLength));
+    var view = new Float64Array(result, 0, floatLength);
+    view.set(new Float64Array(buffer, 0, floatLength));
     }
     if (byteLength != offset) {
-      view = new Uint8Array(result, offset);
-      view.set(new Uint8Array(buffer, offset));
+    view = new Uint8Array(result, offset);
+    view.set(new Uint8Array(buffer, offset));
     }
     return result;
   };
@@ -16608,11 +16608,11 @@ var nativeMax = Math.max;
  */
 function composeArgs(args, partials, holders) {
   var holdersLength = holders.length,
-      argsIndex = -1,
-      argsLength = nativeMax(args.length - holdersLength, 0),
-      leftIndex = -1,
-      leftLength = partials.length,
-      result = Array(argsLength + leftLength);
+    argsIndex = -1,
+    argsLength = nativeMax(args.length - holdersLength, 0),
+    leftIndex = -1,
+    leftLength = partials.length,
+    result = Array(argsLength + leftLength);
 
   while (++leftIndex < leftLength) {
     result[leftIndex] = partials[leftIndex];
@@ -16644,12 +16644,12 @@ var nativeMax = Math.max;
  */
 function composeArgsRight(args, partials, holders) {
   var holdersIndex = -1,
-      holdersLength = holders.length,
-      argsIndex = -1,
-      argsLength = nativeMax(args.length - holdersLength, 0),
-      rightIndex = -1,
-      rightLength = partials.length,
-      result = Array(argsLength + rightLength);
+    holdersLength = holders.length,
+    argsIndex = -1,
+    argsLength = nativeMax(args.length - holdersLength, 0),
+    rightIndex = -1,
+    rightLength = partials.length,
+    result = Array(argsLength + rightLength);
 
   while (++argsIndex < argsLength) {
     result[argsIndex] = args[argsIndex];
@@ -16682,15 +16682,15 @@ function createBaseEach(eachFunc, fromRight) {
   return function(collection, iteratee) {
     var length = collection ? collection.length : 0;
     if (!isLength(length)) {
-      return eachFunc(collection, iteratee);
+    return eachFunc(collection, iteratee);
     }
     var index = fromRight ? length : -1,
-        iterable = toObject(collection);
+      iterable = toObject(collection);
 
     while ((fromRight ? index-- : ++index < length)) {
-      if (iteratee(iterable[index], index, iterable) === false) {
-        break;
-      }
+    if (iteratee(iterable[index], index, iterable) === false) {
+      break;
+    }
     }
     return collection;
   };
@@ -16711,15 +16711,15 @@ var toObject = require('./toObject');
 function createBaseFor(fromRight) {
   return function(object, iteratee, keysFunc) {
     var iterable = toObject(object),
-        props = keysFunc(object),
-        length = props.length,
-        index = fromRight ? length : -1;
+      props = keysFunc(object),
+      length = props.length,
+      index = fromRight ? length : -1;
 
     while ((fromRight ? index-- : ++index < length)) {
-      var key = props[index];
-      if (iteratee(iterable[key], key, iterable) === false) {
-        break;
-      }
+    var key = props[index];
+    if (iteratee(iterable[key], key, iterable) === false) {
+      break;
+    }
     }
     return object;
   };
@@ -16769,7 +16769,7 @@ var baseCreate = require('./baseCreate'),
 function createCtorWrapper(Ctor) {
   return function() {
     var thisBinding = baseCreate(Ctor.prototype),
-        result = Ctor.apply(thisBinding, arguments);
+      result = Ctor.apply(thisBinding, arguments);
 
     // Mimic the constructor's `return` behavior.
     // See https://es5.github.io/#x13.2.2 for more details.
@@ -16797,8 +16797,8 @@ function createFind(eachFunc, fromRight) {
   return function(collection, predicate, thisArg) {
     predicate = baseCallback(predicate, thisArg, 3);
     if (isArray(collection)) {
-      var index = baseFindIndex(collection, predicate, fromRight);
-      return index > -1 ? collection[index] : undefined;
+    var index = baseFindIndex(collection, predicate, fromRight);
+    return index > -1 ? collection[index] : undefined;
     }
     return baseFind(collection, predicate, eachFunc);
   }
@@ -16821,8 +16821,8 @@ var bindCallback = require('./bindCallback'),
 function createForEach(arrayFunc, eachFunc) {
   return function(collection, iteratee, thisArg) {
     return (typeof iteratee == 'function' && typeof thisArg == 'undefined' && isArray(collection))
-      ? arrayFunc(collection, iteratee)
-      : eachFunc(collection, bindCallback(iteratee, thisArg, 3));
+    ? arrayFunc(collection, iteratee)
+    : eachFunc(collection, bindCallback(iteratee, thisArg, 3));
   };
 }
 
@@ -16871,69 +16871,69 @@ var nativeMax = Math.max;
  */
 function createHybridWrapper(func, bitmask, thisArg, partials, holders, partialsRight, holdersRight, argPos, ary, arity) {
   var isAry = bitmask & ARY_FLAG,
-      isBind = bitmask & BIND_FLAG,
-      isBindKey = bitmask & BIND_KEY_FLAG,
-      isCurry = bitmask & CURRY_FLAG,
-      isCurryBound = bitmask & CURRY_BOUND_FLAG,
-      isCurryRight = bitmask & CURRY_RIGHT_FLAG;
+    isBind = bitmask & BIND_FLAG,
+    isBindKey = bitmask & BIND_KEY_FLAG,
+    isCurry = bitmask & CURRY_FLAG,
+    isCurryBound = bitmask & CURRY_BOUND_FLAG,
+    isCurryRight = bitmask & CURRY_RIGHT_FLAG;
 
   var Ctor = !isBindKey && createCtorWrapper(func),
-      key = func;
+    key = func;
 
   function wrapper() {
     // Avoid `arguments` object use disqualifying optimizations by
     // converting it to an array before providing it to other functions.
     var length = arguments.length,
-        index = length,
-        args = Array(length);
+      index = length,
+      args = Array(length);
 
     while (index--) {
-      args[index] = arguments[index];
+    args[index] = arguments[index];
     }
     if (partials) {
-      args = composeArgs(args, partials, holders);
+    args = composeArgs(args, partials, holders);
     }
     if (partialsRight) {
-      args = composeArgsRight(args, partialsRight, holdersRight);
+    args = composeArgsRight(args, partialsRight, holdersRight);
     }
     if (isCurry || isCurryRight) {
-      var placeholder = wrapper.placeholder,
-          argsHolders = replaceHolders(args, placeholder);
+    var placeholder = wrapper.placeholder,
+        argsHolders = replaceHolders(args, placeholder);
 
-      length -= argsHolders.length;
-      if (length < arity) {
-        var newArgPos = argPos ? arrayCopy(argPos) : null,
-            newArity = nativeMax(arity - length, 0),
-            newsHolders = isCurry ? argsHolders : null,
-            newHoldersRight = isCurry ? null : argsHolders,
-            newPartials = isCurry ? args : null,
-            newPartialsRight = isCurry ? null : args;
+    length -= argsHolders.length;
+    if (length < arity) {
+      var newArgPos = argPos ? arrayCopy(argPos) : null,
+          newArity = nativeMax(arity - length, 0),
+          newsHolders = isCurry ? argsHolders : null,
+          newHoldersRight = isCurry ? null : argsHolders,
+          newPartials = isCurry ? args : null,
+          newPartialsRight = isCurry ? null : args;
 
-        bitmask |= (isCurry ? PARTIAL_FLAG : PARTIAL_RIGHT_FLAG);
-        bitmask &= ~(isCurry ? PARTIAL_RIGHT_FLAG : PARTIAL_FLAG);
+      bitmask |= (isCurry ? PARTIAL_FLAG : PARTIAL_RIGHT_FLAG);
+      bitmask &= ~(isCurry ? PARTIAL_RIGHT_FLAG : PARTIAL_FLAG);
 
-        if (!isCurryBound) {
-          bitmask &= ~(BIND_FLAG | BIND_KEY_FLAG);
-        }
-        var newData = [func, bitmask, thisArg, newPartials, newsHolders, newPartialsRight, newHoldersRight, newArgPos, ary, newArity],
-            result = createHybridWrapper.apply(undefined, newData);
-
-        if (isLaziable(func)) {
-          setData(result, newData);
-        }
-        result.placeholder = placeholder;
-        return result;
+      if (!isCurryBound) {
+        bitmask &= ~(BIND_FLAG | BIND_KEY_FLAG);
       }
+      var newData = [func, bitmask, thisArg, newPartials, newsHolders, newPartialsRight, newHoldersRight, newArgPos, ary, newArity],
+          result = createHybridWrapper.apply(undefined, newData);
+
+      if (isLaziable(func)) {
+        setData(result, newData);
+      }
+      result.placeholder = placeholder;
+      return result;
+    }
     }
     var thisBinding = isBind ? thisArg : this;
     if (isBindKey) {
-      func = thisBinding[key];
+    func = thisBinding[key];
     }
     if (argPos) {
-      args = reorder(args, argPos);
+    args = reorder(args, argPos);
     }
     if (isAry && ary < args.length) {
-      args.length = ary;
+    args.length = ary;
     }
     var fn = (this && this !== global && this instanceof wrapper) ? (Ctor || createCtorWrapper(func)) : func;
     return fn.apply(thisBinding, args);
@@ -16966,22 +16966,22 @@ var BIND_FLAG = 1;
  */
 function createPartialWrapper(func, bitmask, thisArg, partials) {
   var isBind = bitmask & BIND_FLAG,
-      Ctor = createCtorWrapper(func);
+    Ctor = createCtorWrapper(func);
 
   function wrapper() {
     // Avoid `arguments` object use disqualifying optimizations by
     // converting it to an array before providing it `func`.
     var argsIndex = -1,
-        argsLength = arguments.length,
-        leftIndex = -1,
-        leftLength = partials.length,
-        args = Array(argsLength + leftLength);
+      argsLength = arguments.length,
+      leftIndex = -1,
+      leftLength = partials.length,
+      args = Array(argsLength + leftLength);
 
     while (++leftIndex < leftLength) {
-      args[leftIndex] = partials[leftIndex];
+    args[leftIndex] = partials[leftIndex];
     }
     while (argsLength--) {
-      args[leftIndex++] = arguments[++argsIndex];
+    args[leftIndex++] = arguments[++argsIndex];
     }
     var fn = (this && this !== global && this instanceof wrapper) ? Ctor : func;
     return fn.apply(isBind ? thisArg : this, args);
@@ -17052,12 +17052,12 @@ function createWrapper(func, bitmask, thisArg, partials, holders, argPos, ary, a
   length -= (holders ? holders.length : 0);
   if (bitmask & PARTIAL_RIGHT_FLAG) {
     var partialsRight = partials,
-        holdersRight = holders;
+      holdersRight = holders;
 
     partials = holders = null;
   }
   var data = isBindKey ? null : getData(func),
-      newData = [func, bitmask, thisArg, partials, holders, partialsRight, holdersRight, argPos, ary, arity];
+    newData = [func, bitmask, thisArg, partials, holders, partialsRight, holdersRight, argPos, ary, arity];
 
   if (data) {
     mergeData(newData, data);
@@ -17098,9 +17098,9 @@ module.exports = createWrapper;
  */
 function equalArrays(array, other, equalFunc, customizer, isLoose, stackA, stackB) {
   var index = -1,
-      arrLength = array.length,
-      othLength = other.length,
-      result = true;
+    arrLength = array.length,
+    othLength = other.length,
+    result = true;
 
   if (arrLength != othLength && !(isLoose && othLength > arrLength)) {
     return false;
@@ -17108,28 +17108,28 @@ function equalArrays(array, other, equalFunc, customizer, isLoose, stackA, stack
   // Deep compare the contents, ignoring non-numeric properties.
   while (result && ++index < arrLength) {
     var arrValue = array[index],
-        othValue = other[index];
+      othValue = other[index];
 
     result = undefined;
     if (customizer) {
-      result = isLoose
-        ? customizer(othValue, arrValue, index)
-        : customizer(arrValue, othValue, index);
+    result = isLoose
+      ? customizer(othValue, arrValue, index)
+      : customizer(arrValue, othValue, index);
     }
     if (typeof result == 'undefined') {
-      // Recursively compare arrays (susceptible to call stack limits).
-      if (isLoose) {
-        var othIndex = othLength;
-        while (othIndex--) {
-          othValue = other[othIndex];
-          result = (arrValue && arrValue === othValue) || equalFunc(arrValue, othValue, customizer, isLoose, stackA, stackB);
-          if (result) {
-            break;
-          }
-        }
-      } else {
+    // Recursively compare arrays (susceptible to call stack limits).
+    if (isLoose) {
+      var othIndex = othLength;
+      while (othIndex--) {
+        othValue = other[othIndex];
         result = (arrValue && arrValue === othValue) || equalFunc(arrValue, othValue, customizer, isLoose, stackA, stackB);
+        if (result) {
+          break;
+        }
       }
+    } else {
+      result = (arrValue && arrValue === othValue) || equalFunc(arrValue, othValue, customizer, isLoose, stackA, stackB);
+    }
     }
   }
   return !!result;
@@ -17163,25 +17163,25 @@ function equalByTag(object, other, tag) {
   switch (tag) {
     case boolTag:
     case dateTag:
-      // Coerce dates and booleans to numbers, dates to milliseconds and booleans
-      // to `1` or `0` treating invalid dates coerced to `NaN` as not equal.
-      return +object == +other;
+    // Coerce dates and booleans to numbers, dates to milliseconds and booleans
+    // to `1` or `0` treating invalid dates coerced to `NaN` as not equal.
+    return +object == +other;
 
     case errorTag:
-      return object.name == other.name && object.message == other.message;
+    return object.name == other.name && object.message == other.message;
 
     case numberTag:
-      // Treat `NaN` vs. `NaN` as equal.
-      return (object != +object)
-        ? other != +other
-        // But, treat `-0` vs. `+0` as not equal.
-        : (object == 0 ? ((1 / object) == (1 / other)) : object == +other);
+    // Treat `NaN` vs. `NaN` as equal.
+    return (object != +object)
+      ? other != +other
+      // But, treat `-0` vs. `+0` as not equal.
+      : (object == 0 ? ((1 / object) == (1 / other)) : object == +other);
 
     case regexpTag:
     case stringTag:
-      // Coerce regexes to strings and treat strings primitives and string
-      // objects as equal. See https://es5.github.io/#x15.10.6.4 for more details.
-      return object == (other + '');
+    // Coerce regexes to strings and treat strings primitives and string
+    // objects as equal. See https://es5.github.io/#x15.10.6.4 for more details.
+    return object == (other + '');
   }
   return false;
 }
@@ -17213,50 +17213,50 @@ var hasOwnProperty = objectProto.hasOwnProperty;
  */
 function equalObjects(object, other, equalFunc, customizer, isLoose, stackA, stackB) {
   var objProps = keys(object),
-      objLength = objProps.length,
-      othProps = keys(other),
-      othLength = othProps.length;
+    objLength = objProps.length,
+    othProps = keys(other),
+    othLength = othProps.length;
 
   if (objLength != othLength && !isLoose) {
     return false;
   }
   var skipCtor = isLoose,
-      index = -1;
+    index = -1;
 
   while (++index < objLength) {
     var key = objProps[index],
-        result = isLoose ? key in other : hasOwnProperty.call(other, key);
+      result = isLoose ? key in other : hasOwnProperty.call(other, key);
 
     if (result) {
-      var objValue = object[key],
-          othValue = other[key];
+    var objValue = object[key],
+        othValue = other[key];
 
-      result = undefined;
-      if (customizer) {
-        result = isLoose
-          ? customizer(othValue, objValue, key)
-          : customizer(objValue, othValue, key);
-      }
-      if (typeof result == 'undefined') {
-        // Recursively compare objects (susceptible to call stack limits).
-        result = (objValue && objValue === othValue) || equalFunc(objValue, othValue, customizer, isLoose, stackA, stackB);
-      }
+    result = undefined;
+    if (customizer) {
+      result = isLoose
+        ? customizer(othValue, objValue, key)
+        : customizer(objValue, othValue, key);
+    }
+    if (typeof result == 'undefined') {
+      // Recursively compare objects (susceptible to call stack limits).
+      result = (objValue && objValue === othValue) || equalFunc(objValue, othValue, customizer, isLoose, stackA, stackB);
+    }
     }
     if (!result) {
-      return false;
+    return false;
     }
     skipCtor || (skipCtor = key == 'constructor');
   }
   if (!skipCtor) {
     var objCtor = object.constructor,
-        othCtor = other.constructor;
+      othCtor = other.constructor;
 
     // Non `Object` object instances with different constructors are not equal.
     if (objCtor != othCtor &&
-        ('constructor' in object && 'constructor' in other) &&
-        !(typeof objCtor == 'function' && objCtor instanceof objCtor &&
-          typeof othCtor == 'function' && othCtor instanceof othCtor)) {
-      return false;
+      ('constructor' in object && 'constructor' in other) &&
+      !(typeof objCtor == 'function' && objCtor instanceof objCtor &&
+        typeof othCtor == 'function' && othCtor instanceof othCtor)) {
+    return false;
     }
   }
   return true;
@@ -17303,16 +17303,16 @@ var getFuncName = (function() {
   }
   return function(func) {
     var result = func.name,
-        array = realNames[result],
-        length = array ? array.length : 0;
+      array = realNames[result],
+      length = array ? array.length : 0;
 
     while (length--) {
-      var data = array[length],
-          otherFunc = data.func;
+    var data = array[length],
+        otherFunc = data.func;
 
-      if (otherFunc == null || otherFunc == func) {
-        return data.name;
-      }
+    if (otherFunc == null || otherFunc == func) {
+      return data.name;
+    }
     }
     return result;
   };
@@ -17332,12 +17332,12 @@ module.exports = getFuncName;
  */
 function indexOfNaN(array, fromIndex, fromRight) {
   var length = array.length,
-      index = fromIndex + (fromRight ? 0 : -1);
+    index = fromIndex + (fromRight ? 0 : -1);
 
   while ((fromRight ? index-- : ++index < length)) {
     var other = array[index];
     if (other !== other) {
-      return index;
+    return index;
     }
   }
   return -1;
@@ -17361,7 +17361,7 @@ var hasOwnProperty = objectProto.hasOwnProperty;
  */
 function initCloneArray(array) {
   var length = array.length,
-      result = new array.constructor(length);
+    result = new array.constructor(length);
 
   // Add array properties assigned by `RegExp#exec`.
   if (length && typeof array[0] == 'string' && hasOwnProperty.call(array, 'index')) {
@@ -17427,29 +17427,29 @@ function initCloneByTag(object, tag, isDeep) {
   var Ctor = object.constructor;
   switch (tag) {
     case arrayBufferTag:
-      return bufferClone(object);
+    return bufferClone(object);
 
     case boolTag:
     case dateTag:
-      return new Ctor(+object);
+    return new Ctor(+object);
 
     case float32Tag: case float64Tag:
     case int8Tag: case int16Tag: case int32Tag:
     case uint8Tag: case uint8ClampedTag: case uint16Tag: case uint32Tag:
-      // Safari 5 mobile incorrectly has `Object` as the constructor of typed arrays.
-      if (Ctor instanceof Ctor) {
-        Ctor = ctorByTag[tag];
-      }
-      var buffer = object.buffer;
-      return new Ctor(isDeep ? bufferClone(buffer) : buffer, object.byteOffset, object.length);
+    // Safari 5 mobile incorrectly has `Object` as the constructor of typed arrays.
+    if (Ctor instanceof Ctor) {
+      Ctor = ctorByTag[tag];
+    }
+    var buffer = object.buffer;
+    return new Ctor(isDeep ? bufferClone(buffer) : buffer, object.byteOffset, object.length);
 
     case numberTag:
     case stringTag:
-      return new Ctor(object);
+    return new Ctor(object);
 
     case regexpTag:
-      var result = new Ctor(object.source, reFlags.exec(object));
-      result.lastIndex = object.lastIndex;
+    var result = new Ctor(object.source, reFlags.exec(object));
+    result.lastIndex = object.lastIndex;
   }
   return result;
 }
@@ -17630,9 +17630,9 @@ var nativeMin = Math.min;
  */
 function mergeData(data, source) {
   var bitmask = data[1],
-      srcBitmask = source[1],
-      newBitmask = bitmask | srcBitmask,
-      isCommon = newBitmask < ARY_FLAG;
+    srcBitmask = source[1],
+    newBitmask = bitmask | srcBitmask,
+    isCommon = newBitmask < ARY_FLAG;
 
   var isCombo =
     (srcBitmask == ARY_FLAG && bitmask == CURRY_FLAG) ||
@@ -17724,8 +17724,8 @@ var nativeMin = Math.min;
  */
 function reorder(array, indexes) {
   var arrLength = array.length,
-      length = nativeMin(indexes.length, arrLength),
-      oldArray = arrayCopy(array);
+    length = nativeMin(indexes.length, arrLength),
+    oldArray = arrayCopy(array);
 
   while (length--) {
     var index = indexes[length];
@@ -17751,14 +17751,14 @@ var PLACEHOLDER = '__lodash_placeholder__';
  */
 function replaceHolders(array, placeholder) {
   var index = -1,
-      length = array.length,
-      resIndex = -1,
-      result = [];
+    length = array.length,
+    resIndex = -1,
+    result = [];
 
   while (++index < length) {
     if (array[index] === placeholder) {
-      array[index] = PLACEHOLDER;
-      result[++resIndex] = index;
+    array[index] = PLACEHOLDER;
+    result[++resIndex] = index;
     }
   }
   return result;
@@ -17789,19 +17789,19 @@ var HOT_COUNT = 150,
  */
 var setData = (function() {
   var count = 0,
-      lastCalled = 0;
+    lastCalled = 0;
 
   return function(key, value) {
     var stamp = now(),
-        remaining = HOT_SPAN - (stamp - lastCalled);
+      remaining = HOT_SPAN - (stamp - lastCalled);
 
     lastCalled = stamp;
     if (remaining > 0) {
-      if (++count >= HOT_COUNT) {
-        return key;
-      }
+    if (++count >= HOT_COUNT) {
+      return key;
+    }
     } else {
-      count = 0;
+    count = 0;
     }
     return baseSetData(key, value);
   };
@@ -17845,9 +17845,9 @@ function shimIsPlainObject(value) {
 
   // Exit early for non `Object` objects.
   if (!(isObjectLike(value) && objToString.call(value) == objectTag && !isHostObject(value)) ||
-      (!hasOwnProperty.call(value, 'constructor') &&
-        (Ctor = value.constructor, typeof Ctor == 'function' && !(Ctor instanceof Ctor))) ||
-      (!support.argsTag && isArguments(value))) {
+    (!hasOwnProperty.call(value, 'constructor') &&
+      (Ctor = value.constructor, typeof Ctor == 'function' && !(Ctor instanceof Ctor))) ||
+    (!support.argsTag && isArguments(value))) {
     return false;
   }
   // IE < 9 iterates inherited properties before own properties. If the first
@@ -17856,8 +17856,8 @@ function shimIsPlainObject(value) {
   var result;
   if (support.ownLast) {
     baseForIn(value, function(subValue, key, object) {
-      result = hasOwnProperty.call(object, key);
-      return false;
+    result = hasOwnProperty.call(object, key);
+    return false;
     });
     return result !== false;
   }
@@ -17897,20 +17897,20 @@ var hasOwnProperty = objectProto.hasOwnProperty;
  */
 function shimKeys(object) {
   var props = keysIn(object),
-      propsLength = props.length,
-      length = propsLength && object.length;
+    propsLength = props.length,
+    length = propsLength && object.length;
 
   var allowIndexes = length && isLength(length) &&
     (isArray(object) || (support.nonEnumStrings && isString(object)) ||
-      (support.nonEnumArgs && isArguments(object)));
+    (support.nonEnumArgs && isArguments(object)));
 
   var index = -1,
-      result = [];
+    result = [];
 
   while (++index < propsLength) {
     var key = props[index];
     if ((allowIndexes && isIndex(key, length)) || hasOwnProperty.call(object, key)) {
-      result.push(key);
+    result.push(key);
     }
   }
   return result;
@@ -17933,11 +17933,11 @@ var isObject = require('../lang/isObject'),
 function toObject(value) {
   if (support.unindexedChars && isString(value)) {
     var index = -1,
-        length = value.length,
-        result = Object(value);
+      length = value.length,
+      result = Object(value);
 
     while (++index < length) {
-      result[index] = value.charAt(index);
+    result[index] = value.charAt(index);
     }
     return result;
   }
@@ -18070,7 +18070,7 @@ if (!support.argsTag) {
   isArguments = function(value) {
     var length = isObjectLike(value) ? value.length : undefined;
     return isLength(length) && hasOwnProperty.call(value, 'callee') &&
-      !propertyIsEnumerable.call(value, 'callee');
+    !propertyIsEnumerable.call(value, 'callee');
   };
 }
 
@@ -18308,7 +18308,7 @@ var isPlainObject = !getPrototypeOf ? shimIsPlainObject : function(value) {
     return false;
   }
   var valueOf = value.valueOf,
-      objProto = isNative(valueOf) && (objProto = getPrototypeOf(valueOf)) && getPrototypeOf(objProto);
+    objProto = isNative(valueOf) && (objProto = getPrototypeOf(valueOf)) && getPrototypeOf(objProto);
 
   return objProto
     ? (value == objProto || getPrototypeOf(value) == objProto)
@@ -18493,10 +18493,10 @@ var nativeKeys = isNative(nativeKeys = Object.keys) && nativeKeys;
 var keys = !nativeKeys ? shimKeys : function(object) {
   if (object) {
     var Ctor = object.constructor,
-        length = object.length;
+      length = object.length;
   }
   if ((typeof Ctor == 'function' && Ctor.prototype === object) ||
-      (typeof object == 'function' ? support.enumPrototypes : (length && isLength(length)))) {
+    (typeof object == 'function' ? support.enumPrototypes : (length && isLength(length)))) {
     return shimKeys(object);
   }
   return isObject(object) ? nativeKeys(object) : [];
@@ -18556,8 +18556,8 @@ nonEnumProps[objectTag] = { 'constructor': true };
 arrayEach(shadowProps, function(key) {
   for (var tag in nonEnumProps) {
     if (hasOwnProperty.call(nonEnumProps, tag)) {
-      var props = nonEnumProps[tag];
-      props[key] = hasOwnProperty.call(props, key);
+    var props = nonEnumProps[tag];
+    props[key] = hasOwnProperty.call(props, key);
     }
   }
 });
@@ -18595,16 +18595,16 @@ function keysIn(object) {
 
   length = (length && isLength(length) &&
     (isArray(object) || (support.nonEnumStrings && isString(object)) ||
-      (support.nonEnumArgs && isArguments(object))) && length) || 0;
+    (support.nonEnumArgs && isArguments(object))) && length) || 0;
 
   var Ctor = object.constructor,
-      index = -1,
-      proto = (isFunction(Ctor) && Ctor.prototype) || objectProto,
-      isProto = proto === object,
-      result = Array(length),
-      skipIndexes = length > 0,
-      skipErrorProps = support.enumErrorProps && (object === errorProto || object instanceof Error),
-      skipProto = support.enumPrototypes && isFunction(object);
+    index = -1,
+    proto = (isFunction(Ctor) && Ctor.prototype) || objectProto,
+    isProto = proto === object,
+    result = Array(length),
+    skipIndexes = length > 0,
+    skipErrorProps = support.enumErrorProps && (object === errorProto || object instanceof Error),
+    skipProto = support.enumPrototypes && isFunction(object);
 
   while (++index < length) {
     result[index] = (index + '');
@@ -18615,27 +18615,27 @@ function keysIn(object) {
   // prototype defaults to non-enumerable.
   for (var key in object) {
     if (!(skipProto && key == 'prototype') &&
-        !(skipErrorProps && (key == 'message' || key == 'name')) &&
-        !(skipIndexes && isIndex(key, length)) &&
-        !(key == 'constructor' && (isProto || !hasOwnProperty.call(object, key)))) {
-      result.push(key);
+      !(skipErrorProps && (key == 'message' || key == 'name')) &&
+      !(skipIndexes && isIndex(key, length)) &&
+      !(key == 'constructor' && (isProto || !hasOwnProperty.call(object, key)))) {
+    result.push(key);
     }
   }
   if (support.nonEnumShadows && object !== objectProto) {
     var tag = object === stringProto ? stringTag : (object === errorProto ? errorTag : objToString.call(object)),
-        nonEnums = nonEnumProps[tag] || nonEnumProps[objectTag];
+      nonEnums = nonEnumProps[tag] || nonEnumProps[objectTag];
 
     if (tag == objectTag) {
-      proto = objectProto;
+    proto = objectProto;
     }
     length = shadowProps.length;
     while (length--) {
-      key = shadowProps[length];
-      var nonEnum = nonEnums[key];
-      if (!(isProto && nonEnum) &&
-          (nonEnum ? hasOwnProperty.call(object, key) : object[key] !== proto[key])) {
-        result.push(key);
-      }
+    key = shadowProps[length];
+    var nonEnum = nonEnums[key];
+    if (!(isProto && nonEnum) &&
+        (nonEnum ? hasOwnProperty.call(object, key) : object[key] !== proto[key])) {
+      result.push(key);
+    }
     }
   }
   return result;
@@ -18712,8 +18712,8 @@ var support = {};
 
 (function(x) {
   var Ctor = function() { this.x = 1; },
-      object = { '0': 1, 'length': 1 },
-      props = [];
+    object = { '0': 1, 'length': 1 },
+    props = [];
 
   Ctor.prototype = { 'valueOf': 1, 'y': 1 };
   for (var key in new Ctor) { props.push(key); }
@@ -18974,9 +18974,9 @@ function isHost(obj) {
     case '[object File]':
     case '[object Blob]':
     case '[object FormData]':
-      return true;
+    return true;
     default:
-      return false;
+    return false;
   }
 }
 
@@ -19034,8 +19034,8 @@ function serialize(obj) {
   var pairs = [];
   for (var key in obj) {
     if (null != obj[key]) {
-      pairs.push(encodeURIComponent(key)
-        + '=' + encodeURIComponent(obj[key]));
+    pairs.push(encodeURIComponent(key)
+      + '=' + encodeURIComponent(obj[key]));
     }
   }
   return pairs.join('&');
@@ -19173,8 +19173,8 @@ function type(str){
 function params(str){
   return reduce(str.split(/ *; */), function(obj, str){
     var parts = str.split(/ *= */)
-      , key = parts.shift()
-      , val = parts.shift();
+    , key = parts.shift()
+    , val = parts.shift();
 
     if (key && val) obj[key] = val;
     return obj;
@@ -19393,11 +19393,11 @@ function Request(method, url) {
     var res = null;
 
     try {
-      res = new Response(self); 
+    res = new Response(self); 
     } catch(e) {
-      err = new Error('Parser is unable to parse the response');
-      err.parse = true;
-      err.original = e;
+    err = new Error('Parser is unable to parse the response');
+    err.parse = true;
+    err.original = e;
     }
 
     self.callback(err, res);
@@ -19484,7 +19484,7 @@ Request.prototype.abort = function(){
 Request.prototype.set = function(field, val){
   if (isObject(field)) {
     for (var key in field) {
-      this.set(key, field[key]);
+    this.set(key, field[key]);
     }
     return this;
   }
@@ -19715,17 +19715,17 @@ Request.prototype.send = function(data){
   // merge
   if (obj && isObject(this._data)) {
     for (var key in data) {
-      this._data[key] = data[key];
+    this._data[key] = data[key];
     }
   } else if ('string' == typeof data) {
     if (!type) this.type('form');
     type = this.getHeader('Content-Type');
     if ('application/x-www-form-urlencoded' == type) {
-      this._data = this._data
-        ? this._data + '&' + data
-        : data;
+    this._data = this._data
+      ? this._data + '&' + data
+      : data;
     } else {
-      this._data = (this._data || '') + data;
+    this._data = (this._data || '') + data;
     }
   } else {
     this._data = data;
@@ -19817,8 +19817,8 @@ Request.prototype.end = function(fn){
   xhr.onreadystatechange = function(){
     if (4 != xhr.readyState) return;
     if (0 == xhr.status) {
-      if (self.aborted) return self.timeoutError();
-      return self.crossDomainError();
+    if (self.aborted) return self.timeoutError();
+    return self.crossDomainError();
     }
     self.emit('end');
   };
@@ -19826,15 +19826,15 @@ Request.prototype.end = function(fn){
   // progress
   if (xhr.upload) {
     xhr.upload.onprogress = function(e){
-      e.percent = e.loaded / e.total * 100;
-      self.emit('progress', e);
+    e.percent = e.loaded / e.total * 100;
+    self.emit('progress', e);
     };
   }
 
   // timeout
   if (timeout && !this._timer) {
     this._timer = setTimeout(function(){
-      self.abort();
+    self.abort();
     }, timeout);
   }
 
@@ -19842,8 +19842,8 @@ Request.prototype.end = function(fn){
   if (query) {
     query = request.serializeObject(query);
     this.url += ~this.url.indexOf('?')
-      ? '&' + query
-      : '?' + query;
+    ? '&' + query
+    : '?' + query;
   }
 
   // initiate request
@@ -20128,8 +20128,8 @@ Emitter.prototype.removeEventListener = function(event, fn){
   for (var i = 0; i < callbacks.length; i++) {
     cb = callbacks[i];
     if (cb === fn || cb.fn === fn) {
-      callbacks.splice(i, 1);
-      break;
+    callbacks.splice(i, 1);
+    break;
     }
   }
   return this;
@@ -20151,7 +20151,7 @@ Emitter.prototype.emit = function(event){
   if (callbacks) {
     callbacks = callbacks.slice(0);
     for (var i = 0, len = callbacks.length; i < len; ++i) {
-      callbacks[i].apply(this, args);
+    callbacks[i].apply(this, args);
     }
   }
 
@@ -20230,29 +20230,29 @@ window.SwaggerUi = Backbone.Router.extend({
 
     // Allow dom_id to be overridden
     if (options.dom_id) {
-      this.dom_id = options.dom_id;
-      delete options.dom_id;
+    this.dom_id = options.dom_id;
+    delete options.dom_id;
     }
 
     if (!options.supportedSubmitMethods){
-      options.supportedSubmitMethods = [
-        'get',
-        'put',
-        'post',
-        'delete',
-        'head',
-        'options',
-        'patch'
-      ];
+    options.supportedSubmitMethods = [
+      'get',
+      'put',
+      'post',
+      'delete',
+      'head',
+      'options',
+      'patch'
+    ];
     }
 
     if (typeof options.oauth2RedirectUrl === 'string') {
-      window.oAuthRedirectUrl = options.redirectUrl;
+    window.oAuthRedirectUrl = options.redirectUrl;
     }
 
     // Create an empty div which contains the dom_id
     if (! $('#' + this.dom_id).length){
-      $('body').append('<div id="' + this.dom_id + '"></div>') ;
+    $('body').append('<div id="' + this.dom_id + '"></div>') ;
     }
 
     this.options = options;
@@ -20271,7 +20271,7 @@ window.SwaggerUi = Backbone.Router.extend({
 
     // Event handler for when the baseUrl/apiKey is entered by user
     this.headerView.on('update-swagger-ui', function(data) {
-      return that.updateSwaggerUi(data);
+    return that.updateSwaggerUi(data);
     });
   },
 
@@ -20295,11 +20295,11 @@ window.SwaggerUi = Backbone.Router.extend({
   load: function(){
     // Initialize the API object
     if (this.mainView) {
-      this.mainView.clear();
+    this.mainView.clear();
     }
     var url = this.options.url;
     if (url && url.indexOf('http') !== 0) {
-      url = this.buildUrl(window.location.href.toString(), url);
+    url = this.buildUrl(window.location.href.toString(), url);
     }
 
     this.options.url = url;
@@ -20328,24 +20328,24 @@ window.SwaggerUi = Backbone.Router.extend({
   render: function(){
     this.showMessage('Finished Loading Resource Information. Rendering Swagger UI...');
     this.mainView = new SwaggerUi.Views.MainView({
-      model: this.api,
-      el: $('#' + this.dom_id),
-      swaggerOptions: this.options,
-      router: this
+    model: this.api,
+    el: $('#' + this.dom_id),
+    swaggerOptions: this.options,
+    router: this
     }).render();
     this.showMessage();
     switch (this.options.docExpansion) {
-      case 'full':
-        this.expandAll(); break;
-      case 'list':
-        this.listAll(); break;
-      default:
-        break;
+    case 'full':
+      this.expandAll(); break;
+    case 'list':
+      this.listAll(); break;
+    default:
+      break;
     }
     this.renderGFM();
 
     if (this.options.onComplete){
-      this.options.onComplete(this.api, this);
+    this.options.onComplete(this.api, this);
     }
 
     setTimeout(Docs.shebang.bind(this), 100);
@@ -20353,34 +20353,34 @@ window.SwaggerUi = Backbone.Router.extend({
 
   buildUrl: function(base, url){
     if (url.indexOf('/') === 0) {
-      var parts = base.split('/');
-      base = parts[0] + '//' + parts[2];
-      return base + url;
+    var parts = base.split('/');
+    base = parts[0] + '//' + parts[2];
+    return base + url;
     } else {
-      var endOfPath = base.length;
+    var endOfPath = base.length;
 
-      if (base.indexOf('?') > -1){
-        endOfPath = Math.min(endOfPath, base.indexOf('?'));
-      }
+    if (base.indexOf('?') > -1){
+      endOfPath = Math.min(endOfPath, base.indexOf('?'));
+    }
 
-      if (base.indexOf('#') > -1){
-        endOfPath = Math.min(endOfPath, base.indexOf('#'));
-      }
+    if (base.indexOf('#') > -1){
+      endOfPath = Math.min(endOfPath, base.indexOf('#'));
+    }
 
-      base = base.substring(0, endOfPath);
+    base = base.substring(0, endOfPath);
 
-      if (base.indexOf('/', base.length - 1 ) !== -1){
-        return base + url;
-      }
+    if (base.indexOf('/', base.length - 1 ) !== -1){
+      return base + url;
+    }
 
-      return base + '/' + url;
+    return base + '/' + url;
     }
   },
 
   // Shows message on topbar of the ui
   showMessage: function(data){
     if (data === undefined) {
-      data = '';
+    data = '';
     }
     $('#message-bar').removeClass('message-fail');
     $('#message-bar').addClass('message-success');
@@ -20390,7 +20390,7 @@ window.SwaggerUi = Backbone.Router.extend({
   // shows message in red
   onLoadFailure: function(data){
     if (data === undefined) {
-      data = '';
+    data = '';
     }
     $('#message-bar').removeClass('message-success');
     $('#message-bar').addClass('message-fail');
@@ -20398,7 +20398,7 @@ window.SwaggerUi = Backbone.Router.extend({
     var val = $('#message-bar').html(data);
 
     if (this.options.onFailure) {
-      this.options.onFailure(data);
+    this.options.onFailure(data);
     }
 
     return val;
@@ -20407,7 +20407,7 @@ window.SwaggerUi = Backbone.Router.extend({
   // Renders GFM for elements with 'markdown' class
   renderGFM: function(){
     $('.markdown').each(function(){
-      $(this).html(marked($(this).html()));
+    $(this).html(marked($(this).html()));
     });
   }
 
@@ -20419,15 +20419,15 @@ window.SwaggerUi.Views = {};
 (function(){
   window.authorizations = {
     add: function() {
-      warn('Using window.authorizations is deprecated. Please use SwaggerUi.api.clientAuthorizations.add().');
+    warn('Using window.authorizations is deprecated. Please use SwaggerUi.api.clientAuthorizations.add().');
 
-      if (typeof window.swaggerUi === 'undefined') {
-        throw new TypeError('window.swaggerUi is not defined');
-      }
+    if (typeof window.swaggerUi === 'undefined') {
+      throw new TypeError('window.swaggerUi is not defined');
+    }
 
-      if (window.swaggerUi instanceof SwaggerUi) {
-        window.swaggerUi.api.clientAuthorizations.add.apply(window.swaggerUi.api.clientAuthorizations, arguments);
-      }
+    if (window.swaggerUi instanceof SwaggerUi) {
+      window.swaggerUi.api.clientAuthorizations.add.apply(window.swaggerUi.api.clientAuthorizations, arguments);
+    }
     }
   };
 
@@ -20443,7 +20443,7 @@ window.SwaggerUi.Views = {};
 
   function warn(message) {
     if ('console' in window && typeof window.console.warn === 'function') {
-      console.warn(message);
+    console.warn(message);
     }
   }
 })();
@@ -20452,18 +20452,18 @@ window.SwaggerUi.Views = {};
 // UMD
 (function (root, factory) {
     if (typeof define === 'function' && define.amd) {
-        // AMD. Register as an anonymous module.
-        define(['b'], function (b) {
-            return (root.SwaggerUi = factory(b));
-        });
+      // AMD. Register as an anonymous module.
+      define(['b'], function (b) {
+          return (root.SwaggerUi = factory(b));
+      });
     } else if (typeof exports === 'object') {
-        // Node. Does not work with strict CommonJS, but
-        // only CommonJS-like enviroments that support module.exports,
-        // like Node.
-        module.exports = factory(require('b'));
+      // Node. Does not work with strict CommonJS, but
+      // only CommonJS-like enviroments that support module.exports,
+      // like Node.
+      module.exports = factory(require('b'));
     } else {
-        // Browser globals
-        root.SwaggerUi = factory(root.b);
+      // Browser globals
+      root.SwaggerUi = factory(root.b);
     }
 }(this, function () {
     return SwaggerUi;
@@ -20492,9 +20492,9 @@ SwaggerUi.Views.ApiKeyButton = Backbone.View.extend({ // TODO: append this to gl
 
   applyApiKey: function(){
     var keyAuth = new SwaggerClient.ApiKeyAuthorization(
-      this.model.name,
-      $('#input_apiKey_entry').val(),
-      this.model.in
+    this.model.name,
+    $('#input_apiKey_entry').val(),
+    this.model.in
     );
     this.router.api.clientAuthorizations.add(this.model.name, keyAuth);
     this.router.load();
@@ -20504,16 +20504,16 @@ SwaggerUi.Views.ApiKeyButton = Backbone.View.extend({ // TODO: append this to gl
   toggleApiKeyContainer: function(){
     if ($('#apikey_container').length) {
 
-      var elem = $('#apikey_container').first();
+    var elem = $('#apikey_container').first();
 
-      if (elem.is(':visible')){
-        elem.hide();
-      } else {
+    if (elem.is(':visible')){
+      elem.hide();
+    } else {
 
-        // hide others
-        $('.auth_container').hide();
-        elem.show();
-      }
+      // hide others
+      $('.auth_container').hide();
+      elem.show();
+    }
     }
   },
 
@@ -20555,14 +20555,14 @@ SwaggerUi.Views.BasicAuthButton = Backbone.View.extend({
 
   togglePasswordContainer: function(){
     if ($('#basic_auth_container').length) {
-      var elem = $('#basic_auth_container').show();
-      if (elem.is(':visible')){
-        elem.slideUp();
-      } else {
-        // hide others
-        $('.auth_container').hide();
-        elem.show();
-      }
+    var elem = $('#basic_auth_container').show();
+    if (elem.is(':visible')){
+      elem.slideUp();
+    } else {
+      // hide others
+      $('.auth_container').hide();
+      elem.show();
+    }
     }
   },
 
@@ -20599,43 +20599,43 @@ SwaggerUi.Views.HeaderView = Backbone.View.extend({
 
   showPetStore: function(){
     this.trigger('update-swagger-ui', {
-      url:'http://petstore.swagger.io/v2/swagger.json'
+    url:'http://petstore.swagger.io/v2/swagger.json'
     });
   },
 
   showWordnikDev: function(){
     this.trigger('update-swagger-ui', {
-      url: 'http://api.wordnik.com/v4/resources.json'
+    url: 'http://api.wordnik.com/v4/resources.json'
     });
   },
 
   showCustomOnKeyup: function(e){
     if (e.keyCode === 13) {
-      this.showCustom();
+    this.showCustom();
     }
   },
 
   showCustom: function(e){
     if (e) {
-      e.preventDefault();
+    e.preventDefault();
     }
 
     this.trigger('update-swagger-ui', {
-      url: $('#input_baseUrl').val(),
-      apiKey: $('#input_apiKey').val()
+    url: $('#input_baseUrl').val(),
+    apiKey: $('#input_apiKey').val()
     });
   },
 
   update: function(url, apiKey, trigger){
     if (trigger === undefined) {
-      trigger = false;
+    trigger = false;
     }
 
     $('#input_baseUrl').val(url);
 
     //$('#input_apiKey').val(apiKey);
     if (trigger) {
-      this.trigger('update-swagger-ui', {url:url});
+    this.trigger('update-swagger-ui', {url:url});
     }
   }
 });
@@ -20658,79 +20658,79 @@ SwaggerUi.Views.MainView = Backbone.View.extend({
 
     // Sort APIs
     if (opts.swaggerOptions.apisSorter) {
-      sorterOption = opts.swaggerOptions.apisSorter;
-      if (_.isFunction(sorterOption)) {
-        sorterFn = sorterOption;
-      } else {
-        sorterFn = this.apisSorter[sorterOption];
-      }
-      if (_.isFunction(sorterFn)) {
-        this.model.apisArray.sort(sorterFn);
-      }
+    sorterOption = opts.swaggerOptions.apisSorter;
+    if (_.isFunction(sorterOption)) {
+      sorterFn = sorterOption;
+    } else {
+      sorterFn = this.apisSorter[sorterOption];
+    }
+    if (_.isFunction(sorterFn)) {
+      this.model.apisArray.sort(sorterFn);
+    }
     }
     // Sort operations of each API
     if (opts.swaggerOptions.operationsSorter) {
-      sorterOption = opts.swaggerOptions.operationsSorter;
-      if (_.isFunction(sorterOption)) {
-        sorterFn = sorterOption;
-      } else {
-        sorterFn = this.operationsSorters[sorterOption];
+    sorterOption = opts.swaggerOptions.operationsSorter;
+    if (_.isFunction(sorterOption)) {
+      sorterFn = sorterOption;
+    } else {
+      sorterFn = this.operationsSorters[sorterOption];
+    }
+    if (_.isFunction(sorterFn)) {
+      for (key in this.model.apisArray) {
+        this.model.apisArray[key].operationsArray.sort(sorterFn);
       }
-      if (_.isFunction(sorterFn)) {
-        for (key in this.model.apisArray) {
-          this.model.apisArray[key].operationsArray.sort(sorterFn);
-        }
-      }
+    }
     }
 
     // set up the UI for input
     this.model.auths = [];
 
     for (key in this.model.securityDefinitions) {
-      value = this.model.securityDefinitions[key];
+    value = this.model.securityDefinitions[key];
 
-      this.model.auths.push({
-        name: key,
-        type: value.type,
-        value: value
-      });
+    this.model.auths.push({
+      name: key,
+      type: value.type,
+      value: value
+    });
     }
 
     if (this.model.swaggerVersion === '2.0') {
-      if ('validatorUrl' in opts.swaggerOptions) {
+    if ('validatorUrl' in opts.swaggerOptions) {
 
-        // Validator URL specified explicitly
-        this.model.validatorUrl = opts.swaggerOptions.validatorUrl;
+      // Validator URL specified explicitly
+      this.model.validatorUrl = opts.swaggerOptions.validatorUrl;
 
-      } else if (this.model.url.indexOf('localhost') > 0) {
+    } else if (this.model.url.indexOf('localhost') > 0) {
 
-        // Localhost override
-        this.model.validatorUrl = null;
+      // Localhost override
+      this.model.validatorUrl = null;
 
-      } else {
+    } else {
 
-        // Default validator
-        this.model.validatorUrl = window.location.protocol + '//online.swagger.io/validator';
-      }
+      // Default validator
+      this.model.validatorUrl = window.location.protocol + '//online.swagger.io/validator';
+    }
     }
   },
 
   render: function(){
     if (this.model.securityDefinitions) {
-      for (var name in this.model.securityDefinitions) {
-        var auth = this.model.securityDefinitions[name];
-        var button;
+    for (var name in this.model.securityDefinitions) {
+      var auth = this.model.securityDefinitions[name];
+      var button;
 
-        if (auth.type === 'apiKey' && $('#apikey_button').length === 0) {
-          button = new SwaggerUi.Views.ApiKeyButton({model: auth, router:  this.router}).render().el;
-          $('.auth_main_container').append(button);
-        }
-
-        if (auth.type === 'basicAuth' && $('#basic_auth_button').length === 0) {
-          button = new SwaggerUi.Views.BasicAuthButton({model: auth, router: this.router}).render().el;
-          $('.auth_main_container').append(button);
-        }
+      if (auth.type === 'apiKey' && $('#apikey_button').length === 0) {
+        button = new SwaggerUi.Views.ApiKeyButton({model: auth, router:  this.router}).render().el;
+        $('.auth_main_container').append(button);
       }
+
+      if (auth.type === 'basicAuth' && $('#basic_auth_button').length === 0) {
+        button = new SwaggerUi.Views.BasicAuthButton({model: auth, router: this.router}).render().el;
+        $('.auth_main_container').append(button);
+      }
+    }
     }
 
     // Render the outer container for resources
@@ -20741,21 +20741,21 @@ SwaggerUi.Views.MainView = Backbone.View.extend({
     var resources = {};
     var counter = 0;
     for (var i = 0; i < this.model.apisArray.length; i++) {
-      var resource = this.model.apisArray[i];
-      var id = resource.name;
-      while (typeof resources[id] !== 'undefined') {
-        id = id + '_' + counter;
-        counter += 1;
-      }
-      resource.id = id;
-      resources[id] = resource;
-      this.addResource(resource, this.model.auths);
+    var resource = this.model.apisArray[i];
+    var id = resource.name;
+    while (typeof resources[id] !== 'undefined') {
+      id = id + '_' + counter;
+      counter += 1;
+    }
+    resource.id = id;
+    resources[id] = resource;
+    this.addResource(resource, this.model.auths);
     }
 
     $('.propWrap').hover(function onHover(){
-      $('.optionsWrapper', $(this)).show();
+    $('.optionsWrapper', $(this)).show();
     }, function offhover(){
-      $('.optionsWrapper', $(this)).hide();
+    $('.optionsWrapper', $(this)).hide();
     });
     return this;
   },
@@ -20764,13 +20764,13 @@ SwaggerUi.Views.MainView = Backbone.View.extend({
     // Render a resource and add it to resources li
     resource.id = resource.id.replace(/\s/g, '_');
     var resourceView = new SwaggerUi.Views.ResourceView({
-      model: resource,
-      router: this.router,
-      tagName: 'li',
-      id: 'resource_' + resource.id,
-      className: 'resource',
-      auths: auths,
-      swaggerOptions: this.options.swaggerOptions
+    model: resource,
+    router: this.router,
+    tagName: 'li',
+    id: 'resource_' + resource.id,
+    className: 'resource',
+    auths: auths,
+    swaggerOptions: this.options.swaggerOptions
     });
     $('#resources').append(resourceView.render().el);
   },
@@ -20816,19 +20816,19 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     var hgh = elem.height();
 
     if (x + wd > scMaxX) {
-      x = scMaxX - wd;
+    x = scMaxX - wd;
     }
 
     if (x < scX) {
-      x = scX;
+    x = scX;
     }
 
     if (y + hgh > scMaxY) {
-      y = scMaxY - hgh;
+    y = scMaxY - hgh;
     }
 
     if (y < scY) {
-      y = scY;
+    y = scY;
     }
 
     var pos = {};
@@ -20848,153 +20848,153 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     var a, auth, auths, code, contentTypeModel, isMethodSubmissionSupported, k, key, l, len, len1, len2, len3, len4, m, modelAuths, n, o, p, param, q, ref, ref1, ref2, ref3, ref4, ref5, responseContentTypeView, responseSignatureView, schema, schemaObj, scopeIndex, signatureModel, statusCode, successResponse, type, v, value;
     isMethodSubmissionSupported = jQuery.inArray(this.model.method, this.model.supportedSubmitMethods()) >= 0;
     if (!isMethodSubmissionSupported) {
-      this.model.isReadOnly = true;
+    this.model.isReadOnly = true;
     }
     this.model.description = this.model.description || this.model.notes;
     this.model.oauth = null;
     modelAuths = this.model.authorizations || this.model.security;
     if (modelAuths) {
-      if (Array.isArray(modelAuths)) {
-        for (l = 0, len = modelAuths.length; l < len; l++) {
-          auths = modelAuths[l];
-          for (key in auths) {
-            auth = auths[key];
-            for (a in this.auths) {
-              auth = this.auths[a];
-              if (auth.type === 'oauth2') {
-                this.model.oauth = {};
-                this.model.oauth.scopes = [];
-                ref1 = auth.value.scopes;
-                for (k in ref1) {
-                  v = ref1[k];
-                  scopeIndex = auths[key].indexOf(k);
-                  if (scopeIndex >= 0) {
-                    o = {
-                      scope: k,
-                      description: v
-                    };
-                    this.model.oauth.scopes.push(o);
-                  }
+    if (Array.isArray(modelAuths)) {
+      for (l = 0, len = modelAuths.length; l < len; l++) {
+        auths = modelAuths[l];
+        for (key in auths) {
+          auth = auths[key];
+          for (a in this.auths) {
+            auth = this.auths[a];
+            if (auth.type === 'oauth2') {
+              this.model.oauth = {};
+              this.model.oauth.scopes = [];
+              ref1 = auth.value.scopes;
+              for (k in ref1) {
+                v = ref1[k];
+                scopeIndex = auths[key].indexOf(k);
+                if (scopeIndex >= 0) {
+                  o = {
+                    scope: k,
+                    description: v
+                  };
+                  this.model.oauth.scopes.push(o);
                 }
               }
             }
           }
         }
-      } else {
-        for (k in modelAuths) {
-          v = modelAuths[k];
-          if (k === 'oauth2') {
-            if (this.model.oauth === null) {
-              this.model.oauth = {};
-            }
-            if (this.model.oauth.scopes === void 0) {
-              this.model.oauth.scopes = [];
-            }
-            for (m = 0, len1 = v.length; m < len1; m++) {
-              o = v[m];
-              this.model.oauth.scopes.push(o);
-            }
+      }
+    } else {
+      for (k in modelAuths) {
+        v = modelAuths[k];
+        if (k === 'oauth2') {
+          if (this.model.oauth === null) {
+            this.model.oauth = {};
+          }
+          if (this.model.oauth.scopes === void 0) {
+            this.model.oauth.scopes = [];
+          }
+          for (m = 0, len1 = v.length; m < len1; m++) {
+            o = v[m];
+            this.model.oauth.scopes.push(o);
           }
         }
       }
+    }
     }
     if (typeof this.model.responses !== 'undefined') {
-      this.model.responseMessages = [];
-      ref2 = this.model.responses;
-      for (code in ref2) {
-        value = ref2[code];
-        schema = null;
-        schemaObj = this.model.responses[code].schema;
-        if (schemaObj && schemaObj.$ref) {
-          schema = schemaObj.$ref;
-          if (schema.indexOf('#/definitions/') === 0) {
-            schema = schema.substring('#/definitions/'.length);
-          }
+    this.model.responseMessages = [];
+    ref2 = this.model.responses;
+    for (code in ref2) {
+      value = ref2[code];
+      schema = null;
+      schemaObj = this.model.responses[code].schema;
+      if (schemaObj && schemaObj.$ref) {
+        schema = schemaObj.$ref;
+        if (schema.indexOf('#/definitions/') === 0) {
+          schema = schema.substring('#/definitions/'.length);
         }
-        this.model.responseMessages.push({
-          code: code,
-          message: value.description,
-          responseModel: schema
-        });
       }
+      this.model.responseMessages.push({
+        code: code,
+        message: value.description,
+        responseModel: schema
+      });
+    }
     }
     if (typeof this.model.responseMessages === 'undefined') {
-      this.model.responseMessages = [];
+    this.model.responseMessages = [];
     }
     signatureModel = null;
     if (this.model.successResponse) {
-      successResponse = this.model.successResponse;
-      for (key in successResponse) {
-        value = successResponse[key];
-        this.model.successCode = key;
-        if (typeof value === 'object' && typeof value.createJSONSample === 'function') {
-          signatureModel = {
-            sampleJSON: JSON.stringify(value.createJSONSample(), void 0, 2),
-            isParam: false,
-            signature: value.getMockSignature()
-          };
-        }
+    successResponse = this.model.successResponse;
+    for (key in successResponse) {
+      value = successResponse[key];
+      this.model.successCode = key;
+      if (typeof value === 'object' && typeof value.createJSONSample === 'function') {
+        signatureModel = {
+          sampleJSON: JSON.stringify(value.createJSONSample(), void 0, 2),
+          isParam: false,
+          signature: value.getMockSignature()
+        };
       }
+    }
     } else if (this.model.responseClassSignature && this.model.responseClassSignature !== 'string') {
-      signatureModel = {
-        sampleJSON: this.model.responseSampleJSON,
-        isParam: false,
-        signature: this.model.responseClassSignature
-      };
+    signatureModel = {
+      sampleJSON: this.model.responseSampleJSON,
+      isParam: false,
+      signature: this.model.responseClassSignature
+    };
     }
     $(this.el).html(Handlebars.templates.operation(this.model));
     if (signatureModel) {
-      responseSignatureView = new SwaggerUi.Views.SignatureView({
-        model: signatureModel,
-        router: this.router,
-        tagName: 'div'
-      });
-      $('.model-signature', $(this.el)).append(responseSignatureView.render().el);
+    responseSignatureView = new SwaggerUi.Views.SignatureView({
+      model: signatureModel,
+      router: this.router,
+      tagName: 'div'
+    });
+    $('.model-signature', $(this.el)).append(responseSignatureView.render().el);
     } else {
-      this.model.responseClassSignature = 'string';
-      $('.model-signature', $(this.el)).html(this.model.type);
+    this.model.responseClassSignature = 'string';
+    $('.model-signature', $(this.el)).html(this.model.type);
     }
     contentTypeModel = {
-      isParam: false
+    isParam: false
     };
     contentTypeModel.consumes = this.model.consumes;
     contentTypeModel.produces = this.model.produces;
     ref3 = this.model.parameters;
     for (n = 0, len2 = ref3.length; n < len2; n++) {
-      param = ref3[n];
-      type = param.type || param.dataType || '';
-      if (typeof type === 'undefined') {
-        schema = param.schema;
-        if (schema && schema.$ref) {
-          ref = schema.$ref;
-          if (ref.indexOf('#/definitions/') === 0) {
-            type = ref.substring('#/definitions/'.length);
-          } else {
-            type = ref;
-          }
+    param = ref3[n];
+    type = param.type || param.dataType || '';
+    if (typeof type === 'undefined') {
+      schema = param.schema;
+      if (schema && schema.$ref) {
+        ref = schema.$ref;
+        if (ref.indexOf('#/definitions/') === 0) {
+          type = ref.substring('#/definitions/'.length);
+        } else {
+          type = ref;
         }
       }
-      if (type && type.toLowerCase() === 'file') {
-        if (!contentTypeModel.consumes) {
-          contentTypeModel.consumes = 'multipart/form-data';
-        }
+    }
+    if (type && type.toLowerCase() === 'file') {
+      if (!contentTypeModel.consumes) {
+        contentTypeModel.consumes = 'multipart/form-data';
       }
-      param.type = type;
+    }
+    param.type = type;
     }
     responseContentTypeView = new SwaggerUi.Views.ResponseContentTypeView({
-      model: contentTypeModel,
-      router: this.router
+    model: contentTypeModel,
+    router: this.router
     });
     $('.response-content-type', $(this.el)).append(responseContentTypeView.render().el);
     ref4 = this.model.parameters;
     for (p = 0, len3 = ref4.length; p < len3; p++) {
-      param = ref4[p];
-      this.addParameter(param, contentTypeModel.consumes);
+    param = ref4[p];
+    this.addParameter(param, contentTypeModel.consumes);
     }
     ref5 = this.model.responseMessages;
     for (q = 0, len4 = ref5.length; q < len4; q++) {
-      statusCode = ref5[q];
-      this.addStatusCode(statusCode);
+    statusCode = ref5[q];
+    this.addStatusCode(statusCode);
     }
     return this;
   },
@@ -21003,9 +21003,9 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     // Render a parameter
     param.consumes = consumes;
     var paramView = new SwaggerUi.Views.ParameterView({
-      model: param,
-      tagName: 'tr',
-      readOnly: this.model.isReadOnly
+    model: param,
+    tagName: 'tr',
+    readOnly: this.model.isReadOnly
     });
     $('.operation-params', $(this.el)).append(paramView.render().el);
   },
@@ -21013,9 +21013,9 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
   addStatusCode: function(statusCode) {
     // Render status codes
     var statusCodeView = new SwaggerUi.Views.StatusCodeView({
-      model: statusCode,
-      tagName: 'tr',
-      router: this.router
+    model: statusCode,
+    tagName: 'tr',
+    router: this.router
     });
     $('.operation-status', $(this.el)).append(statusCodeView.render().el);
   },
@@ -21025,78 +21025,78 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
   submitOperation: function(e) {
     var error_free, form, isFileUpload, l, len, len1, len2, m, map, n, o, opts, ref1, ref2, ref3, val;
     if (e !== null) {
-      e.preventDefault();
+    e.preventDefault();
     }
     form = $('.sandbox', $(this.el));
     error_free = true;
     form.find('input.required').each(function() {
-      $(this).removeClass('error');
-      if (jQuery.trim($(this).val()) === '') {
-        $(this).addClass('error');
-        $(this).wiggle({
-          callback: (function(_this) {
-            return function() {
-              $(_this).focus();
-            };
-          })(this)
-        });
-        error_free = false;
-      }
+    $(this).removeClass('error');
+    if (jQuery.trim($(this).val()) === '') {
+      $(this).addClass('error');
+      $(this).wiggle({
+        callback: (function(_this) {
+          return function() {
+            $(_this).focus();
+          };
+        })(this)
+      });
+      error_free = false;
+    }
     });
     form.find('textarea.required').each(function() {
-      $(this).removeClass('error');
-      if (jQuery.trim($(this).val()) === '') {
-        $(this).addClass('error');
-        $(this).wiggle({
-          callback: (function(_this) {
-            return function() {
-              return $(_this).focus();
-            };
-          })(this)
-        });
-        error_free = false;
-      }
+    $(this).removeClass('error');
+    if (jQuery.trim($(this).val()) === '') {
+      $(this).addClass('error');
+      $(this).wiggle({
+        callback: (function(_this) {
+          return function() {
+            return $(_this).focus();
+          };
+        })(this)
+      });
+      error_free = false;
+    }
     });
     if (error_free) {
-      map = {};
-      opts = {
-        parent: this
-      };
-      isFileUpload = false;
-      ref1 = form.find('input');
-      for (l = 0, len = ref1.length; l < len; l++) {
-        o = ref1[l];
-        if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
-          map[o.name] = o.value;
-        }
-        if (o.type === 'file') {
-          map[o.name] = o.files[0];
-          isFileUpload = true;
-        }
+    map = {};
+    opts = {
+      parent: this
+    };
+    isFileUpload = false;
+    ref1 = form.find('input');
+    for (l = 0, len = ref1.length; l < len; l++) {
+      o = ref1[l];
+      if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
+        map[o.name] = o.value;
       }
-      ref2 = form.find('textarea');
-      for (m = 0, len1 = ref2.length; m < len1; m++) {
-        o = ref2[m];
-        if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
-          map[o.name] = o.value;
-        }
+      if (o.type === 'file') {
+        map[o.name] = o.files[0];
+        isFileUpload = true;
       }
-      ref3 = form.find('select');
-      for (n = 0, len2 = ref3.length; n < len2; n++) {
-        o = ref3[n];
-        val = this.getSelectedValue(o);
-        if ((val !== null) && jQuery.trim(val).length > 0) {
-          map[o.name] = val;
-        }
+    }
+    ref2 = form.find('textarea');
+    for (m = 0, len1 = ref2.length; m < len1; m++) {
+      o = ref2[m];
+      if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
+        map[o.name] = o.value;
       }
-      opts.responseContentType = $('div select[name=responseContentType]', $(this.el)).val();
-      opts.requestContentType = $('div select[name=parameterContentType]', $(this.el)).val();
-      $('.response_throbber', $(this.el)).show();
-      if (isFileUpload) {
-        return this.handleFileUpload(map, form);
-      } else {
-        return this.model['do'](map, opts, this.showCompleteStatus, this.showErrorStatus, this);
+    }
+    ref3 = form.find('select');
+    for (n = 0, len2 = ref3.length; n < len2; n++) {
+      o = ref3[n];
+      val = this.getSelectedValue(o);
+      if ((val !== null) && jQuery.trim(val).length > 0) {
+        map[o.name] = val;
       }
+    }
+    opts.responseContentType = $('div select[name=responseContentType]', $(this.el)).val();
+    opts.requestContentType = $('div select[name=parameterContentType]', $(this.el)).val();
+    $('.response_throbber', $(this.el)).show();
+    if (isFileUpload) {
+      return this.handleFileUpload(map, form);
+    } else {
+      return this.model['do'](map, opts, this.showCompleteStatus, this.showErrorStatus, this);
+    }
     }
   },
 
@@ -21110,37 +21110,37 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     var bodyParam, el, headerParams, l, len, len1, len2, len3, m, n, o, p, param, params, ref1, ref2, ref3, ref4;
     ref1 = form.serializeArray();
     for (l = 0, len = ref1.length; l < len; l++) {
-      o = ref1[l];
-      if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
-        map[o.name] = o.value;
-      }
+    o = ref1[l];
+    if ((o.value !== null) && jQuery.trim(o.value).length > 0) {
+      map[o.name] = o.value;
+    }
     }
     bodyParam = new FormData();
     params = 0;
     ref2 = this.model.parameters;
     for (m = 0, len1 = ref2.length; m < len1; m++) {
-      param = ref2[m];
-      if (param.paramType === 'form' || param['in'] === 'formData') {
-        if (param.type.toLowerCase() !== 'file' && map[param.name] !== void 0) {
-          bodyParam.append(param.name, map[param.name]);
-        }
+    param = ref2[m];
+    if (param.paramType === 'form' || param['in'] === 'formData') {
+      if (param.type.toLowerCase() !== 'file' && map[param.name] !== void 0) {
+        bodyParam.append(param.name, map[param.name]);
       }
+    }
     }
     headerParams = {};
     ref3 = this.model.parameters;
     for (n = 0, len2 = ref3.length; n < len2; n++) {
-      param = ref3[n];
-      if (param.paramType === 'header') {
-        headerParams[param.name] = map[param.name];
-      }
+    param = ref3[n];
+    if (param.paramType === 'header') {
+      headerParams[param.name] = map[param.name];
+    }
     }
     ref4 = form.find('input[type~="file"]');
     for (p = 0, len3 = ref4.length; p < len3; p++) {
-      el = ref4[p];
-      if (typeof el.files[0] !== 'undefined') {
-        bodyParam.append($(el).attr('name'), el.files[0]);
-        params += 1;
-      }
+    el = ref4[p];
+    if (typeof el.files[0] !== 'undefined') {
+      bodyParam.append($(el).attr('name'), el.files[0]);
+      params += 1;
+    }
     }
     this.invocationUrl = this.model.supportHeaderParams() ? (headerParams = this.model.getHeaderParams(map), delete headerParams['Content-Type'], this.model.urlify(map, false)) : this.model.urlify(map, true);
     $('.request_url', $(this.el)).html('<pre></pre>');
@@ -21148,28 +21148,28 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
 
     // TODO: don't use jQuery. Use SwaggerJS for handling the call.
     var obj = {
-      type: this.model.method,
-      url: this.invocationUrl,
-      headers: headerParams,
-      data: bodyParam,
-      dataType: 'json',
-      contentType: false,
-      processData: false,
-      error: (function(_this) {
-        return function(data) {
-          return _this.showErrorStatus(_this.wrap(data), _this);
-        };
-      })(this),
-      success: (function(_this) {
-        return function(data) {
-          return _this.showResponse(data, _this);
-        };
-      })(this),
-      complete: (function(_this) {
-        return function(data) {
-          return _this.showCompleteStatus(_this.wrap(data), _this);
-        };
-      })(this)
+    type: this.model.method,
+    url: this.invocationUrl,
+    headers: headerParams,
+    data: bodyParam,
+    dataType: 'json',
+    contentType: false,
+    processData: false,
+    error: (function(_this) {
+      return function(data) {
+        return _this.showErrorStatus(_this.wrap(data), _this);
+      };
+    })(this),
+    success: (function(_this) {
+      return function(data) {
+        return _this.showResponse(data, _this);
+      };
+    })(this),
+    complete: (function(_this) {
+      return function(data) {
+        return _this.showCompleteStatus(_this.wrap(data), _this);
+      };
+    })(this)
     };
     jQuery.ajax(obj);
     return false;
@@ -21182,15 +21182,15 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     headers = {};
     headerArray = data.getAllResponseHeaders().split('\r');
     for (l = 0, len = headerArray.length; l < len; l++) {
-      i = headerArray[l];
-      h = i.match(/^([^:]*?):(.*)$/);
-      if (!h) {
-        h = [];
-      }
-      h.shift();
-      if (h[0] !== void 0 && h[1] !== void 0) {
-        headers[h[0].trim()] = h[1].trim();
-      }
+    i = headerArray[l];
+    h = i.match(/^([^:]*?):(.*)$/);
+    if (!h) {
+      h = [];
+    }
+    h.shift();
+    if (h[0] !== void 0 && h[1] !== void 0) {
+      headers[h[0].trim()] = h[1].trim();
+    }
     }
     o = {};
     o.content = {};
@@ -21204,20 +21204,20 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
 
   getSelectedValue: function(select) {
     if (!select.multiple) {
-      return select.value;
+    return select.value;
     } else {
-      var options = [];
-      for (var l = 0, len = select.options.length; l < len; l++) {
-        var opt = select.options[l];
-        if (opt.selected) {
-          options.push(opt.value);
-        }
+    var options = [];
+    for (var l = 0, len = select.options.length; l < len; l++) {
+      var opt = select.options[l];
+      if (opt.selected) {
+        options.push(opt.value);
       }
-      if (options.length > 0) {
-        return options;
-      } else {
-        return null;
-      }
+    }
+    if (options.length > 0) {
+      return options;
+    } else {
+      return null;
+    }
     }
   },
 
@@ -21259,63 +21259,63 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     indent = 0;
     lastType = 'other';
     transitions = {
-      'single->single': 0,
-      'single->closing': -1,
-      'single->opening': 0,
-      'single->other': 0,
-      'closing->single': 0,
-      'closing->closing': -1,
-      'closing->opening': 0,
-      'closing->other': 0,
-      'opening->single': 1,
-      'opening->closing': 0,
-      'opening->opening': 1,
-      'opening->other': 1,
-      'other->single': 0,
-      'other->closing': -1,
-      'other->opening': 0,
-      'other->other': 0
+    'single->single': 0,
+    'single->closing': -1,
+    'single->opening': 0,
+    'single->other': 0,
+    'closing->single': 0,
+    'closing->closing': -1,
+    'closing->opening': 0,
+    'closing->other': 0,
+    'opening->single': 1,
+    'opening->closing': 0,
+    'opening->opening': 1,
+    'opening->other': 1,
+    'other->single': 0,
+    'other->closing': -1,
+    'other->opening': 0,
+    'other->other': 0
     };
     fn = function(ln) {
-      var fromTo, j, key, padding, type, types, value;
-      types = {
-        single: Boolean(ln.match(/<.+\/>/)),
-        closing: Boolean(ln.match(/<\/.+>/)),
-        opening: Boolean(ln.match(/<[^!?].*>/))
-      };
-      type = ((function() {
-        var results;
-        results = [];
-        for (key in types) {
-          value = types[key];
-          if (value) {
-            results.push(key);
-          }
+    var fromTo, j, key, padding, type, types, value;
+    types = {
+      single: Boolean(ln.match(/<.+\/>/)),
+      closing: Boolean(ln.match(/<\/.+>/)),
+      opening: Boolean(ln.match(/<[^!?].*>/))
+    };
+    type = ((function() {
+      var results;
+      results = [];
+      for (key in types) {
+        value = types[key];
+        if (value) {
+          results.push(key);
         }
-        return results;
-      })())[0];
-      type = type === void 0 ? 'other' : type;
-      fromTo = lastType + '->' + type;
-      lastType = type;
-      padding = '';
-      indent += transitions[fromTo];
-      padding = ((function() {
-        var m, ref1, results;
-        results = [];
-        for (j = m = 0, ref1 = indent; 0 <= ref1 ? m < ref1 : m > ref1; j = 0 <= ref1 ? ++m : --m) {
-          results.push('  ');
-        }
-        return results;
-      })()).join('');
-      if (fromTo === 'opening->closing') {
-        formatted = formatted.substr(0, formatted.length - 1) + ln + '\n';
-      } else {
-        formatted += padding + ln + '\n';
       }
+      return results;
+    })())[0];
+    type = type === void 0 ? 'other' : type;
+    fromTo = lastType + '->' + type;
+    lastType = type;
+    padding = '';
+    indent += transitions[fromTo];
+    padding = ((function() {
+      var m, ref1, results;
+      results = [];
+      for (j = m = 0, ref1 = indent; 0 <= ref1 ? m < ref1 : m > ref1; j = 0 <= ref1 ? ++m : --m) {
+        results.push('  ');
+      }
+      return results;
+    })()).join('');
+    if (fromTo === 'opening->closing') {
+      formatted = formatted.substr(0, formatted.length - 1) + ln + '\n';
+    } else {
+      formatted += padding + ln + '\n';
+    }
     };
     for (l = 0, len = lines.length; l < len; l++) {
-      ln = lines[l];
-      fn(ln);
+    ln = lines[l];
+    fn(ln);
     }
     return formatted;
   },
@@ -21324,102 +21324,102 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
   showStatus: function(response) {
     var url, content;
     if (response.content === undefined) {
-      content = response.data;
-      url = response.url;
+    content = response.data;
+    url = response.url;
     } else {
-      content = response.content.data;
-      url = response.request.url;
+    content = response.content.data;
+    url = response.request.url;
     }
     var headers = response.headers;
 
     // if server is nice, and sends content-type back, we can use it
     var contentType = null;
     if (headers) {
-      contentType = headers['Content-Type'] || headers['content-type'];
-      if (contentType) {
-        contentType = contentType.split(';')[0].trim();
-      }
+    contentType = headers['Content-Type'] || headers['content-type'];
+    if (contentType) {
+      contentType = contentType.split(';')[0].trim();
+    }
     }
     $('.response_body', $(this.el)).removeClass('json');
     $('.response_body', $(this.el)).removeClass('xml');
 
     var supportsAudioPlayback = function(contentType){
-      var audioElement = document.createElement('audio');
-      return !!(audioElement.canPlayType && audioElement.canPlayType(contentType).replace(/no/, ''));
+    var audioElement = document.createElement('audio');
+    return !!(audioElement.canPlayType && audioElement.canPlayType(contentType).replace(/no/, ''));
     };
 
     var pre;
     var code;
     if (!content) {
-      code = $('<code />').text('no content');
-      pre = $('<pre class="json" />').append(code);
+    code = $('<code />').text('no content');
+    pre = $('<pre class="json" />').append(code);
 
     // JSON
     } else if (contentType === 'application/json' || /\+json$/.test(contentType)) {
-      var json = null;
-      try {
-        json = JSON.stringify(JSON.parse(content), null, '  ');
-      } catch (_error) {
-        json = 'can\'t parse JSON.  Raw result:\n\n' + content;
-      }
-      code = $('<code />').text(json);
-      pre = $('<pre class="json" />').append(code);
+    var json = null;
+    try {
+      json = JSON.stringify(JSON.parse(content), null, '  ');
+    } catch (_error) {
+      json = 'can\'t parse JSON.  Raw result:\n\n' + content;
+    }
+    code = $('<code />').text(json);
+    pre = $('<pre class="json" />').append(code);
 
     // XML
     } else if (contentType === 'application/xml' || /\+xml$/.test(contentType)) {
-      code = $('<code />').text(this.formatXml(content));
-      pre = $('<pre class="xml" />').append(code);
+    code = $('<code />').text(this.formatXml(content));
+    pre = $('<pre class="xml" />').append(code);
 
     // HTML
     } else if (contentType === 'text/html') {
-      code = $('<code />').html(_.escape(content));
-      pre = $('<pre class="xml" />').append(code);
+    code = $('<code />').html(_.escape(content));
+    pre = $('<pre class="xml" />').append(code);
 
     // Plain Text
     } else if (/text\/plain/.test(contentType)) {
-      code = $('<code />').text(content);
-      pre = $('<pre class="plain" />').append(code);
+    code = $('<code />').text(content);
+    pre = $('<pre class="plain" />').append(code);
 
 
     // Image
     } else if (/^image\//.test(contentType)) {
-      pre = $('<img>').attr('src', url);
+    pre = $('<img>').attr('src', url);
 
     // Audio
     } else if (/^audio\//.test(contentType) && supportsAudioPlayback(contentType)) {
-      pre = $('<audio controls>').append($('<source>').attr('src', url).attr('type', contentType));
+    pre = $('<audio controls>').append($('<source>').attr('src', url).attr('type', contentType));
 
     // Download
     } else if (headers['Content-Disposition'].test(/attachment/) ||
-               headers['content-disposition'].test(/attachment/) ||
-               headers['Content-Description'].test(/File Transfer/) ||
-               headers['content-description'].test(/File Transfer/)) {
+             headers['content-disposition'].test(/attachment/) ||
+             headers['Content-Description'].test(/File Transfer/) ||
+             headers['content-description'].test(/File Transfer/)) {
 
-      if ('Blob' in window) {
-        var type = contentType || 'text/html';
-        var blob = new Blob([content], {type: type});
-        var a = document.createElement('a');
-        var href = window.URL.createObjectURL(blob);
-        var fileName = response.url.substr(response.url.lastIndexOf('/') + 1);
-        var download = [type, fileName, href].join(':');
+    if ('Blob' in window) {
+      var type = contentType || 'text/html';
+      var blob = new Blob([content], {type: type});
+      var a = document.createElement('a');
+      var href = window.URL.createObjectURL(blob);
+      var fileName = response.url.substr(response.url.lastIndexOf('/') + 1);
+      var download = [type, fileName, href].join(':');
 
-        a.setAttribute('href', href);
-        a.setAttribute('download', download);
-        a.innerText = 'Download ' + fileName;
+      a.setAttribute('href', href);
+      a.setAttribute('download', download);
+      a.innerText = 'Download ' + fileName;
 
-        pre = $('<div/>').append(a);
-      } else {
-        pre = $('<pre class="json" />').append('Download headers detected but your browser does not support downloading binary via XHR (Blob).');
-      }
+      pre = $('<div/>').append(a);
+    } else {
+      pre = $('<pre class="json" />').append('Download headers detected but your browser does not support downloading binary via XHR (Blob).');
+    }
 
     // Location header based redirect download
     } else if(headers.location || headers.Location) {
-      window.location = response.url;
+    window.location = response.url;
 
     // Anything else (CORS)
     } else {
-      code = $('<code />').text(content);
-      pre = $('<pre class="json" />').append(code);
+    code = $('<code />').text(content);
+    pre = $('<pre class="json" />').append(code);
     }
     var response_body = pre;
     $('.request_url', $(this.el)).html('<pre></pre>');
@@ -21435,18 +21435,18 @@ SwaggerUi.Views.OperationView = Backbone.View.extend({
     // only highlight the response if response is less than threshold, default state is highlight response
     var opts = this.options.swaggerOptions;
     if (opts.highlightSizeThreshold && response.data.length > opts.highlightSizeThreshold) {
-      return response_body_el;
+    return response_body_el;
     } else {
-      return hljs.highlightBlock(response_body_el);
+    return hljs.highlightBlock(response_body_el);
     }
   },
 
   toggleOperationContent: function() {
     var elem = $('#' + Docs.escapeResourceName(this.parentId + '_' + this.nickname + '_content'));
     if (elem.is(':visible')){
-      Docs.collapseOperation(elem);
+    Docs.collapseOperation(elem);
     } else {
-      Docs.expandOperation(elem);
+    Docs.expandOperation(elem);
     }
   }
 });
@@ -21470,11 +21470,11 @@ SwaggerUi.Views.ParameterContentTypeView = Backbone.View.extend({
 SwaggerUi.Views.ParameterView = Backbone.View.extend({
   initialize: function(){
     Handlebars.registerHelper('isArray', function(param, opts) {
-      if (param.type.toLowerCase() === 'array' || param.allowMultiple) {
-        opts.fn(this);
-      } else {
-        opts.inverse(this);
-      }
+    if (param.type.toLowerCase() === 'array' || param.allowMultiple) {
+      opts.fn(this);
+    } else {
+      opts.inverse(this);
+    }
     });
   },
 
@@ -21482,15 +21482,15 @@ SwaggerUi.Views.ParameterView = Backbone.View.extend({
     var type = this.model.type || this.model.dataType;
 
     if (typeof type === 'undefined') {
-      var schema = this.model.schema;
-      if (schema && schema.$ref) {
-        var ref = schema.$ref;
-        if (ref.indexOf('#/definitions/') === 0) {
-          type = ref.substring('#/definitions/'.length);
-        } else {
-          type = ref;
-        }
+    var schema = this.model.schema;
+    if (schema && schema.$ref) {
+      var ref = schema.$ref;
+      if (ref.indexOf('#/definitions/') === 0) {
+        type = ref.substring('#/definitions/'.length);
+      } else {
+        type = ref;
       }
+    }
     }
 
     this.model.type = type;
@@ -21500,46 +21500,46 @@ SwaggerUi.Views.ParameterView = Backbone.View.extend({
     this.model.default = (this.model.default || this.model.defaultValue);
 
     if (this.model.allowableValues) {
-      this.model.isList = true;
+    this.model.isList = true;
     }
 
     var template = this.template();
     $(this.el).html(template(this.model));
 
     var signatureModel = {
-      sampleJSON: this.model.sampleJSON,
-      isParam: true,
-      signature: this.model.signature
+    sampleJSON: this.model.sampleJSON,
+    isParam: true,
+    signature: this.model.signature
     };
 
     if (this.model.sampleJSON) {
-      var signatureView = new SwaggerUi.Views.SignatureView({model: signatureModel, tagName: 'div'});
-      $('.model-signature', $(this.el)).append(signatureView.render().el);
+    var signatureView = new SwaggerUi.Views.SignatureView({model: signatureModel, tagName: 'div'});
+    $('.model-signature', $(this.el)).append(signatureView.render().el);
     }
     else {
-      $('.model-signature', $(this.el)).html(this.model.signature);
+    $('.model-signature', $(this.el)).html(this.model.signature);
     }
 
     var isParam = false;
 
     if (this.model.isBody) {
-      isParam = true;
+    isParam = true;
     }
 
     var contentTypeModel = {
-      isParam: isParam
+    isParam: isParam
     };
 
     contentTypeModel.consumes = this.model.consumes;
 
     if (isParam) {
-      var parameterContentTypeView = new SwaggerUi.Views.ParameterContentTypeView({model: contentTypeModel});
-      $('.parameter-content-type', $(this.el)).append(parameterContentTypeView.render().el);
+    var parameterContentTypeView = new SwaggerUi.Views.ParameterContentTypeView({model: contentTypeModel});
+    $('.parameter-content-type', $(this.el)).append(parameterContentTypeView.render().el);
     }
 
     else {
-      var responseContentTypeView = new SwaggerUi.Views.ResponseContentTypeView({model: contentTypeModel});
-      $('.response-content-type', $(this.el)).append(responseContentTypeView.render().el);
+    var responseContentTypeView = new SwaggerUi.Views.ResponseContentTypeView({model: contentTypeModel});
+    $('.response-content-type', $(this.el)).append(responseContentTypeView.render().el);
     }
 
     return this;
@@ -21548,21 +21548,21 @@ SwaggerUi.Views.ParameterView = Backbone.View.extend({
   // Return an appropriate template based on if the parameter is a list, readonly, required
   template: function(){
     if (this.model.isList) {
-      return Handlebars.templates.param_list;
+    return Handlebars.templates.param_list;
     } else {
-      if (this.options.readOnly) {
-        if (this.model.required) {
-          return Handlebars.templates.param_readonly_required;
-        } else {
-          return Handlebars.templates.param_readonly;
-        }
+    if (this.options.readOnly) {
+      if (this.model.required) {
+        return Handlebars.templates.param_readonly_required;
       } else {
-        if (this.model.required) {
-          return Handlebars.templates.param_required;
-        } else {
-          return Handlebars.templates.param;
-        }
+        return Handlebars.templates.param_readonly;
       }
+    } else {
+      if (this.model.required) {
+        return Handlebars.templates.param_required;
+      } else {
+        return Handlebars.templates.param;
+      }
+    }
     }
   }
 });
@@ -21574,10 +21574,10 @@ SwaggerUi.Views.ResourceView = Backbone.View.extend({
     this.router = opts.router;
     this.auths = opts.auths;
     if ('' === this.model.description) {
-      this.model.description = null;
+    this.model.description = null;
     }
     if (this.model.description) {
-      this.model.summary = this.model.description;
+    this.model.summary = this.model.description;
     }
   },
 
@@ -21589,20 +21589,20 @@ SwaggerUi.Views.ResourceView = Backbone.View.extend({
 
     // Render each operation
     for (var i = 0; i < this.model.operationsArray.length; i++) {
-      var operation = this.model.operationsArray[i];
-      var counter = 0;
-      var id = operation.nickname;
+    var operation = this.model.operationsArray[i];
+    var counter = 0;
+    var id = operation.nickname;
 
-      while (typeof methods[id] !== 'undefined') {
-        id = id + '_' + counter;
-        counter += 1;
-      }
+    while (typeof methods[id] !== 'undefined') {
+      id = id + '_' + counter;
+      counter += 1;
+    }
 
-      methods[id] = operation;
+    methods[id] = operation;
 
-      operation.nickname = id;
-      operation.parentId = this.model.id;
-      this.addOperation(operation);
+    operation.nickname = id;
+    operation.parentId = this.model.id;
+    this.addOperation(operation);
     }
 
     $('.toggleEndpointList', this.el).click(this.callDocs.bind(this, 'toggleEndpointListForResource'));
@@ -21618,12 +21618,12 @@ SwaggerUi.Views.ResourceView = Backbone.View.extend({
 
     // Render an operation and add it to operations li
     var operationView = new SwaggerUi.Views.OperationView({
-      model: operation,
-      router: this.router,
-      tagName: 'li',
-      className: 'endpoint',
-      swaggerOptions: this.options.swaggerOptions,
-      auths: this.auths
+    model: operation,
+    router: this.router,
+    tagName: 'li',
+    className: 'endpoint',
+    swaggerOptions: this.options.swaggerOptions,
+    auths: this.auths
     });
 
     $('.endpoints', $(this.el)).append(operationView.render().el);
@@ -21674,7 +21674,7 @@ SwaggerUi.Views.SignatureView = Backbone.View.extend({
     this.isParam = this.model.isParam;
 
     if (this.isParam) {
-      $('.notice', $(this.el)).text('Click to set as parameter value');
+    $('.notice', $(this.el)).text('Click to set as parameter value');
     }
 
     return this;
@@ -21703,12 +21703,12 @@ SwaggerUi.Views.SignatureView = Backbone.View.extend({
   // handler for snippet to text area
   snippetToTextArea: function(e) {
     if (this.isParam) {
-      if (e) { e.preventDefault(); }
+    if (e) { e.preventDefault(); }
 
-      var textArea = $('textarea', $(this.el.parentNode.parentNode.parentNode));
-      if ($.trim(textArea.val()) === '') {
-        textArea.val(this.model.sampleJSON);
-      }
+    var textArea = $('textarea', $(this.el.parentNode.parentNode.parentNode));
+    if ($.trim(textArea.val()) === '') {
+      textArea.val(this.model.sampleJSON);
+    }
     }
   }
 });
@@ -21724,16 +21724,16 @@ SwaggerUi.Views.StatusCodeView = Backbone.View.extend({
     $(this.el).html(Handlebars.templates.status_code(this.model));
 
     if (this.router.api.models.hasOwnProperty(this.model.responseModel)) {
-      var responseModel = {
-        sampleJSON: JSON.stringify(this.router.api.models[this.model.responseModel].createJSONSample(), null, 2),
-        isParam: false,
-        signature: this.router.api.models[this.model.responseModel].getMockSignature(),
-      };
+    var responseModel = {
+      sampleJSON: JSON.stringify(this.router.api.models[this.model.responseModel].createJSONSample(), null, 2),
+      isParam: false,
+      signature: this.router.api.models[this.model.responseModel].getMockSignature(),
+    };
 
-      var responseModelView = new SwaggerUi.Views.SignatureView({model: responseModel, tagName: 'div'});
-      $('.model-signature', this.$el).append(responseModelView.render().el);
+    var responseModelView = new SwaggerUi.Views.SignatureView({model: responseModel, tagName: 'div'});
+    $('.model-signature', this.$el).append(responseModelView.render().el);
     } else {
-      $('.model-signature', this.$el).html('');
+    $('.model-signature', this.$el).html('');
     }
     return this;
   }

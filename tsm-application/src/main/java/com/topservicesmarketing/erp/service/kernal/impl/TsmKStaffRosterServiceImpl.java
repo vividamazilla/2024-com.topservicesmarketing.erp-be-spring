@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -100,6 +101,27 @@ public class TsmKStaffRosterServiceImpl implements TsmKStaffRosterService {
     }
 
     @Override
+    public TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(TsmKUserDto user, Date date) {
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        new ModelMapper().map(user, userEntity);
+        TsmKStaffRosterEntity entity = repository.findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateDesc(userEntity, date);
+        if (entity != null) {
+            TsmKStaffRosterDto dto = new TsmKStaffRosterDto();
+            new ModelMapper().map(entity, dto);
+            return dto;
+        }
+        return null;
+    }
+
+    @Override
+    public List<TsmKStaffRosterDto> findByDutyDateBetweenOrderByDutyDateDesc(TsmKUserDto user, Date from, Date to) {
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        new ModelMapper().map(user, userEntity);
+        List<TsmKStaffRosterEntity> entity = repository.findByUserAndDutyDateBetweenOrderByDutyDateDesc(userEntity, from, to);
+        return map(repository.saveAll(entity));
+    }
+
+    @Override
     public List<TsmKStaffRosterDto> save(List<TsmKStaffRosterDto> dto) {
         List<TsmKStaffRosterEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
@@ -126,32 +148,42 @@ public class TsmKStaffRosterServiceImpl implements TsmKStaffRosterService {
     }
 
     @Override
+    public List<TsmKStaffRosterDto> findByUserAndCampiagnAndActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, TsmKCampaignDto campaign, Integer active) {
+        ModelMapper mapper =  new ModelMapper();
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        mapper.map(user, userEntity);
+        TsmKCampaignEntity campaignEntity = new TsmKCampaignEntity();
+        mapper.map(campaign, campaignEntity);
+        return map(repository.findAllByUserEqualsAndCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(userEntity, campaignEntity, active));
+    }
+
+    @Override
     public Page<TsmKStaffRosterDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKStaffRosterDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size) {
         TsmKUserEntity entity = new TsmKUserEntity();
         new ModelMapper().map(user, entity);
         return map(repository.findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKStaffRosterDto> findByCampaignActivePurgedIsNullOrderByIdDesc(TsmKCampaignDto campaign, Integer active, Integer page, Integer size) {
         TsmKCampaignEntity entity = new TsmKCampaignEntity();
         new ModelMapper().map(campaign, entity);
         return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKStaffRosterDto> findByCampaignZoneActivePurgedIsNullOrderByIdDesc(TsmKCampaignZoneDto campaignZone, Integer active, Integer page, Integer size) {
         TsmKCampaignZoneEntity entity = new TsmKCampaignZoneEntity();
         new ModelMapper().map(campaignZone, entity);
         return map(repository.findAllByCampaignZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
     }
 
-      @Override
+    @Override
     public Page<TsmKStaffRosterDto> findByExampleOrderByIdDesc(TsmKStaffRosterDto tsmKStaffRosterDto, Integer page, Integer size) {
         TsmKStaffRosterEntity entity = new TsmKStaffRosterEntity();
         new ModelMapper().map(tsmKStaffRosterDto, entity);
