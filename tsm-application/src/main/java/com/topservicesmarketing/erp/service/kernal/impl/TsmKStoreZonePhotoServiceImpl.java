@@ -121,6 +121,13 @@ public class TsmKStoreZonePhotoServiceImpl implements TsmKStoreZonePhotoService 
     }
 
     @Override
+    public List<TsmKStoreZonePhotoDto> findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneDto storeZone) {
+        TsmKStoreZoneEntity entity = new TsmKStoreZoneEntity();
+        new ModelMapper().map(storeZone, entity);
+        return map(repository.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(entity));
+    }
+
+    @Override
     public Page<TsmKStoreZonePhotoDto> findByPurgedIsNullOrderByIdDesc(Integer page, Integer size) {
       return map(repository.findAllByPurgedIsNullOrderByIdDesc(new PageRequest(page, size)));
     }

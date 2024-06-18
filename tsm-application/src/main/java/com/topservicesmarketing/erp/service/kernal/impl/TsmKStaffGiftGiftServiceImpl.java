@@ -83,14 +83,31 @@ public class TsmKStaffGiftGiftServiceImpl implements TsmKStaffGiftGiftService {
     }
 
     @Override
+    public TsmKStaffGiftGiftDto find(TsmKCampaignZoneDto campaignZone, TsmKUserDto user) {
+        TsmKCampaignZoneEntity campaignZoneEntity = new TsmKCampaignZoneEntity();
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        ModelMapper mapper = new ModelMapper();
+        mapper.map(campaignZone, campaignZoneEntity);
+        mapper.map(user, userEntity);
+
+        TsmKStaffGiftGiftEntity entity = repository.findByCampaignZoneAndUser(campaignZoneEntity, userEntity);
+        if (entity != null) {
+            TsmKStaffGiftGiftDto dto = new TsmKStaffGiftGiftDto();
+            mapper.map(entity, dto);
+            return dto;
+        }
+        return null;
+    }
+
+    @Override
     public TsmKStaffGiftGiftDto find(Integer id) {
-      Optional<TsmKStaffGiftGiftEntity> entity = repository.findById(id);
-      if (entity.orElse(null) != null) {
-          TsmKStaffGiftGiftDto dto = new TsmKStaffGiftGiftDto();
-          new ModelMapper().map(entity.get(), dto);
-          return dto;
-      }
-      return null;
+        Optional<TsmKStaffGiftGiftEntity> entity = repository.findById(id);
+        if (entity.orElse(null) != null) {
+            TsmKStaffGiftGiftDto dto = new TsmKStaffGiftGiftDto();
+            new ModelMapper().map(entity.get(), dto);
+            return dto;
+        }
+        return null;
     }
 
     @Override

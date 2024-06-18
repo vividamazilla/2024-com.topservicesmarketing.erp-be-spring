@@ -16,9 +16,13 @@ public interface TsmKShipmentPlanRepository extends TsmXJpaRangeRepository<TsmKS
 
     TsmKShipmentPlanEntity findByReference(String reference);
 
+    List<TsmKShipmentPlanEntity> deleteByUserAndCampaignAndStoreZone(TsmKUserEntity user, TsmKCampaignEntity campaign, TsmKStoreZoneEntity storeZone);
+
     List<TsmKShipmentPlanEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKShipmentPlanEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKShipmentPlanEntity> findAllByUserAndCampaignAndStoreZone(TsmKUserEntity user, TsmKCampaignEntity campaign, TsmKStoreZoneEntity storeZone);
 
     Page<TsmKShipmentPlanEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
 

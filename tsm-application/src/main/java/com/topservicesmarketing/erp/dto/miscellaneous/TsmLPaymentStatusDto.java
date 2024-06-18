@@ -15,7 +15,14 @@ public class TsmLPaymentStatusDto {
     private Long made;
     private Long revised;
     private Long purged;
-    
+
+    public TsmLPaymentStatusDto() {
+    }
+
+    public TsmLPaymentStatusDto(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
       return id;
     }

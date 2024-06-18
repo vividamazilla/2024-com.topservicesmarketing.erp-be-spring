@@ -43,6 +43,8 @@ public interface TsmKStaffRosterService {
 
     List<TsmKStaffRosterDto> findByUserAndCampiagnAndActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, TsmKCampaignDto campaign, Integer active);
 
+    List<TsmKStaffRosterDto> findByUserAndCampiagnZoneAndActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, TsmKCampaignZoneDto campaignZoneDto, Integer active);
+
     Page<TsmKStaffRosterDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKStaffRosterDto> findByUserActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, Integer active, Integer page, Integer size);

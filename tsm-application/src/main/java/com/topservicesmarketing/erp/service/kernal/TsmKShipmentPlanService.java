@@ -29,9 +29,13 @@ public interface TsmKShipmentPlanService {
 
     List<TsmKShipmentPlanDto> remove(List<TsmKShipmentPlanDto> dto);
 
+    List<TsmKShipmentPlanDto> removeByUserAndCampaignAndStoreZone(TsmKUserDto user, TsmKCampaignDto campaign, TsmKStoreZoneDto storeZone);
+
     List<TsmKShipmentPlanDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKShipmentPlanDto> findByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKShipmentPlanDto> findAllByUserAndCampaignAndStoreZone(TsmKUserDto user, TsmKCampaignDto campaign, TsmKStoreZoneDto storeZone);
 
     Page<TsmKShipmentPlanDto> findByPurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 

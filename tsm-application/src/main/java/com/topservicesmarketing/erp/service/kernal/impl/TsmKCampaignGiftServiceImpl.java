@@ -94,6 +94,17 @@ public class TsmKCampaignGiftServiceImpl implements TsmKCampaignGiftService {
     }
 
     @Override
+    public TsmKCampaignGiftDto findByCampaignAndGiftOrderByIdDesc(Integer campaign, Integer gift) {
+        TsmKCampaignGiftEntity entity = repository.findOneByCampaignEqualsAndGiftEqualsAndActiveEqualsAndPurgedIsNull(campaign, gift, 1);
+        if (entity != null) {
+            TsmKCampaignGiftDto dto = new TsmKCampaignGiftDto();
+            new ModelMapper().map(entity, dto);
+            return dto;
+        }
+        return null;
+    }
+
+    @Override
     public List<TsmKCampaignGiftDto> save(List<TsmKCampaignGiftDto> dto) {
       List<TsmKCampaignGiftEntity> entity = mapReversed(dto);
       return map(repository.saveAll(entity));
@@ -117,6 +128,11 @@ public class TsmKCampaignGiftServiceImpl implements TsmKCampaignGiftService {
     @Override
     public List<TsmKCampaignGiftDto> findByReferenceInOrderByIdDesc(Set<String> set) {
       return map(repository.findAllByReferenceInOrderByIdDesc(set));
+    }
+
+    @Override
+    public List<TsmKCampaignGiftDto> findByCampaignOrderByIdDesc(Integer campaign) {
+        return map(repository.findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(campaign, 1));
     }
 
     @Override

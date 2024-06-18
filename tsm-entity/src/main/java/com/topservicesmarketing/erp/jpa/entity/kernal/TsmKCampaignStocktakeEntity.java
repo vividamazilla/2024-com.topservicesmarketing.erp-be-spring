@@ -18,6 +18,7 @@ public class TsmKCampaignStocktakeEntity {
     private TsmKProductEntity product;
     private Integer quantity;
     private Timestamp stocktakeDatetime;
+    private TsmKUserEntity user;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -93,6 +94,16 @@ public class TsmKCampaignStocktakeEntity {
         this.stocktakeDatetime = stocktakeDatetime;
     }
 
+    @OneToOne
+    @JoinColumn(name = "user")
+    public TsmKUserEntity getUser() {
+        return user;
+    }
+
+    public void setUser(TsmKUserEntity user) {
+        this.user = user;
+    }
+
     @Basic
     @Column(name = "active")
     public Integer getActive() {
@@ -146,6 +157,7 @@ public class TsmKCampaignStocktakeEntity {
               Objects.equals(product, that.product) &&
               Objects.equals(quantity, that.quantity) &&
               Objects.equals(stocktakeDatetime, that.stocktakeDatetime) &&
+              Objects.equals(user, that.user) &&
               Objects.equals(active, that.active) &&
               Objects.equals(made, that.made) &&
               Objects.equals(revised, that.revised) &&
@@ -155,6 +167,6 @@ public class TsmKCampaignStocktakeEntity {
 
     @Override
     public int hashCode() {
-      return Objects.hash(id, reference, campaign, campaignZone, product, quantity, stocktakeDatetime, active, made, revised, purged);
+      return Objects.hash(id, reference, campaign, campaignZone, product, quantity, stocktakeDatetime, user, active, made, revised, purged);
     }
 }

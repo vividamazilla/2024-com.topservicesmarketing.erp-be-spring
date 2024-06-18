@@ -27,6 +27,8 @@ public interface TsmKStaffRosterRepository extends TsmXJpaRangeRepository<TsmKSt
 
     List<TsmKStaffRosterEntity> findAllByUserEqualsAndCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, TsmKCampaignEntity campaign, Integer active);
 
+    List<TsmKStaffRosterEntity> findAllByUserEqualsAndCampaignZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, TsmKCampaignZoneEntity campaignZone, Integer active);
+
     Page<TsmKStaffRosterEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKStaffRosterEntity> findAllByUserEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKUserEntity user, Integer active, Pageable pageable);

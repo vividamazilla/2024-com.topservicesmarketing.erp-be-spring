@@ -1,5 +1,6 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLDeliverStatusEntity;
 import com.topservicesmarketing.erp.jpa.entity.miscellaneous.TsmLProductTypeEntity;
 
 import javax.persistence.*;
@@ -38,7 +39,7 @@ public class TsmKShipmentRequstLineEntity {
     private BigDecimal price;
     private Integer quantity;
     private Timestamp delvierEstimated;
-    private Integer deliverStatus;
+    private TsmLDeliverStatusEntity deliverStatus;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
@@ -203,13 +204,13 @@ public class TsmKShipmentRequstLineEntity {
       this.delvierEstimated = delvierEstimated;
     }
 
-    @Basic
-    @Column(name = "deliver_status")
-    public Integer getDeliverStatus() {
+    @OneToOne
+    @JoinColumn(name = "deliver_status")
+    public TsmLDeliverStatusEntity getDeliverStatus() {
       return deliverStatus;
     }
 
-    public void setDeliverStatus(Integer deliverStatus) {
+    public void setDeliverStatus(TsmLDeliverStatusEntity deliverStatus) {
       this.deliverStatus = deliverStatus;
     }
 

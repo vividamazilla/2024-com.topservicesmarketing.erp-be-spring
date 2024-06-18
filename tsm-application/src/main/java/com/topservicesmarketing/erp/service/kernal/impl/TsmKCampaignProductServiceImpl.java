@@ -2,8 +2,10 @@ package com.topservicesmarketing.erp.service.kernal.impl;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignProductDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignProductEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKCampaignProductRepository;
 import com.topservicesmarketing.erp.service.kernal.TsmKCampaignProductService;
 import org.modelmapper.ModelMapper;
@@ -91,6 +93,20 @@ public class TsmKCampaignProductServiceImpl implements TsmKCampaignProductServic
         }
         return null;
     }
+
+    @Override
+    public TsmKCampaignProductDto find(Integer campaign, TsmKProductDto product) {
+        TsmKProductEntity entity = new TsmKProductEntity();
+        new ModelMapper().map(product, entity);
+        TsmKCampaignProductEntity campaignProductEntity = repository.findByCampaignAndProductAndActiveEquals(campaign, entity, 1);
+        if (campaignProductEntity != null) {
+            TsmKCampaignProductDto dto = new TsmKCampaignProductDto();
+            new ModelMapper().map(campaignProductEntity, dto);
+            return dto;
+        }
+        return null;
+    }
+
 
     @Override
     public List<TsmKCampaignProductDto> findByCampaign(TsmKCampaignDto campaignDto) {

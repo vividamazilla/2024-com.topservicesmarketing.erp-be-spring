@@ -21,6 +21,8 @@ public interface TsmKStoreZonePhotoRepository extends TsmXJpaRangeRepository<Tsm
 
     List<TsmKStoreZonePhotoEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKStoreZonePhotoEntity> findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone);
+
     Page<TsmKStoreZonePhotoEntity> findAllByPurgedIsNullOrderByIdDesc(Pageable pageable);
 
     Page<TsmKStoreZonePhotoEntity> findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(TsmKStoreZoneEntity storeZone, Pageable pageable);

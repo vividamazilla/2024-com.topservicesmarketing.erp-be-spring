@@ -10,7 +10,7 @@ public class TsmKShipmentPlanDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKCampaignDto user;
+    private TsmKUserDto user;
     private TsmKCampaignDto campaign;
     private TsmKMerchantDto merchant;
     private TsmKStoreDto store;
@@ -37,11 +37,11 @@ public class TsmKShipmentPlanDto {
       this.reference = reference;
     }
 
-    public TsmKCampaignDto getUser() {
+    public TsmKUserDto getUser() {
       return user;
     }
 
-    public void setUser(TsmKCampaignDto user) {
+    public void setUser(TsmKUserDto user) {
       this.user = user;
     }
 

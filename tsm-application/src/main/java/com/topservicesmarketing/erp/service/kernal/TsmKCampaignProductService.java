@@ -2,6 +2,7 @@ package com.topservicesmarketing.erp.service.kernal;
 
 import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKCampaignProductDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKCampaignProductEntity;
 import org.springframework.data.domain.Page;
 
@@ -23,6 +24,8 @@ public interface TsmKCampaignProductService {
     TsmKCampaignProductDto find(Integer id);
 
     TsmKCampaignProductDto find(String reference);
+
+    TsmKCampaignProductDto find(Integer campaign, TsmKProductDto product);
 
     List<TsmKCampaignProductDto> findByCampaign(TsmKCampaignDto campaignDto);
 

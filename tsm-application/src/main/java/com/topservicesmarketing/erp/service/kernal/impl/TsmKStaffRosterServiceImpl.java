@@ -158,6 +158,16 @@ public class TsmKStaffRosterServiceImpl implements TsmKStaffRosterService {
     }
 
     @Override
+    public List<TsmKStaffRosterDto> findByUserAndCampiagnZoneAndActivePurgedIsNullOrderByIdDesc(TsmKUserDto user, TsmKCampaignZoneDto campaignZoneDto, Integer active) {
+        ModelMapper mapper =  new ModelMapper();
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        mapper.map(user, userEntity);
+        TsmKCampaignZoneEntity campaignZoneEntity = new TsmKCampaignZoneEntity();
+        mapper.map(campaignZoneDto, campaignZoneEntity);
+        return map(repository.findAllByUserEqualsAndCampaignZoneEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(userEntity, campaignZoneEntity, active));
+    }
+
+    @Override
     public Page<TsmKStaffRosterDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }

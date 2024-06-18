@@ -25,6 +25,8 @@ public interface TsmKCampaignGiftService {
 
     TsmKCampaignGiftDto find(String reference);
 
+    TsmKCampaignGiftDto findByCampaignAndGiftOrderByIdDesc(Integer campaign, Integer gift);
+
     List<TsmKCampaignGiftDto> save(List<TsmKCampaignGiftDto> dto);
 
     List<TsmKCampaignGiftDto> remove(List<TsmKCampaignGiftDto> dto);
@@ -32,6 +34,8 @@ public interface TsmKCampaignGiftService {
     List<TsmKCampaignGiftDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKCampaignGiftDto> findByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKCampaignGiftDto> findByCampaignOrderByIdDesc(Integer campaign);
 
     Page<TsmKCampaignGiftDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 

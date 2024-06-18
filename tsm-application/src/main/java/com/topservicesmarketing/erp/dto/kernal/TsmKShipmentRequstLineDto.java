@@ -1,5 +1,6 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
+import com.topservicesmarketing.erp.dto.miscellaneous.TsmLDeliverStatusDto;
 import com.topservicesmarketing.erp.dto.miscellaneous.TsmLProductTypeDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKShipmentRequstLineEntity;
 
@@ -28,7 +29,7 @@ public class TsmKShipmentRequstLineDto {
     private BigDecimal price;
     private Integer quantity;
     private Long delvierEstimated;
-    private Integer deliverStatus;
+    private TsmLDeliverStatusDto deliverStatus;
     private Long made;
     private Long revised;
     private Long purged;
@@ -161,11 +162,11 @@ public class TsmKShipmentRequstLineDto {
       this.delvierEstimated = delvierEstimated;
     }
 
-    public Integer getDeliverStatus() {
+    public TsmLDeliverStatusDto getDeliverStatus() {
       return deliverStatus;
     }
 
-    public void setDeliverStatus(Integer deliverStatus) {
+    public void setDeliverStatus(TsmLDeliverStatusDto deliverStatus) {
       this.deliverStatus = deliverStatus;
     }
 

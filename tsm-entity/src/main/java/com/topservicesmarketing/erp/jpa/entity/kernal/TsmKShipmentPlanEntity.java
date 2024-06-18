@@ -13,7 +13,7 @@ public class TsmKShipmentPlanEntity {
 
     private Integer id;
     private String reference;
-    private TsmKCampaignEntity user;
+    private TsmKUserEntity user;
     private TsmKCampaignEntity campaign;
     private TsmKMerchantEntity merchant;
     private TsmKStoreEntity store;
@@ -46,11 +46,11 @@ public class TsmKShipmentPlanEntity {
 
     @OneToOne
     @JoinColumn(name = "user")
-    public TsmKCampaignEntity getUser() {
+    public TsmKUserEntity getUser() {
       return user;
     }
 
-    public void setUser(TsmKCampaignEntity user) {
+    public void setUser(TsmKUserEntity user) {
       this.user = user;
     }
 

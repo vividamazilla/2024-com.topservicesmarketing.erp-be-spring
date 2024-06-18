@@ -9,6 +9,7 @@ public class TsmKCampaignStocktakeDto {
     private TsmKProductDto product;
     private Integer quantity;
     private Long stocktakeDatetime;
+    private TsmKUserDto user;
     private Integer active;
     private Long made;
     private Long revised;
@@ -68,6 +69,14 @@ public class TsmKCampaignStocktakeDto {
 
     public void setStocktakeDatetime(Long stocktakeDatetime) {
         this.stocktakeDatetime = stocktakeDatetime;
+    }
+
+    public TsmKUserDto getUser() {
+        return user;
+    }
+
+    public void setUser(TsmKUserDto user) {
+        this.user = user;
     }
 
     public Integer getActive() {

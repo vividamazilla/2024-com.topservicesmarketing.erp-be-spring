@@ -16,6 +16,8 @@ public interface TsmKStaffGiftGiftRepository extends TsmXJpaRangeRepository<TsmK
 
     TsmKStaffGiftGiftEntity findByReference(String reference);
 
+    TsmKStaffGiftGiftEntity findByCampaignZoneAndUser(TsmKCampaignZoneEntity campaignZone, TsmKUserEntity user);
+
     List<TsmKStaffGiftGiftEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKStaffGiftGiftEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);

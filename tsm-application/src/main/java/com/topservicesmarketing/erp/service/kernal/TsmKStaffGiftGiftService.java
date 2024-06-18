@@ -21,6 +21,8 @@ public interface TsmKStaffGiftGiftService {
 
     TsmKStaffGiftGiftDto remove(TsmKStaffGiftGiftDto dto);
 
+    TsmKStaffGiftGiftDto find(TsmKCampaignZoneDto campaignZone, TsmKUserDto user);
+
     TsmKStaffGiftGiftDto find(Integer id);
 
     TsmKStaffGiftGiftDto find(String reference);

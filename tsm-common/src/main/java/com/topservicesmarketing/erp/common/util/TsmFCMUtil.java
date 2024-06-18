@@ -45,9 +45,9 @@ public class TsmFCMUtil {
     //获取AndroidNotification.Builder对象
     private static AndroidNotification.Builder androidNotifyBuilder=AndroidNotification.builder();
     //应用名称 对应fcm项目名
-    private static String APP_NAME = "EC Match - Quarks Media";
+    private static String APP_NAME = "FOF - Babysitter";
     //密钥路径 需根据项目更换
-    private static String SECRET_PATH = "FCM/ec-match-quarks-media-firebase-adminsdk-t4icf-bf4962661d.json";
+    private static String SECRET_PATH = "FCM/fof-babysitter-f4c9f-firebase-adminsdk-vr95y-c241a117d9.json";
     //data路径
     private static String DATA_URL = "";
 

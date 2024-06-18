@@ -15,7 +15,14 @@ public class TsmLDeliverStatusDto {
     private Long made;
     private Long revised;
     private Long purged;
-    
+
+    public TsmLDeliverStatusDto() {
+    }
+
+    public TsmLDeliverStatusDto(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
       return id;
     }

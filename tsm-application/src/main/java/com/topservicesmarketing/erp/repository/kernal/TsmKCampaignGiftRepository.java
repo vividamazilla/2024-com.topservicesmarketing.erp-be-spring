@@ -17,11 +17,15 @@ public interface TsmKCampaignGiftRepository extends TsmXJpaRangeRepository<TsmKC
 
     TsmKCampaignGiftEntity findByReference(String reference);
 
+    TsmKCampaignGiftEntity findOneByCampaignEqualsAndGiftEqualsAndActiveEqualsAndPurgedIsNull(Integer campaign, Integer gift, Integer active);
+
     List<TsmKCampaignGiftEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKCampaignGiftEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
     List<TsmKCampaignGiftEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
+    List<TsmKCampaignGiftEntity> findAllByCampaignEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer campaign, Integer active);
 
     Page<TsmKCampaignGiftEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

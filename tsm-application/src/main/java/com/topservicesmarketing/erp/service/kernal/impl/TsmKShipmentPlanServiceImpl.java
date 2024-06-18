@@ -10,6 +10,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -111,6 +112,20 @@ public class TsmKShipmentPlanServiceImpl implements TsmKShipmentPlanService {
     }
 
     @Override
+    @Transactional
+    public List<TsmKShipmentPlanDto> removeByUserAndCampaignAndStoreZone(TsmKUserDto user, TsmKCampaignDto campaign, TsmKStoreZoneDto storeZone) {
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        TsmKCampaignEntity campaignEntity = new TsmKCampaignEntity();
+        TsmKStoreZoneEntity storeZoneEntity = new TsmKStoreZoneEntity();
+        ModelMapper mapper = new ModelMapper();
+        mapper.map(user, userEntity);
+        mapper.map(campaign, campaignEntity);
+        mapper.map(storeZone, storeZoneEntity);
+        List<TsmKShipmentPlanEntity> deleted = repository.deleteByUserAndCampaignAndStoreZone(userEntity, campaignEntity, storeZoneEntity);
+        return map(deleted);
+    }
+
+    @Override
     public List<TsmKShipmentPlanDto> findByIdInOrderByIdDesc(Set<Integer> set) {
       return map(repository.findAllById(set));
     }
@@ -118,6 +133,18 @@ public class TsmKShipmentPlanServiceImpl implements TsmKShipmentPlanService {
     @Override
     public List<TsmKShipmentPlanDto> findByReferenceInOrderByIdDesc(Set<String> set) {
       return map(repository.findAllByReferenceInOrderByIdDesc(set));
+    }
+
+    @Override
+    public List<TsmKShipmentPlanDto> findAllByUserAndCampaignAndStoreZone(TsmKUserDto user, TsmKCampaignDto campaign, TsmKStoreZoneDto storeZone) {
+        TsmKUserEntity userEntity = new TsmKUserEntity();
+        TsmKCampaignEntity campaignEntity = new TsmKCampaignEntity();
+        TsmKStoreZoneEntity storeZoneEntity = new TsmKStoreZoneEntity();
+        ModelMapper mapper = new ModelMapper();
+        mapper.map(user, userEntity);
+        mapper.map(campaign, campaignEntity);
+        mapper.map(storeZone, storeZoneEntity);
+        return map(repository.findAllByUserAndCampaignAndStoreZone(userEntity, campaignEntity, storeZoneEntity));
     }
 
     @Override
