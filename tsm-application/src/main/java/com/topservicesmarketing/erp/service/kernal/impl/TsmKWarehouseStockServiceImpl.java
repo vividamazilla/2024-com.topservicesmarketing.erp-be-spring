@@ -121,6 +121,21 @@ public class TsmKWarehouseStockServiceImpl implements TsmKWarehouseStockService 
     }
 
     @Override
+    public Long countByActivePurgedIsNull(Integer active) {
+        return repository.countAllByActiveEqualsAndPurgedIsNull(active);
+    }
+
+    @Override
+    public List<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdAsc(Integer active) {
+        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdAsc(active));
+    }
+
+    @Override
+    public List<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdDesc(Integer active) {
+        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active));
+    }
+
+    @Override
     public Page<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }

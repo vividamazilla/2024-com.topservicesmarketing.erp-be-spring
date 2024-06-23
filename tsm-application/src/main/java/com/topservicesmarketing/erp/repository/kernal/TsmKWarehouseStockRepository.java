@@ -18,9 +18,15 @@ public interface TsmKWarehouseStockRepository extends TsmXJpaRangeRepository<Tsm
 
     TsmKWarehouseStockEntity findByReference(String reference);
 
+    Long countAllByActiveEqualsAndPurgedIsNull(Integer active);
+
     List<TsmKWarehouseStockEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseStockEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKWarehouseStockEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdAsc(Integer active);
+
+    List<TsmKWarehouseStockEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
 
     Page<TsmKWarehouseStockEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

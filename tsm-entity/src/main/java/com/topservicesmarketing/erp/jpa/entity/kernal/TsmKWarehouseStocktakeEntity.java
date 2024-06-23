@@ -1,7 +1,6 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 import java.sql.*;
 import java.util.Objects;
 
@@ -18,9 +17,10 @@ public class TsmKWarehouseStocktakeEntity {
     private Date stocktakeDate;
     private Integer lineCount;
     private TsmKWarehouseEntity warehouse;
-    private String warehouseName;
+    private String warehouse_Name;
     private Integer complete;
     private String altText;
+    private Integer user;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -88,12 +88,12 @@ public class TsmKWarehouseStocktakeEntity {
 
     @Basic
     @Column(name = "warehouse_name")
-    public String getWarehouseName() {
-        return warehouseName;
+    public String getWarehouse_Name() {
+        return warehouse_Name;
     }
 
-    public void setWarehouseName(String warehouseName) {
-        this.warehouseName = warehouseName;
+    public void setWarehouse_Name(String warehouseName) {
+        this.warehouse_Name = warehouseName;
     }
 
     @Basic
@@ -114,6 +114,16 @@ public class TsmKWarehouseStocktakeEntity {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    @Basic
+    @Column(name = "user")
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
     }
 
     @Basic
@@ -168,9 +178,10 @@ public class TsmKWarehouseStocktakeEntity {
                 Objects.equals(stocktakeDate, that.stocktakeDate) &&
                 Objects.equals(lineCount, that.lineCount) &&
                 Objects.equals(warehouse, that.warehouse) &&
-                Objects.equals(warehouseName, that.warehouseName) &&
+                Objects.equals(warehouse_Name, that.warehouse_Name) &&
                 Objects.equals(complete, that.complete) &&
                 Objects.equals(altText, that.altText) &&
+                Objects.equals(user, that.user) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
@@ -180,6 +191,6 @@ public class TsmKWarehouseStocktakeEntity {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, documentNumber, stocktakeDate, lineCount, warehouse, warehouseName, complete, altText, active, made, revised, purged);
+        return Objects.hash(id, reference, documentNumber, stocktakeDate, lineCount, warehouse, warehouse_Name, complete, altText, user, active, made, revised, purged);
     }
 }

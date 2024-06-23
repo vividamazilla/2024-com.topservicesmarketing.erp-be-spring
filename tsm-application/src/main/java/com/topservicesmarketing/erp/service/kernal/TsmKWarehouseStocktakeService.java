@@ -34,6 +34,10 @@ public interface TsmKWarehouseStocktakeService {
 
     List<TsmKWarehouseStocktakeDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseStocktakeDto> findAll();
+
+    List<TsmKWarehouseStocktakeDto> findAllByDocumentNumberWarehouse_NameStocktakeDateBetween(TsmKWarehouseStocktakeDto stocktakeDto, String dateFrom, String dateTo) throws ParseException;
+
     Page<TsmKWarehouseStocktakeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKWarehouseStocktakeDto> findByWarehouseActivePurgedIsNullOrderByIdDesc(TsmKWarehouseDto warehouse, Integer active, Integer page, Integer size);

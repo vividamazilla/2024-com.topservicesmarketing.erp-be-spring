@@ -29,6 +29,8 @@ public interface TsmKWarehouseMovementService {
 
     List<TsmKWarehouseMovementDto> remove(List<TsmKWarehouseMovementDto> dto);
 
+    List<TsmKWarehouseMovementDto> findAllByDocumentNumberMovementDateBetween(TsmKWarehouseMovementDto tsmKWarehouseMovementDto, String dateFrom, String dateTo) throws ParseException;
+
     List<TsmKWarehouseMovementDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseMovementDto> findByReferenceInOrderByIdDesc(Set<String> set);

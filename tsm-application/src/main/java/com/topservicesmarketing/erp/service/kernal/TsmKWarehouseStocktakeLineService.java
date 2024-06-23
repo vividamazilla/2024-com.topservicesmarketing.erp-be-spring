@@ -36,6 +36,8 @@ public interface TsmKWarehouseStocktakeLineService {
 
     List<TsmKWarehouseStocktakeLineDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseStocktakeLineDto> findByStocktakeOrderByIdDesc(TsmKWarehouseStocktakeDto stocktakeDto);
+
     Page<TsmKWarehouseStocktakeLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKWarehouseStocktakeLineDto> findByStocktakeActivePurgedIsNullOrderByIdDesc(TsmKWarehouseStocktakeDto stocktake, Integer active, Integer page, Integer size);

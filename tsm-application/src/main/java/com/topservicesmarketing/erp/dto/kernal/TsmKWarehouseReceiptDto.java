@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
 import java.sql.Date;
+import java.util.List;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -15,9 +16,11 @@ public class TsmKWarehouseReceiptDto {
     private Date receiptDate;
     private Integer lineCount;
     private TsmKClientDto client;
-    private String clientName;
+    private String client_Name;
     private Integer complete;
     private String altText;
+    private Integer user;
+    private List<TsmKWarehouseReceiptLineDto> lines;
     private Integer active;
     private Long made;
     private Long revised;
@@ -71,12 +74,12 @@ public class TsmKWarehouseReceiptDto {
         this.client = client;
     }
 
-    public String getClientName() {
-        return clientName;
+    public String getClient_Name() {
+        return client_Name;
     }
 
-    public void setClientName(String clientName) {
-        this.clientName = clientName;
+    public void setClient_Name(String client_Name) {
+        this.client_Name = client_Name;
     }
 
     public Integer getComplete() {
@@ -93,6 +96,22 @@ public class TsmKWarehouseReceiptDto {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
+    }
+
+    public List<TsmKWarehouseReceiptLineDto> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseReceiptLineDto> lines) {
+        this.lines = lines;
     }
 
     public Integer getActive() {

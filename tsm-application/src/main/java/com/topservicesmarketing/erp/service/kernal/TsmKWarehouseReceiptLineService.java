@@ -32,6 +32,8 @@ public interface TsmKWarehouseReceiptLineService {
 
     List<TsmKWarehouseReceiptLineDto> remove(List<TsmKWarehouseReceiptLineDto> dto);
 
+    List<TsmKWarehouseReceiptLineDto> findAllByReceipt(TsmKWarehouseReceiptDto receipt);
+
     List<TsmKWarehouseReceiptLineDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseReceiptLineDto> findByReferenceInOrderByIdDesc(Set<String> set);

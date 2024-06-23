@@ -10,7 +10,7 @@ public class TsmKWarehouseShipmentLineDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKWarehouseShipmentDto shipment;
+    private Integer shipment;
     private TsmKProductDto product;
     private String product_Name;
     private TsmKWarehouseLocatorDto locator;
@@ -40,11 +40,11 @@ public class TsmKWarehouseShipmentLineDto {
         this.reference = reference;
     }
 
-    public TsmKWarehouseShipmentDto getShipment() {
+    public Integer getShipment() {
         return shipment;
     }
 
-    public void setShipment(TsmKWarehouseShipmentDto shipment) {
+    public void setShipment(Integer shipment) {
         this.shipment = shipment;
     }
 

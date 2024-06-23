@@ -1,8 +1,8 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 import java.sql.*;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -19,6 +19,8 @@ public class TsmKWarehouseMovementEntity {
     private Integer lineCount;
     private Integer complete;
     private String altText;
+    private Integer user;
+    private List<TsmKWarehouseMovementLineEntity> lines;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -92,6 +94,29 @@ public class TsmKWarehouseMovementEntity {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    @Basic
+    @Column(name = "user")
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
+    }
+
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "tsm_kWarehouseMovementLine",
+            joinColumns = @JoinColumn(name = "movement", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "id", referencedColumnName = "id"))
+    public List<TsmKWarehouseMovementLineEntity> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseMovementLineEntity> lines) {
+        this.lines = lines;
     }
 
     @Basic

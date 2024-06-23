@@ -7,6 +7,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -20,6 +21,10 @@ public interface TsmKWarehouseStocktakeRepository extends TsmXJpaRangeRepository
     List<TsmKWarehouseStocktakeEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseStocktakeEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKWarehouseStocktakeEntity> findAllByActiveEqualsOrderByIdDesc(Integer active);
+
+    List<TsmKWarehouseStocktakeEntity> findAllByDocumentNumberContainsIgnoreCaseAndWarehouse_NameContainsIgnoreCaseAndStocktakeDateBetweenAndActiveEqualsOrderByIdDesc(String documentNumber, String warehouseName, Date from, Date to, Integer active);
 
     Page<TsmKWarehouseStocktakeEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

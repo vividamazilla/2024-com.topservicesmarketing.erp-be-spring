@@ -1,0 +1,390 @@
+package com.topservicesmarketing.erp.controller;
+
+import com.topservicesmarketing.erp.dto.kernal.*;
+import com.topservicesmarketing.erp.exception.TsmErrors;
+import com.topservicesmarketing.erp.exception.TsmException;
+import com.topservicesmarketing.erp.service.kernal.*;
+import com.topservicesmarketing.erp.service.kernal.user.TsmKUserService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Created by Tree.Yip on 20/06/2024 04:10:28.
+ */
+@RestController
+@RequestMapping("/stock")
+@Api(value = "TsmKWarehouse API Endpoint", description = "TsmKWarehouse API Endpoint")
+public class TsmKStockEndpoint {
+
+    @Autowired
+    TsmKProductService tsmKProductService;
+
+    @Autowired
+    TsmKWarehouseService tsmKWarehouseService;
+
+    @Autowired
+    TsmKWarehouseLocatorService tsmKWarehouseLocatorService;
+
+    @Autowired
+    TsmKWarehouseMovementService tsmKWarehouseMovementService;
+
+    @Autowired
+    TsmKWarehouseMovementLineService tsmKWarehouseMovementLineService;
+
+    @Autowired
+    TsmKWarehouseReceiptService tsmKWarehouseReceiptService;
+
+    @Autowired
+    TsmKWarehouseReceiptLineService tsmKWarehouseReceiptLineService;
+
+    @Autowired
+    TsmKWarehouseShipmentService tsmKWarehouseShipmentService;
+
+    @Autowired
+    TsmKWarehouseShipmentLineService tsmKWarehouseShipmentLineService;
+
+    @Autowired
+    TsmKWarehouseStocktakeService tsmKWarehouseStocktakeService;
+
+    @Autowired
+    TsmKWarehouseStocktakeLineService tsmKWarehouseStocktakeLineService;
+
+    @Autowired
+    TsmKWarehouseStockService tsmKWarehouseStockService;
+
+    @Autowired
+    TsmKUserService tsmKUserService;
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/products", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKProduct")
+    public List<TsmKProductDto> findProducts(@RequestParam String keyword) {
+        if (keyword != null && keyword.length() > 0) {
+            return tsmKProductService.findByReNameOrInformationOrderByNameAsc(keyword, keyword);
+        }
+        return tsmKProductService.findAllOrderByNameAsc();
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/locators", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKWarehouseLocator")
+    public List<TsmKWarehouseLocatorDto> findLocators() {
+        return tsmKWarehouseLocatorService.findAll();
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/receipts", method = RequestMethod.POST)
+    @ApiOperation("Find all the TsmKReceipt")
+    public List<TsmKWarehouseReceiptDto> findReceipts(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseReceiptDto receiptDto) throws ParseException {
+        if (date_from != null && date_from.length() == 0) {
+            date_from = null;
+        }
+        if (date_to != null && date_to.length() == 0) {
+            date_to = null;
+        }
+        List<TsmKWarehouseReceiptDto> dtoList = tsmKWarehouseReceiptService.findAllByDocumentNumberClient_NameReceiptDateBetween(receiptDto, date_from, date_to);
+        List<TsmKWarehouseReceiptDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseReceiptDto dto: dtoList) {
+            dto.setClient(null);
+            dto.setUser(null);
+            rtnList.add(dto);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/receipt/{reference}/lines", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKWarehouseReceiptLine")
+    public List<TsmKWarehouseReceiptLineDto> findReceiptLines(@PathVariable String reference) {
+        TsmKWarehouseReceiptDto receiptDto = tsmKWarehouseReceiptService.find(reference);
+        if (receiptDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_RECEIPT_NOT_EXISTS);
+        }
+        List<TsmKWarehouseReceiptLineDto> dtoList = tsmKWarehouseReceiptLineService.findAllByReceipt(receiptDto);
+        List<TsmKWarehouseReceiptLineDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseReceiptLineDto line: dtoList) {
+            line.setReceipt(null);
+            rtnList.add(line);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/receipt", method = RequestMethod.POST)
+    @ApiOperation("Save the TsmKWarehouseReceipt")
+    public void saveReceipt(@RequestBody TsmKWarehouseReceiptDto receipt) {
+        tsmKWarehouseReceiptService.save(receipt);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/receipt/{reference}/complete", method = RequestMethod.PUT)
+    @ApiOperation("Complete the TsmKWarehouseReceipt")
+    public void completeReceipt(@PathVariable String reference) {
+        TsmKWarehouseReceiptDto receiptDto = tsmKWarehouseReceiptService.find(reference);
+        if (receiptDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_RECEIPT_NOT_EXISTS);
+        }
+        if (receiptDto.getComplete() == 1) {
+            throw new TsmException(TsmErrors.TSM_K_RECEIPT_ALREADY_COMPLETED);
+        }
+        receiptDto.setComplete(1);
+        tsmKWarehouseReceiptService.save(receiptDto);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/shipments", method = RequestMethod.POST)
+    @ApiOperation("Find all the TsmKWarehouseShipment")
+    public List<TsmKWarehouseShipmentDto> findShipments(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseShipmentDto shipmentDto) throws ParseException {
+        if (date_from != null && date_from.length() == 0) {
+            date_from = null;
+        }
+        if (date_to != null && date_to.length() == 0) {
+            date_to = null;
+        }
+        List<TsmKWarehouseShipmentDto> dtoList = tsmKWarehouseShipmentService.findAllByDocumentNumberStore_NameReceiptDateBetween(shipmentDto, date_from, date_to);
+        List<TsmKWarehouseShipmentDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseShipmentDto dto: dtoList) {
+            dto.getStore().setMerchant(null);
+            dto.setUser(null);
+            rtnList.add(dto);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/shipment/{reference}/lines", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKWarehouseShipmentLine")
+    public List<TsmKWarehouseShipmentLineDto> findShipmentLines(@PathVariable String reference) {
+        TsmKWarehouseShipmentDto shipmentDto = tsmKWarehouseShipmentService.find(reference);
+        if (shipmentDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
+        }
+        List<TsmKWarehouseShipmentLineDto> dtoList = tsmKWarehouseShipmentLineService.findAllByShipment(shipmentDto);
+        List<TsmKWarehouseShipmentLineDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseShipmentLineDto line: dtoList) {
+            line.setShipment(null);
+            line.getProduct().setClient(null);
+            line.getProduct().setClientAgent(null);
+            rtnList.add(line);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/shipment", method = RequestMethod.POST)
+    @ApiOperation("Save the TsmKWarehouseShipment")
+    public void saveShipment(@RequestBody TsmKWarehouseShipmentDto shipment) {
+        tsmKWarehouseShipmentService.save(shipment);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/shipment/{reference}/complete", method = RequestMethod.PUT)
+    @ApiOperation("Complete the TsmKWarehouseShipment")
+    public void completeShipment(@PathVariable String reference) {
+        TsmKWarehouseShipmentDto shipmentDto = tsmKWarehouseShipmentService.find(reference);
+        if (shipmentDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
+        }
+        if (shipmentDto.getComplete() == 1) {
+            throw new TsmException(TsmErrors.TSM_K_SHIPMENT_ALREADY_COMPLETED);
+        }
+        shipmentDto.setComplete(1);
+        tsmKWarehouseShipmentService.save(shipmentDto);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/movements", method = RequestMethod.POST)
+    @ApiOperation("Find all the TsmKWarehouseMovement")
+    public List<TsmKWarehouseMovementDto> findMovements(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseMovementDto movementDto) throws ParseException {
+        if (date_from != null && date_from.length() == 0) {
+            date_from = null;
+        }
+        if (date_to != null && date_to.length() == 0) {
+            date_to = null;
+        }
+        List<TsmKWarehouseMovementDto> dtoList = tsmKWarehouseMovementService.findAllByDocumentNumberMovementDateBetween(movementDto, date_from, date_to);
+        List<TsmKWarehouseMovementDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseMovementDto dto: dtoList) {
+            dto.setUser(null);
+            rtnList.add(dto);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/movement/{reference}/lines", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKWarehouseMovementLine")
+    public TsmKWarehouseMovementDto findMovementLines(@PathVariable String reference) {
+        TsmKWarehouseMovementDto movementDto = tsmKWarehouseMovementService.find(reference);
+        if (movementDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_MOVEMENT_NOT_EXISTS);
+        }
+//        List<TsmKWarehouseMovementLineDto> dtoList = tsmKWarehouseMovementLineService.findAllByMovementOrderByIdDesc(movementDto);
+//        List<TsmKWarehouseMovementLineDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseMovementLineDto line: movementDto.getLines()) {
+            line.getProduct().setClient(null);
+            line.getProduct().setClientAgent(null);
+        }
+        for (TsmKWarehouseMovementLineDto line: movementDto.getInLines()) {
+            line.getProduct().setClient(null);
+            line.getProduct().setClientAgent(null);
+        }
+        for (TsmKWarehouseMovementLineDto line: movementDto.getOutLines()) {
+            line.getProduct().setClient(null);
+            line.getProduct().setClientAgent(null);
+        }
+        return movementDto;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/movement/date/{movement_date}", method = RequestMethod.POST)
+    @ApiOperation("Create the TsmKWarehouseMovement")
+    public TsmKWarehouseMovementDto createMovement(@PathVariable String movement_date) throws ParseException {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
+        TsmKWarehouseMovementDto movementDto = new TsmKWarehouseMovementDto();
+        movementDto.setDocumentNumber("");
+        movementDto.setMovementDate(new java.sql.Date(
+                new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(movement_date + " 00:00:00").getTime()));
+        movementDto.setComplete(0);
+        movementDto.setUser(kUserDto.getId());
+        movementDto.setActive(1);
+        movementDto = tsmKWarehouseMovementService.save(movementDto);
+        movementDto = tsmKWarehouseMovementService.find(movementDto.getId());
+        return movementDto;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/movement", method = RequestMethod.POST)
+    @ApiOperation("Save the TsmKWarehouseMovement")
+    public void saveMovement(@RequestBody TsmKWarehouseMovementDto movement) {
+        tsmKWarehouseMovementService.save(movement);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/movement/{reference}/complete", method = RequestMethod.PUT)
+    @ApiOperation("Complete the TsmKWarehouseMovement")
+    public void completeMovement(@PathVariable String reference) {
+        TsmKWarehouseMovementDto movementDto = tsmKWarehouseMovementService.find(reference);
+        if (movementDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_MOVEMENT_NOT_EXISTS);
+        }
+        if (movementDto.getComplete() == 1) {
+            throw new TsmException(TsmErrors.TSM_K_MOVEMENT_ALREADY_COMPLETED);
+        }
+        movementDto.setComplete(1);
+        tsmKWarehouseMovementService.save(movementDto);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/stocktakes", method = RequestMethod.POST)
+    @ApiOperation("Find all the TsmKWarehouseStocktake")
+    public List<TsmKWarehouseStocktakeDto> findMovements(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseStocktakeDto stocktakeDto) throws ParseException {
+        if (date_from != null && date_from.length() == 0) {
+            date_from = null;
+        }
+        if (date_to != null && date_to.length() == 0) {
+            date_to = null;
+        }
+        List<TsmKWarehouseStocktakeDto> dtoList = tsmKWarehouseStocktakeService.findAllByDocumentNumberWarehouse_NameStocktakeDateBetween(stocktakeDto, date_from, date_to);
+        List<TsmKWarehouseStocktakeDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseStocktakeDto dto: dtoList) {
+            dto.setUser(null);
+            rtnList.add(dto);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/stocktake/{reference}/lines", method = RequestMethod.GET)
+    @ApiOperation("Find all the TsmKWarehouseStocktakeLine")
+    public List<TsmKWarehouseStocktakeLineDto> findStocktakeLines(@PathVariable String reference) {
+        TsmKWarehouseStocktakeDto stocktakeDto = tsmKWarehouseStocktakeService.find(reference);
+        if (stocktakeDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_STOCKTAKE_NOT_EXISTS);
+        }
+
+        List<TsmKWarehouseStocktakeLineDto> dtoList = tsmKWarehouseStocktakeLineService.findByStocktakeOrderByIdDesc(stocktakeDto);
+        List<TsmKWarehouseStocktakeLineDto> rtnList = new ArrayList<>();
+        for (TsmKWarehouseStocktakeLineDto dto: dtoList) {
+            dto.getProduct().setClient(null);
+            dto.getProduct().setClientAgent(null);
+            rtnList.add(dto);
+        }
+        return rtnList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/stocktake/date/{stocktake_date}", method = RequestMethod.POST)
+    @ApiOperation("Create the TsmKWarehouseStocktake")
+    public TsmKWarehouseStocktakeDto createStocktake(@PathVariable String stocktake_date) throws ParseException {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
+        TsmKWarehouseDto warehouseDto = tsmKWarehouseService.find(1);
+
+        TsmKWarehouseStocktakeDto stocktakeDto = new TsmKWarehouseStocktakeDto();
+        stocktakeDto.setStocktakeDate(new java.sql.Date(
+                new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(stocktake_date + " 00:00:00").getTime()));
+        stocktakeDto.setLineCount(tsmKWarehouseStockService.countByActivePurgedIsNull(1).intValue());
+        stocktakeDto.setWarehouse(warehouseDto);
+        stocktakeDto.setWarehouse_Name(warehouseDto.getName());
+        stocktakeDto.setDocumentNumber("");
+        stocktakeDto.setComplete(0);
+        stocktakeDto.setUser(kUserDto.getId());
+        stocktakeDto.setActive(1);
+        stocktakeDto = tsmKWarehouseStocktakeService.save(stocktakeDto);
+        stocktakeDto = tsmKWarehouseStocktakeService.find(stocktakeDto.getId());
+        List<TsmKWarehouseStockDto> stockDtoList = tsmKWarehouseStockService.findByActivePurgedIsNullOrderByIdAsc(1);
+        List<TsmKWarehouseStocktakeLineDto> stocktakeLineDtoList = new ArrayList<>();
+        int index = 1;
+        for (TsmKWarehouseStockDto stockDto: stockDtoList) {
+            TsmKWarehouseStocktakeLineDto lineDto = new TsmKWarehouseStocktakeLineDto();
+            new ModelMapper().map(stockDto, lineDto);
+            lineDto.setId(null);
+            lineDto.setStocktake(stocktakeDto.getId());
+            lineDto.setLineNumber(index);
+            lineDto.setActive(1);
+            lineDto.setMade(null);
+            lineDto.setRevised(null);
+            stocktakeLineDtoList.add(lineDto);
+            index++;
+        }
+        tsmKWarehouseStocktakeLineService.save(stocktakeLineDtoList);
+        return stocktakeDto;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/stocktake", method = RequestMethod.POST)
+    @ApiOperation("Save the TsmKWarehouseStocktake")
+    public void saveStocktake(@RequestBody TsmKWarehouseStocktakeDto stocktake) {
+        tsmKWarehouseStocktakeService.save(stocktake);
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
+    @RequestMapping(value = "/stocktake/{reference}/complete", method = RequestMethod.PUT)
+    @ApiOperation("Complete the TsmKWarehouseStocktake")
+    public void completeStocktake(@PathVariable String reference) {
+        TsmKWarehouseStocktakeDto stocktakeDto = tsmKWarehouseStocktakeService.find(reference);
+        if (stocktakeDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_STOCKTAKE_NOT_EXISTS);
+        }
+        if (stocktakeDto.getComplete() == 1) {
+            throw new TsmException(TsmErrors.TSM_K_STOCKTAKE_ALREADY_COMPLETED);
+        }
+        stocktakeDto.setComplete(1);
+        tsmKWarehouseStocktakeService.save(stocktakeDto);
+    }
+}

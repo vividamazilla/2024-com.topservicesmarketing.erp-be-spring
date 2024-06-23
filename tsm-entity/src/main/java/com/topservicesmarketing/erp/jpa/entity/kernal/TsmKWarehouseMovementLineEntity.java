@@ -2,6 +2,7 @@ package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
 import java.sql.*;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -13,17 +14,18 @@ public class TsmKWarehouseMovementLineEntity {
 
     private Integer id;
     private String reference;
-    private TsmKWarehouseMovementEntity movement;
+    private Integer movement;
     private Integer product;
     private String product_Name;
     private Integer quantityIn;
     private Integer quantityOut;
     private Integer quantity;
     private TsmKWarehouseLocatorEntity locator;
-    private String locatorName;
+    private String locator_Name;
     private TsmKWarehouseLocatorEntity locatorTo;
-    private String locatorToName;
+    private String locatorTo_Name;
     private String altText;
+    private List<TsmKWarehouseMovementLineEntity> lines;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -49,13 +51,13 @@ public class TsmKWarehouseMovementLineEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "movement")
-    public TsmKWarehouseMovementEntity getMovement() {
+    @Basic
+    @Column(name = "movement")
+    public Integer getMovement() {
         return movement;
     }
 
-    public void setMovement(TsmKWarehouseMovementEntity movement) {
+    public void setMovement(Integer movement) {
         this.movement = movement;
     }
 
@@ -121,12 +123,12 @@ public class TsmKWarehouseMovementLineEntity {
 
     @Basic
     @Column(name = "locator_name")
-    public String getLocatorName() {
-        return locatorName;
+    public String getLocator_Name() {
+        return locator_Name;
     }
 
-    public void setLocatorName(String locatorName) {
-        this.locatorName = locatorName;
+    public void setLocator_Name(String locatorName) {
+        this.locator_Name = locatorName;
     }
 
     @OneToOne
@@ -141,12 +143,12 @@ public class TsmKWarehouseMovementLineEntity {
 
     @Basic
     @Column(name = "locator_to_name")
-    public String getLocatorToName() {
-        return locatorToName;
+    public String getLocatorTo_Name() {
+        return locatorTo_Name;
     }
 
-    public void setLocatorToName(String locatorToName) {
-        this.locatorToName = locatorToName;
+    public void setLocatorTo_Name(String locatorToName) {
+        this.locatorTo_Name = locatorToName;
     }
 
     @Basic
@@ -157,6 +159,19 @@ public class TsmKWarehouseMovementLineEntity {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "tsm_kWarehouseMovementLine",
+            joinColumns = @JoinColumn(name = "movement", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "id", referencedColumnName = "id"))
+    public List<TsmKWarehouseMovementLineEntity> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseMovementLineEntity> lines) {
+        this.lines = lines;
     }
 
     @Basic
@@ -214,10 +229,11 @@ public class TsmKWarehouseMovementLineEntity {
                 Objects.equals(quantityOut, that.quantityOut) &&
                 Objects.equals(quantity, that.quantity) &&
                 Objects.equals(locator, that.locator) &&
-                Objects.equals(locatorName, that.locatorName) &&
+                Objects.equals(locator_Name, that.locator_Name) &&
                 Objects.equals(locatorTo, that.locatorTo) &&
-                Objects.equals(locatorToName, that.locatorToName) &&
+                Objects.equals(locatorTo_Name, that.locatorTo_Name) &&
                 Objects.equals(altText, that.altText) &&
+                Objects.equals(lines, that.lines) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
@@ -227,6 +243,6 @@ public class TsmKWarehouseMovementLineEntity {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, movement, product, product_Name, quantityIn, quantityOut, quantity, locator, locatorName, locatorTo, locatorToName, altText, active, made, revised, purged);
+        return Objects.hash(id, reference, movement, product, product_Name, quantityIn, quantityOut, quantity, locator, locator_Name, locatorTo, locatorTo_Name, altText, lines, active, made, revised, purged);
     }
 }

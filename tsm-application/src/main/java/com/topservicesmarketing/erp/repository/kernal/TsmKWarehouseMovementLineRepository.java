@@ -1,8 +1,6 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseLocatorEntity;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseMovementEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseMovementLineEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
@@ -23,11 +21,13 @@ public interface TsmKWarehouseMovementLineRepository extends TsmXJpaRangeReposit
 
     List<TsmKWarehouseMovementLineEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseMovementLineEntity> findAllByMovementAndActiveEqualsOrderByIdDesc(Integer movement, Integer active);
+
     Page<TsmKWarehouseMovementLineEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKWarehouseMovementLineEntity> findAllByMovementEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseMovementEntity movement, Integer active, Pageable pageable);
+    Page<TsmKWarehouseMovementLineEntity> findAllByMovementEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer movement, Integer active, Pageable pageable);
 
-    Page<TsmKWarehouseMovementLineEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
+    Page<TsmKWarehouseMovementLineEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer product, Integer active, Pageable pageable);
 
     Page<TsmKWarehouseMovementLineEntity> findAllByLocatorEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseLocatorEntity locator, Integer active, Pageable pageable);
 

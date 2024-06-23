@@ -10,16 +10,16 @@ public class TsmKWarehouseMovementLineDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKWarehouseMovementDto movement;
+    private Integer movement;
     private TsmKProductDto product;
     private String product_Name;
     private Integer quantityIn;
     private Integer quantityOut;
     private Integer quantity;
     private TsmKWarehouseLocatorDto locator;
-    private String locatorName;
+    private String locator_Name;
     private TsmKWarehouseLocatorDto locatorTo;
-    private String locatorToName;
+    private String locatorTo_Name;
     private String altText;
     private Integer active;
     private Long made;
@@ -42,11 +42,11 @@ public class TsmKWarehouseMovementLineDto {
         this.reference = reference;
     }
 
-    public TsmKWarehouseMovementDto getMovement() {
+    public Integer getMovement() {
         return movement;
     }
 
-    public void setMovement(TsmKWarehouseMovementDto movement) {
+    public void setMovement(Integer movement) {
         this.movement = movement;
     }
 
@@ -98,12 +98,12 @@ public class TsmKWarehouseMovementLineDto {
         this.locator = locator;
     }
 
-    public String getLocatorName() {
-        return locatorName;
+    public String getLocator_Name() {
+        return locator_Name;
     }
 
-    public void setLocatorName(String locatorName) {
-        this.locatorName = locatorName;
+    public void setLocator_Name(String locator_Name) {
+        this.locator_Name = locator_Name;
     }
 
     public TsmKWarehouseLocatorDto getLocatorTo() {
@@ -114,12 +114,12 @@ public class TsmKWarehouseMovementLineDto {
         this.locatorTo = locatorTo;
     }
 
-    public String getLocatorToName() {
-        return locatorToName;
+    public String getLocatorTo_Name() {
+        return locatorTo_Name;
     }
 
-    public void setLocatorToName(String locatorToName) {
-        this.locatorToName = locatorToName;
+    public void setLocatorTo_Name(String locatorTo_Name) {
+        this.locatorTo_Name = locatorTo_Name;
     }
 
     public String getAltText() {

@@ -30,6 +30,8 @@ public interface TsmKWarehouseLocatorService {
 
     List<TsmKWarehouseLocatorDto> remove(List<TsmKWarehouseLocatorDto> dto);
 
+    List<TsmKWarehouseLocatorDto> findAll();
+
     List<TsmKWarehouseLocatorDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseLocatorDto> findByReferenceInOrderByIdDesc(Set<String> set);

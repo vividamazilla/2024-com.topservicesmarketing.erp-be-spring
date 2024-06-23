@@ -6,7 +6,6 @@ import com.topservicesmarketing.erp.dto.kernal.TsmKWarehouseReceiptDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKWarehouseReceiptLineDto;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseLocatorEntity;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseReceiptEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseReceiptLineEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKWarehouseReceiptLineRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
@@ -113,6 +112,11 @@ public class TsmKWarehouseReceiptLineServiceImpl implements TsmKWarehouseReceipt
     }
 
     @Override
+    public List<TsmKWarehouseReceiptLineDto> findAllByReceipt(TsmKWarehouseReceiptDto receipt) {
+        return map(repository.findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(receipt.getId(), 1));
+    }
+
+    @Override
     public List<TsmKWarehouseReceiptLineDto> findByIdInOrderByIdDesc(Set<Integer> set) {
         return map(repository.findAllById(set));
     }
@@ -129,9 +133,7 @@ public class TsmKWarehouseReceiptLineServiceImpl implements TsmKWarehouseReceipt
 
       @Override
     public Page<TsmKWarehouseReceiptLineDto> findByReceiptActivePurgedIsNullOrderByIdDesc(TsmKWarehouseReceiptDto receipt, Integer active, Integer page, Integer size) {
-        TsmKWarehouseReceiptEntity entity = new TsmKWarehouseReceiptEntity();
-        new ModelMapper().map(receipt, entity);
-        return map(repository.findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+        return map(repository.findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(receipt.getId(), active, new PageRequest(page, size)));
     }
 
       @Override

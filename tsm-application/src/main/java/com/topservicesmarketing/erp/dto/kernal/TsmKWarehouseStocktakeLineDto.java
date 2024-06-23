@@ -10,7 +10,7 @@ public class TsmKWarehouseStocktakeLineDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKWarehouseStocktakeDto stocktake;
+    private Integer stocktake;
     private TsmKWarehouseLocatorDto locator;
     private TsmKProductDto product;
     private String product_Name;
@@ -38,11 +38,11 @@ public class TsmKWarehouseStocktakeLineDto {
         this.reference = reference;
     }
 
-    public TsmKWarehouseStocktakeDto getStocktake() {
+    public Integer getStocktake() {
         return stocktake;
     }
 
-    public void setStocktake(TsmKWarehouseStocktakeDto stocktake) {
+    public void setStocktake(Integer stocktake) {
         this.stocktake = stocktake;
     }
 

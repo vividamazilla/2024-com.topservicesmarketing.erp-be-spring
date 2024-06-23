@@ -119,6 +119,26 @@ public class TsmKWarehouseStocktakeServiceImpl implements TsmKWarehouseStocktake
     }
 
     @Override
+    public List<TsmKWarehouseStocktakeDto> findAll() {
+        return map(repository.findAllByActiveEqualsOrderByIdDesc(1));
+    }
+
+    @Override
+    public List<TsmKWarehouseStocktakeDto> findAllByDocumentNumberWarehouse_NameStocktakeDateBetween(TsmKWarehouseStocktakeDto stocktakeDto, String dateFrom, String dateTo) throws ParseException {
+        if (dateFrom == null || dateFrom.length() == 0) dateFrom = "1970-01-01";
+        if (dateTo == null || dateTo.length() == 0) dateTo = "2099-12-31";
+        String param1 = stocktakeDto.getDocumentNumber();
+        param1 = param1 != null ? param1 : "";
+        String param2 = stocktakeDto.getWarehouse_Name();
+        param2 = param2 != null ? param2 : "";
+        return map(repository.findAllByDocumentNumberContainsIgnoreCaseAndWarehouse_NameContainsIgnoreCaseAndStocktakeDateBetweenAndActiveEqualsOrderByIdDesc(
+                param1, param2,
+                new java.sql.Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateFrom + " 00:00:00").getTime()),
+                new java.sql.Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTo + " 00:00:00").getTime()), 1)
+        );
+    }
+
+    @Override
     public Page<TsmKWarehouseStocktakeDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }

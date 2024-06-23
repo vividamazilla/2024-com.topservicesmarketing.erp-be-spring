@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
 import java.sql.Date;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -16,6 +18,10 @@ public class TsmKWarehouseMovementDto {
     private Integer lineCount;
     private Integer complete;
     private String altText;
+    private Integer user;
+    private List<TsmKWarehouseMovementLineDto> lines;
+    private List<TsmKWarehouseMovementLineDto> inLines;
+    private List<TsmKWarehouseMovementLineDto> outLines;
     private Integer active;
     private Long made;
     private Long revised;
@@ -75,6 +81,47 @@ public class TsmKWarehouseMovementDto {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
+    }
+
+    public List<TsmKWarehouseMovementLineDto> getInLines() {
+        return inLines;
+    }
+
+    public void setInLines(List<TsmKWarehouseMovementLineDto> inLines) {
+        this.inLines = inLines;
+    }
+
+    public List<TsmKWarehouseMovementLineDto> getOutLines() {
+        return outLines;
+    }
+
+    public void setOutLines(List<TsmKWarehouseMovementLineDto> outLines) {
+        this.outLines = outLines;
+    }
+
+    public List<TsmKWarehouseMovementLineDto> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseMovementLineDto> lines) {
+        this.lines = lines;
+        this.inLines = new ArrayList<>();
+        this.outLines = new ArrayList<>();
+        for (TsmKWarehouseMovementLineDto dto: lines) {
+            if (dto.getQuantityIn() != null && dto.getQuantityIn() > 0) {
+                inLines.add(dto);
+            } else if (dto.getQuantityOut() != null && dto.getQuantityOut() > 0) {
+                outLines.add(dto);
+            }
+        }
     }
 
     public Integer getActive() {

@@ -123,15 +123,18 @@ public class TsmKWarehouseStocktakeLineServiceImpl implements TsmKWarehouseStock
     }
 
     @Override
+    public List<TsmKWarehouseStocktakeLineDto> findByStocktakeOrderByIdDesc(TsmKWarehouseStocktakeDto stocktakeDto) {
+        return map(repository.findAllByStocktakeAndActiveEqualsOrderByIdDesc(stocktakeDto.getId(), 1));
+    }
+
+    @Override
     public Page<TsmKWarehouseStocktakeLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
       @Override
     public Page<TsmKWarehouseStocktakeLineDto> findByStocktakeActivePurgedIsNullOrderByIdDesc(TsmKWarehouseStocktakeDto stocktake, Integer active, Integer page, Integer size) {
-        TsmKWarehouseStocktakeEntity entity = new TsmKWarehouseStocktakeEntity();
-        new ModelMapper().map(stocktake, entity);
-        return map(repository.findAllByStocktakeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+        return map(repository.findAllByStocktakeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(stocktake.getId(), active, new PageRequest(page, size)));
     }
 
       @Override

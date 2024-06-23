@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -104,6 +105,18 @@ public class TsmKWarehouseMovementServiceImpl implements TsmKWarehouseMovementSe
         }
         List<TsmKWarehouseMovementEntity> entity = mapReversed(dto);
         return map(repository.saveAll(entity));
+    }
+
+    @Override
+    public List<TsmKWarehouseMovementDto> findAllByDocumentNumberMovementDateBetween(TsmKWarehouseMovementDto tsmKWarehouseMovementDto, String dateFrom, String dateTo) throws ParseException {
+        if (dateFrom == null || dateFrom.length() == 0) dateFrom = "1970-01-01";
+        if (dateTo == null || dateTo.length() == 0) dateTo = "2099-12-31";
+        String param1 = tsmKWarehouseMovementDto.getDocumentNumber();
+        param1 = param1 != null ? param1 : "";
+        return map(repository.findAllByDocumentNumberContainsIgnoreCaseAndMovementDateBetweenAndActiveEqualsOrderByIdDesc(
+                param1,
+                new java.sql.Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateFrom + " 00:00:00").getTime()),
+                new Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTo + " 00:00:00").getTime()), 1));
     }
 
     @Override

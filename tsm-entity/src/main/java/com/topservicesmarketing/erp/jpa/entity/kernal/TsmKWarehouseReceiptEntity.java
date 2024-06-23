@@ -1,8 +1,8 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 import java.sql.*;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -18,10 +18,12 @@ public class TsmKWarehouseReceiptEntity {
     private Date receiptDate;
     private Integer lineCount;
     private TsmKClientEntity client;
-    private String clientName;
+    private String client_Name;
     private Integer complete;
     private String altText;
+    private Integer user;
     private Integer active;
+    private List<TsmKWarehouseReceiptLineEntity> lines;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
@@ -88,12 +90,12 @@ public class TsmKWarehouseReceiptEntity {
 
     @Basic
     @Column(name = "client_name")
-    public String getClientName() {
-        return clientName;
+    public String getClient_Name() {
+        return client_Name;
     }
 
-    public void setClientName(String clientName) {
-        this.clientName = clientName;
+    public void setClient_Name(String clientName) {
+        this.client_Name = clientName;
     }
 
     @Basic
@@ -114,6 +116,29 @@ public class TsmKWarehouseReceiptEntity {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    @Basic
+    @Column(name = "user")
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
+    }
+
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "tsm_kWarehouseReceiptLine",
+            joinColumns = @JoinColumn(name = "receipt", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "id", referencedColumnName = "id"))
+    public List<TsmKWarehouseReceiptLineEntity> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseReceiptLineEntity> lines) {
+        this.lines = lines;
     }
 
     @Basic
@@ -168,9 +193,10 @@ public class TsmKWarehouseReceiptEntity {
                 Objects.equals(receiptDate, that.receiptDate) &&
                 Objects.equals(lineCount, that.lineCount) &&
                 Objects.equals(client, that.client) &&
-                Objects.equals(clientName, that.clientName) &&
+                Objects.equals(client_Name, that.client_Name) &&
                 Objects.equals(complete, that.complete) &&
                 Objects.equals(altText, that.altText) &&
+                Objects.equals(lines, that.lines) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
@@ -180,6 +206,6 @@ public class TsmKWarehouseReceiptEntity {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, documentNumber, receiptDate, lineCount, client, clientName, complete, altText, active, made, revised, purged);
+        return Objects.hash(id, reference, documentNumber, receiptDate, lineCount, client, client_Name, complete, altText, lines, active, made, revised, purged);
     }
 }

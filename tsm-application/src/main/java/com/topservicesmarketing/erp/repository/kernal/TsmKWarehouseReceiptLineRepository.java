@@ -23,9 +23,11 @@ public interface TsmKWarehouseReceiptLineRepository extends TsmXJpaRangeReposito
 
     List<TsmKWarehouseReceiptLineEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseReceiptLineEntity> findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer receipt, Integer active);
+
     Page<TsmKWarehouseReceiptLineEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKWarehouseReceiptLineEntity> findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseReceiptEntity receipt, Integer active, Pageable pageable);
+    Page<TsmKWarehouseReceiptLineEntity> findAllByReceiptEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer receipt, Integer active, Pageable pageable);
 
     Page<TsmKWarehouseReceiptLineEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
 

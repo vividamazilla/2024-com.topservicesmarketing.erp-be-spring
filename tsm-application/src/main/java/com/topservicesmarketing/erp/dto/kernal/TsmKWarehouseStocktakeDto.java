@@ -15,9 +15,10 @@ public class TsmKWarehouseStocktakeDto {
     private Date stocktakeDate;
     private Integer lineCount;
     private TsmKWarehouseDto warehouse;
-    private String warehouseName;
+    private String warehouse_Name;
     private Integer complete;
     private String altText;
+    private Integer user;
     private Integer active;
     private Long made;
     private Long revised;
@@ -71,12 +72,12 @@ public class TsmKWarehouseStocktakeDto {
         this.warehouse = warehouse;
     }
 
-    public String getWarehouseName() {
-        return warehouseName;
+    public String getWarehouse_Name() {
+        return warehouse_Name;
     }
 
-    public void setWarehouseName(String warehouseName) {
-        this.warehouseName = warehouseName;
+    public void setWarehouse_Name(String warehouse_Name) {
+        this.warehouse_Name = warehouse_Name;
     }
 
     public Integer getComplete() {
@@ -93,6 +94,14 @@ public class TsmKWarehouseStocktakeDto {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
     }
 
     public Integer getActive() {

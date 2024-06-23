@@ -22,6 +22,10 @@ public interface TsmKProductRepository extends TsmXJpaRangeRepository<TsmKProduc
 
     List<TsmKProductEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKProductEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active);
+
+    List<TsmKProductEntity> findAllByNameContainsIgnoreCaseOrInformationContainsIgnoreCaseAndActiveEqualsAndPurgedIsNullOrderByNameAsc(String name, String information, Integer active);
+
     Page<TsmKProductEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKProductEntity> findAllByProductTypeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmLProductTypeEntity productType, Integer active, Pageable pageable);

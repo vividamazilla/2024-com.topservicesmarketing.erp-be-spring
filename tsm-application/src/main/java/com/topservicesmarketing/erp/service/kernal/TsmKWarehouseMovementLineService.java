@@ -36,6 +36,8 @@ public interface TsmKWarehouseMovementLineService {
 
     List<TsmKWarehouseMovementLineDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseMovementLineDto> findAllByMovementOrderByIdDesc(TsmKWarehouseMovementDto movementDto);
+
     Page<TsmKWarehouseMovementLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKWarehouseMovementLineDto> findByMovementActivePurgedIsNullOrderByIdDesc(TsmKWarehouseMovementDto movement, Integer active, Integer page, Integer size);

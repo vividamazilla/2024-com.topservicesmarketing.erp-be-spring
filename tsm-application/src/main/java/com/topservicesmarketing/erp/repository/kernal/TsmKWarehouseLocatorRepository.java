@@ -21,6 +21,8 @@ public interface TsmKWarehouseLocatorRepository extends TsmXJpaRangeRepository<T
 
     List<TsmKWarehouseLocatorEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseLocatorEntity> findAllByActiveEqualsOrderByIdDesc(Integer active);
+
     Page<TsmKWarehouseLocatorEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
     Page<TsmKWarehouseLocatorEntity> findAllByWarehouseEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseEntity warehouse, Integer active, Pageable pageable);

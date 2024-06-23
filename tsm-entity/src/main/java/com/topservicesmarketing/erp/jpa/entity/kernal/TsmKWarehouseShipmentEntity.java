@@ -1,8 +1,8 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 import java.sql.*;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -18,9 +18,11 @@ public class TsmKWarehouseShipmentEntity {
     private Date shipmentDate;
     private Integer lineCount;
     private TsmKStoreEntity store;
-    private String storeName;
+    private String store_Name;
     private Integer complete;
     private String altText;
+    private Integer user;
+    private List<TsmKWarehouseShipmentLineEntity> lines;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -88,12 +90,12 @@ public class TsmKWarehouseShipmentEntity {
 
     @Basic
     @Column(name = "store_name")
-    public String getStoreName() {
-        return storeName;
+    public String getStore_Name() {
+        return store_Name;
     }
 
-    public void setStoreName(String storeName) {
-        this.storeName = storeName;
+    public void setStore_Name(String storeName) {
+        this.store_Name = storeName;
     }
 
     @Basic
@@ -114,6 +116,29 @@ public class TsmKWarehouseShipmentEntity {
 
     public void setAltText(String altText) {
         this.altText = altText;
+    }
+
+    @Basic
+    @Column(name = "user")
+    public Integer getUser() {
+        return user;
+    }
+
+    public void setUser(Integer user) {
+        this.user = user;
+    }
+
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "tsm_kWarehouseShipmentLine",
+            joinColumns = @JoinColumn(name = "shipment", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "id", referencedColumnName = "id"))
+    public List<TsmKWarehouseShipmentLineEntity> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseShipmentLineEntity> lines) {
+        this.lines = lines;
     }
 
     @Basic
@@ -168,9 +193,11 @@ public class TsmKWarehouseShipmentEntity {
                 Objects.equals(shipmentDate, that.shipmentDate) &&
                 Objects.equals(lineCount, that.lineCount) &&
                 Objects.equals(store, that.store) &&
-                Objects.equals(storeName, that.storeName) &&
+                Objects.equals(store_Name, that.store_Name) &&
                 Objects.equals(complete, that.complete) &&
                 Objects.equals(altText, that.altText) &&
+                Objects.equals(user, that.user) &&
+                Objects.equals(lines, that.lines) &&
                 Objects.equals(active, that.active) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
@@ -180,6 +207,6 @@ public class TsmKWarehouseShipmentEntity {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, documentNumber, shipmentDate, lineCount, store, storeName, complete, altText, active, made, revised, purged);
+        return Objects.hash(id, reference, documentNumber, shipmentDate, lineCount, store, store_Name, complete, altText, user, active, lines, made, revised, purged);
     }
 }

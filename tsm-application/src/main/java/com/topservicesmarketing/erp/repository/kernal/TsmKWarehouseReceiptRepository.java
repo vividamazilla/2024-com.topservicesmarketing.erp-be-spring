@@ -7,6 +7,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -20,6 +21,8 @@ public interface TsmKWarehouseReceiptRepository extends TsmXJpaRangeRepository<T
     List<TsmKWarehouseReceiptEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseReceiptEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+
+    List<TsmKWarehouseReceiptEntity> findAllByDocumentNumberContainsIgnoreCaseAndClient_NameContainsIgnoreCaseAndReceiptDateBetweenAndActiveEqualsOrderByIdDesc(String documentNumber, String clientName, Date from, Date to, Integer active);
 
     Page<TsmKWarehouseReceiptEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 

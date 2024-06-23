@@ -109,6 +109,11 @@ public class TsmKWarehouseLocatorServiceImpl implements TsmKWarehouseLocatorServ
     }
 
     @Override
+    public List<TsmKWarehouseLocatorDto> findAll() {
+        return map(repository.findAllByActiveEqualsOrderByIdDesc(1));
+    }
+
+    @Override
     public List<TsmKWarehouseLocatorDto> findByIdInOrderByIdDesc(Set<Integer> set) {
         return map(repository.findAllById(set));
     }

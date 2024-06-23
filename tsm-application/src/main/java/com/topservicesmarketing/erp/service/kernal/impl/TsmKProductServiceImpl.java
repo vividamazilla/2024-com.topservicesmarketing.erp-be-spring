@@ -121,6 +121,16 @@ public class TsmKProductServiceImpl implements TsmKProductService {
     }
 
     @Override
+    public List<TsmKProductDto> findAllOrderByNameAsc() {
+        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(1));
+    }
+
+    @Override
+    public List<TsmKProductDto> findByReNameOrInformationOrderByNameAsc(String name, String information) {
+        return map(repository.findAllByNameContainsIgnoreCaseOrInformationContainsIgnoreCaseAndActiveEqualsAndPurgedIsNullOrderByNameAsc(name, information, 1));
+    }
+
+    @Override
     public Page<TsmKProductDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
       return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }

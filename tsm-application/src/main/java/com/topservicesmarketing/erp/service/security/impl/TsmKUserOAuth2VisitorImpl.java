@@ -39,6 +39,9 @@ public class TsmKUserOAuth2VisitorImpl implements TsmKUserVisitor<User, RuntimeE
         if (account.getIdentity().equals(TsmKUserEntity.Identity.FM)) {
             grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_FM.getAuthority());
         }
+        if (account.getIdentity().equals(TsmKUserEntity.Identity.WAREHOUSE)) {
+            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_WAREHOUSE.getAuthority());
+        }
         return new User(account.getIdentifier(), sms != null ?
               new StandardPasswordEncoder().encode(sms) : account.getPassword(),
               account.getActivated() == 1 ? true : false,

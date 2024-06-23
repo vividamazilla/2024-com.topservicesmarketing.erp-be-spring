@@ -1,7 +1,6 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 import java.sql.*;
 import java.util.Objects;
 

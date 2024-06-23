@@ -10,7 +10,7 @@ public class TsmKWarehouseReceiptLineDto {
     @NotNull
     private Integer id;
     private String reference;
-    private TsmKWarehouseReceiptDto receipt;
+    private Integer receipt;
     private TsmKProductDto product;
     private String product_Name;
     private TsmKWarehouseLocatorDto locator;
@@ -40,11 +40,11 @@ public class TsmKWarehouseReceiptLineDto {
         this.reference = reference;
     }
 
-    public TsmKWarehouseReceiptDto getReceipt() {
+    public Integer getReceipt() {
         return receipt;
     }
 
-    public void setReceipt(TsmKWarehouseReceiptDto receipt) {
+    public void setReceipt(Integer receipt) {
         this.receipt = receipt;
     }
 

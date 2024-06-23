@@ -34,6 +34,8 @@ public interface TsmKWarehouseShipmentService {
 
     List<TsmKWarehouseShipmentDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseShipmentDto> findAllByDocumentNumberStore_NameReceiptDateBetween(TsmKWarehouseShipmentDto tsmKWarehouseShipmentDto, String dateFrom, String dateTo) throws ParseException;
+
     Page<TsmKWarehouseShipmentDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKWarehouseShipmentDto> findByStoreActivePurgedIsNullOrderByIdDesc(TsmKStoreDto store, Integer active, Integer page, Integer size);

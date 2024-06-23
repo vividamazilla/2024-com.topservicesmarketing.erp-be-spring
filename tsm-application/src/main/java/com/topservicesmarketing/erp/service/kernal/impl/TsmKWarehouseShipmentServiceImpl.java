@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -116,6 +117,20 @@ public class TsmKWarehouseShipmentServiceImpl implements TsmKWarehouseShipmentSe
     @Override
     public List<TsmKWarehouseShipmentDto> findByReferenceInOrderByIdDesc(Set<String> set) {
         return map(repository.findAllByReferenceInOrderByIdDesc(set));
+    }
+
+    @Override
+    public List<TsmKWarehouseShipmentDto> findAllByDocumentNumberStore_NameReceiptDateBetween(TsmKWarehouseShipmentDto tsmKWarehouseShipmentDto, String dateFrom, String dateTo) throws ParseException {
+        if (dateFrom == null || dateFrom.length() == 0) dateFrom = "1970-01-01";
+        if (dateTo == null || dateTo.length() == 0) dateTo = "2099-12-31";
+        String param1 = tsmKWarehouseShipmentDto.getDocumentNumber();
+        param1 = param1 != null ? param1 : "";
+        String param2 = tsmKWarehouseShipmentDto.getStore_Name();
+        param2 = param2 != null ? param2 : "";
+        return map(repository.findAllByDocumentNumberContainsIgnoreCaseAndStore_NameContainsIgnoreCaseAndShipmentDateBetweenAndActiveEqualsOrderByIdDesc(
+                param1, param2,
+                new java.sql.Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateFrom + " 00:00:00").getTime()),
+                new Date(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTo + " 00:00:00").getTime()), 1));
     }
 
     @Override

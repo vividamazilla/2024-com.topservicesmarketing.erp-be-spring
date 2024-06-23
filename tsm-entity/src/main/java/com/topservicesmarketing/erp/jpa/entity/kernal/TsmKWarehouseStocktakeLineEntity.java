@@ -13,7 +13,7 @@ public class TsmKWarehouseStocktakeLineEntity {
 
     private Integer id;
     private String reference;
-    private TsmKWarehouseStocktakeEntity stocktake;
+    private Integer stocktake;
     private TsmKWarehouseLocatorEntity locator;
     private TsmKProductEntity product;
     private String product_Name;
@@ -45,13 +45,13 @@ public class TsmKWarehouseStocktakeLineEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "stocktake")
-    public TsmKWarehouseStocktakeEntity getStocktake() {
+    @Basic
+    @Column(name = "stocktake")
+    public Integer getStocktake() {
         return stocktake;
     }
 
-    public void setStocktake(TsmKWarehouseStocktakeEntity stocktake) {
+    public void setStocktake(Integer stocktake) {
         this.stocktake = stocktake;
     }
 

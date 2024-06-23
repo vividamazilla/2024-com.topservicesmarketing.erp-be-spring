@@ -113,6 +113,11 @@ public class TsmKWarehouseShipmentLineServiceImpl implements TsmKWarehouseShipme
     }
 
     @Override
+    public List<TsmKWarehouseShipmentLineDto> findAllByShipment(TsmKWarehouseShipmentDto shipmentDto) {
+        return map(repository.findAllByShipmentAndActiveOrderByIdDesc(shipmentDto.getId(), 1));
+    }
+
+    @Override
     public List<TsmKWarehouseShipmentLineDto> findByIdInOrderByIdDesc(Set<Integer> set) {
         return map(repository.findAllById(set));
     }
@@ -129,9 +134,7 @@ public class TsmKWarehouseShipmentLineServiceImpl implements TsmKWarehouseShipme
 
       @Override
     public Page<TsmKWarehouseShipmentLineDto> findByShipmentActivePurgedIsNullOrderByIdDesc(TsmKWarehouseShipmentDto shipment, Integer active, Integer page, Integer size) {
-        TsmKWarehouseShipmentEntity entity = new TsmKWarehouseShipmentEntity();
-        new ModelMapper().map(shipment, entity);
-        return map(repository.findAllByShipmentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+        return map(repository.findAllByShipmentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(shipment.getId(), active, new PageRequest(page, size)));
     }
 
       @Override

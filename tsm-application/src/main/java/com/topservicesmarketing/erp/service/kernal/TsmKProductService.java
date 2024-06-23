@@ -35,6 +35,11 @@ public interface TsmKProductService {
 
     List<TsmKProductDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKProductDto> findAllOrderByNameAsc();
+
+    List<TsmKProductDto> findByReNameOrInformationOrderByNameAsc(String name, String information);
+
+
     Page<TsmKProductDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKProductDto> findByProductTypeActivePurgedIsNullOrderByIdDesc(TsmLProductTypeDto productType, Integer active, Integer page, Integer size);

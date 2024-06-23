@@ -23,9 +23,11 @@ public interface TsmKWarehouseStocktakeLineRepository extends TsmXJpaRangeReposi
 
     List<TsmKWarehouseStocktakeLineEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseStocktakeLineEntity> findAllByStocktakeAndActiveEqualsOrderByIdDesc(Integer stocktake, Integer active);
+
     Page<TsmKWarehouseStocktakeLineEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKWarehouseStocktakeLineEntity> findAllByStocktakeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseStocktakeEntity stocktake, Integer active, Pageable pageable);
+    Page<TsmKWarehouseStocktakeLineEntity> findAllByStocktakeEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer stocktake, Integer active, Pageable pageable);
 
     Page<TsmKWarehouseStocktakeLineEntity> findAllByLocatorEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseLocatorEntity locator, Integer active, Pageable pageable);
 

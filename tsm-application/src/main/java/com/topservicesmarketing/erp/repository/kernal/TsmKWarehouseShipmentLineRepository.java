@@ -23,9 +23,11 @@ public interface TsmKWarehouseShipmentLineRepository extends TsmXJpaRangeReposit
 
     List<TsmKWarehouseShipmentLineEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
+    List<TsmKWarehouseShipmentLineEntity> findAllByShipmentAndActiveOrderByIdDesc(Integer shipment, Integer active);
+
     Page<TsmKWarehouseShipmentLineEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 
-    Page<TsmKWarehouseShipmentLineEntity> findAllByShipmentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKWarehouseShipmentEntity shipment, Integer active, Pageable pageable);
+    Page<TsmKWarehouseShipmentLineEntity> findAllByShipmentEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer shipment, Integer active, Pageable pageable);
 
     Page<TsmKWarehouseShipmentLineEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
 

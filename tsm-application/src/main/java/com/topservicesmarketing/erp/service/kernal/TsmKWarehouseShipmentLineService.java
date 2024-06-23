@@ -32,6 +32,8 @@ public interface TsmKWarehouseShipmentLineService {
 
     List<TsmKWarehouseShipmentLineDto> remove(List<TsmKWarehouseShipmentLineDto> dto);
 
+    List<TsmKWarehouseShipmentLineDto> findAllByShipment(TsmKWarehouseShipmentDto shipmentDto);
+
     List<TsmKWarehouseShipmentLineDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
     List<TsmKWarehouseShipmentLineDto> findByReferenceInOrderByIdDesc(Set<String> set);

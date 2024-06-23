@@ -4,9 +4,7 @@ import com.topservicesmarketing.erp.dto.kernal.TsmKProductDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKWarehouseLocatorDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKWarehouseMovementDto;
 import com.topservicesmarketing.erp.dto.kernal.TsmKWarehouseMovementLineDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseLocatorEntity;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseMovementEntity;
 import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKWarehouseMovementLineEntity;
 import com.topservicesmarketing.erp.repository.kernal.TsmKWarehouseMovementLineRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
@@ -123,22 +121,23 @@ public class TsmKWarehouseMovementLineServiceImpl implements TsmKWarehouseMoveme
     }
 
     @Override
+    public List<TsmKWarehouseMovementLineDto> findAllByMovementOrderByIdDesc(TsmKWarehouseMovementDto movementDto) {
+        return map(repository.findAllByMovementAndActiveEqualsOrderByIdDesc(movementDto.getId(), 1));
+    }
+
+    @Override
     public Page<TsmKWarehouseMovementLineDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
         return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
     }
 
       @Override
     public Page<TsmKWarehouseMovementLineDto> findByMovementActivePurgedIsNullOrderByIdDesc(TsmKWarehouseMovementDto movement, Integer active, Integer page, Integer size) {
-        TsmKWarehouseMovementEntity entity = new TsmKWarehouseMovementEntity();
-        new ModelMapper().map(movement, entity);
-        return map(repository.findAllByMovementEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+        return map(repository.findAllByMovementEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(movement.getId(), active, new PageRequest(page, size)));
     }
 
       @Override
     public Page<TsmKWarehouseMovementLineDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
-        TsmKProductEntity entity = new TsmKProductEntity();
-        new ModelMapper().map(product, entity);
-        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(product.getId(), active, new PageRequest(page, size)));
     }
 
       @Override

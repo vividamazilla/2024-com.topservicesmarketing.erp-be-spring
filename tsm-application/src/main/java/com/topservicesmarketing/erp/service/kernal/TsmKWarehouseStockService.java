@@ -35,6 +35,12 @@ public interface TsmKWarehouseStockService {
 
     List<TsmKWarehouseStockDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
+    Long countByActivePurgedIsNull(Integer active);
+
+    List<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdAsc(Integer active);
+
+    List<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdDesc(Integer active);
+
     Page<TsmKWarehouseStockDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 
     Page<TsmKWarehouseStockDto> findByLocatorActivePurgedIsNullOrderByIdDesc(TsmKWarehouseLocatorDto locator, Integer active, Integer page, Integer size);

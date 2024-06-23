@@ -13,8 +13,8 @@ public class TsmKWarehouseReceiptLineEntity {
 
     private Integer id;
     private String reference;
-    private TsmKWarehouseReceiptEntity receipt;
-    private Integer product;
+    private Integer receipt;
+    private TsmKProductEntity product;
     private String product_Name;
     private TsmKWarehouseLocatorEntity locator;
     private Integer quantityExpected;
@@ -47,23 +47,23 @@ public class TsmKWarehouseReceiptLineEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "receipt")
-    public TsmKWarehouseReceiptEntity getReceipt() {
+    @Basic
+    @Column(name = "receipt")
+    public Integer getReceipt() {
         return receipt;
     }
 
-    public void setReceipt(TsmKWarehouseReceiptEntity receipt) {
+    public void setReceipt(Integer receipt) {
         this.receipt = receipt;
     }
 
-    @Basic
-    @Column(name = "product")
-    public Integer getProduct() {
+    @OneToOne
+    @JoinColumn(name = "product")
+    public TsmKProductEntity getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductEntity product) {
         this.product = product;
     }
 

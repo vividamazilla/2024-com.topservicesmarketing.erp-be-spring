@@ -13,7 +13,7 @@ public class TsmKWarehouseShipmentLineEntity {
 
     private Integer id;
     private String reference;
-    private TsmKWarehouseShipmentEntity shipment;
+    private Integer shipment;
     private TsmKProductEntity product;
     private String product_Name;
     private TsmKWarehouseLocatorEntity locator;
@@ -47,13 +47,13 @@ public class TsmKWarehouseShipmentLineEntity {
         this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "shipment")
-    public TsmKWarehouseShipmentEntity getShipment() {
+    @Basic
+    @Column(name = "shipment")
+    public Integer getShipment() {
         return shipment;
     }
 
-    public void setShipment(TsmKWarehouseShipmentEntity shipment) {
+    public void setShipment(Integer shipment) {
         this.shipment = shipment;
     }
 
