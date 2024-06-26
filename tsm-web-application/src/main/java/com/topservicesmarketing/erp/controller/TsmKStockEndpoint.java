@@ -142,7 +142,7 @@ public class TsmKStockEndpoint {
         //set up the receipt to be saved
         TsmKClientDto clientDto = tsmKClientService.find(receiptDto.getClient().getId());
         if (clientDto == null){
-            throw new TsmException(TsmErrors.TSM_K_Client_NOT_EXISTS); // Client not exists
+            throw new TsmException(TsmErrors.TSM_K_CLIENT_NOT_EXISTS); // Client not exists
         }
         receiptDto.setClient(clientDto);
         receiptDto.setClient_Name(clientDto.getName());
@@ -272,8 +272,14 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
         }
 
-        for (TsmKWarehouseShipmentLineDto dto: shipmentLineDtoList) {
-            // to be completed
+        for (TsmKWarehouseShipmentLineDto lineDto: shipmentLineDtoList) {
+            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
+            stockDto.setLocator(lineDto.getLocator());
+            stockDto.setProduct(lineDto.getProduct());
+            stockDto.setProduct_Name(lineDto.getProduct_Name());
+            stockDto.setQuantity(-lineDto.getQuantityExcepted()); // QuantityScanned
+            stockDto.setActive(lineDto.getActive());
+            tsmKWarehouseStockService.save(stockDto);
         }
 
 
