@@ -2,6 +2,7 @@ package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
 import java.sql.*;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -22,6 +23,7 @@ public class TsmKWarehouseStocktakeEntity {
     private String altText;
     private Integer user;
     private Integer active;
+    private List<TsmKWarehouseStocktakeLineEntity> lines;
     private Timestamp made;
     private Timestamp revised;
     private Timestamp purged;
@@ -136,6 +138,19 @@ public class TsmKWarehouseStocktakeEntity {
         this.active = active;
     }
 
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "tsm_kWarehouseStocktakeLine",
+            joinColumns = @JoinColumn(name = "stocktake", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "id", referencedColumnName = "id"))
+    public List<TsmKWarehouseStocktakeLineEntity> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseStocktakeLineEntity> lines) {
+        this.lines = lines;
+    }
+
     @Basic
     @Column(name = "made")
     public Timestamp getMade() {
@@ -183,6 +198,7 @@ public class TsmKWarehouseStocktakeEntity {
                 Objects.equals(altText, that.altText) &&
                 Objects.equals(user, that.user) &&
                 Objects.equals(active, that.active) &&
+                Objects.equals(lines, that.lines) &&
                 Objects.equals(made, that.made) &&
                 Objects.equals(revised, that.revised) &&
                 Objects.equals(purged, that.purged) &&
@@ -191,6 +207,6 @@ public class TsmKWarehouseStocktakeEntity {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, reference, documentNumber, stocktakeDate, lineCount, warehouse, warehouse_Name, complete, altText, user, active, made, revised, purged);
+        return Objects.hash(id, reference, documentNumber, stocktakeDate, lineCount, warehouse, warehouse_Name, complete, altText, lines, user, active, made, revised, purged);
     }
 }

@@ -130,11 +130,11 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/receipt", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseReceipt")
     public void saveReceipt(@RequestBody TsmKWarehouseReceiptDto receipt) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+        if (receipt == null || receipt.getReference() == null) {
+            throw new TsmException(TsmErrors.TSM_K_RECEIPT_NOT_EXISTS);
+        }
 
         TsmKWarehouseReceiptDto receiptDto = tsmKWarehouseReceiptService.find(receipt.getReference());
-
         if (receiptDto == null) {
             throw new TsmException(TsmErrors.TSM_K_RECEIPT_NOT_EXISTS);
         }
@@ -144,13 +144,10 @@ public class TsmKStockEndpoint {
         if (clientDto == null){
             throw new TsmException(TsmErrors.TSM_K_CLIENT_NOT_EXISTS); // Client not exists
         }
-        receiptDto.setClient(clientDto);
-        receiptDto.setClient_Name(clientDto.getName());
-        receiptDto.setUser(kUserDto.getId());
-        receiptDto.setDocumentNumber(receipt.getDocumentNumber() != null ? receipt.getDocumentNumber() : "");
-        receiptDto.setReceiptDate(receipt.getReceiptDate()); // set as present at default
-        receiptDto.setLineCount(receiptDto.getLineCount() != null ? receipt.getLineCount() : 0);
-        receiptDto.setComplete(receiptDto.getComplete() != null ? receipt.getComplete() : 0);
+
+        receiptDto.setLineCount(receipt.getLineCount());
+        receiptDto.setLines(receipt.getLines());
+        receiptDto.setComplete(receipt.getComplete() != null ? receipt.getComplete() : 0);
         receiptDto.setActive(1);
 
         receiptDto = tsmKWarehouseReceiptService.save(receipt);
@@ -175,13 +172,12 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseReceiptLineDto> receiptLineDtoList = tsmKWarehouseReceiptLineService.findAllByReceipt(receiptDto);
 
         for(TsmKWarehouseReceiptLineDto lineDto: receiptLineDtoList) {
-            // To be added: may have to consider the case that the same stock already exist in the target locator, so just update the quantity
             // To be added: consider the case of invalid input and throw an exception
             TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
             stockDto.setLocator(lineDto.getLocator());
             stockDto.setProduct(lineDto.getProduct());
             stockDto.setProduct_Name(lineDto.getProduct_Name());
-            stockDto.setQuantity(lineDto.getQuantityExpected()); // QuantityScanned
+            stockDto.setQuantity(lineDto.getQuantityScanned() != null ? lineDto.getQuantityScanned():lineDto.getQuantityExpected()); // QuantityScanned
             stockDto.setActive(lineDto.getActive());
             tsmKWarehouseStockService.save(stockDto);
         }
@@ -233,21 +229,18 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/shipment", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseShipment")
     public void saveShipment(@RequestBody TsmKWarehouseShipmentDto shipment) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+        if (shipment == null || shipment.getReference() == null){
+            throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
+        }
 
-        TsmKStoreDto storeDto = tsmKStoreService.find(shipment.getReference()); // get store from service by reference or id
-        if (storeDto == null) {
+        TsmKWarehouseShipmentDto shipmentDto = tsmKWarehouseShipmentService.find(shipment.getReference()); // get store from service by reference or id
+        if (shipmentDto == null) {
             throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS); // should be TsmKStore not exists
         }
 
-        TsmKWarehouseShipmentDto shipmentDto = new TsmKWarehouseShipmentDto();
-        shipmentDto.setUser(kUserDto.getId());
-        shipmentDto.setStore(storeDto);
-        shipmentDto.setDocumentNumber(shipment.getDocumentNumber() != null ? shipment.getDocumentNumber() : ""); // empty string by default but cannot be null
-        shipmentDto.setShipmentDate(shipment.getShipmentDate()); // set as present?
-        shipmentDto.setLineCount(shipment.getLineCount() != null ? shipment.getLineCount() : 0);
-        shipmentDto.setComplete(0);
+        shipmentDto.setLineCount(shipment.getLineCount());
+        shipmentDto.setLines(shipment.getLines());
+        shipmentDto.setComplete(shipment.getComplete() != null ? shipment.getComplete() : 0);
         shipmentDto.setActive(1);
 
         shipmentDto = tsmKWarehouseShipmentService.save(shipmentDto);
@@ -354,8 +347,6 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/movement", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseMovement")
     public void saveMovement(@RequestBody TsmKWarehouseMovementDto movement) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
         if (movement == null || movement.getReference() == null) {
             throw new TsmException(TsmErrors.TSM_K_MOVEMENT_NOT_EXISTS); // invalid input
@@ -370,14 +361,15 @@ public class TsmKStockEndpoint {
         if (movementDto.getMovementDate() == null) {
             throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
         }
+
         movementDto.setLineCount(movement.getLineCount());
+        movementDto.setLines(movement.getLines());
+        movementDto.setInLines(movement.getInLines());
+        movementDto.setOutLines(movement.getOutLines());
         movementDto.setComplete(movement.getComplete() != null ? movement.getComplete() : 0);
-        movementDto.setUser(kUserDto.getId());
         movementDto.setActive(1);
 
         movementDto = tsmKWarehouseMovementService.save(movementDto);
-        movementDto = tsmKWarehouseMovementService.find(movementDto.getId());
-
         // return
     }
 
@@ -482,7 +474,7 @@ public class TsmKStockEndpoint {
         TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
         if (stocktake == null || stocktake.getReference() == null) {
-            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
+            throw new TsmException(TsmErrors.TSM_K_STOCKTAKE_NOT_EXISTS);
         }
         TsmKWarehouseStocktakeDto stocktakeDto = tsmKWarehouseStocktakeService.find(stocktake.getReference());
         if (stocktakeDto == null) {
@@ -494,10 +486,11 @@ public class TsmKStockEndpoint {
         if (warehouseDto == null) {
 //            throw new TsmException(TsmErrors.TSM_K_Warehouse_NOT_EXISTS);
         }
-        stocktakeDto.setWarehouse(warehouseDto);
-        stocktakeDto.setWarehouse_Name(warehouseDto.getName());
-        stocktakeDto.setDocumentNumber(stocktakeDto.getDocumentNumber() != null ? stocktakeDto.getDocumentNumber() : "");
+//        stocktakeDto.setWarehouse(warehouseDto);
+//        stocktakeDto.setWarehouse_Name(warehouseDto.getName());
+//        stocktakeDto.setDocumentNumber(stocktakeDto.getDocumentNumber() != null ? stocktakeDto.getDocumentNumber() : "");
         stocktakeDto.setLineCount(stocktakeDto.getLineCount() != null ? stocktakeDto.getLineCount() : 0);
+        stocktakeDto.setLines(stocktake.getLines());
         stocktakeDto.setComplete(stocktakeDto.getComplete() != null ? stocktakeDto.getComplete() : 0);
         stocktakeDto.setUser(kUserDto.getId());
         stocktakeDto.setActive(1);
