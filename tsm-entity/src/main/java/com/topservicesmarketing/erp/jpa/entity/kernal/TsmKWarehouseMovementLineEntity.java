@@ -15,7 +15,7 @@ public class TsmKWarehouseMovementLineEntity {
     private Integer id;
     private String reference;
     private Integer movement;
-    private Integer product;
+    private TsmKProductEntity product;
     private String product_Name;
     private Integer quantityIn;
     private Integer quantityOut;
@@ -61,13 +61,13 @@ public class TsmKWarehouseMovementLineEntity {
         this.movement = movement;
     }
 
-    @Basic
+    @OneToOne
     @Column(name = "product")
-    public Integer getProduct() {
+    public TsmKProductEntity getProduct() {
         return product;
     }
 
-    public void setProduct(Integer product) {
+    public void setProduct(TsmKProductEntity product) {
         this.product = product;
     }
 

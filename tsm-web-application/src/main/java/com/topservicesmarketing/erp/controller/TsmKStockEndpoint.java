@@ -130,6 +130,9 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/receipt", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseReceipt")
     public void saveReceipt(@RequestBody TsmKWarehouseReceiptDto receipt) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
         if (receipt == null || receipt.getReference() == null) {
             throw new TsmException(TsmErrors.TSM_K_RECEIPT_NOT_EXISTS);
         }
@@ -145,10 +148,16 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_K_CLIENT_NOT_EXISTS); // Client not exists
         }
 
+        receiptDto.setClient(clientDto);
+        receiptDto.setClient_Name(clientDto.getName());
+        receiptDto.setUser(kUserDto.getId());
+        receiptDto.setDocumentNumber(receipt.getDocumentNumber() != null ? receipt.getDocumentNumber() : "");
+        receiptDto.setReceiptDate(receipt.getReceiptDate()); // set as present at default
         receiptDto.setLineCount(receipt.getLineCount());
         receiptDto.setLines(receipt.getLines());
         receiptDto.setComplete(receipt.getComplete() != null ? receipt.getComplete() : 0);
         receiptDto.setActive(1);
+        receiptDto.setMade(receipt.getMade());
 
         receiptDto = tsmKWarehouseReceiptService.save(receipt);
         // return
@@ -229,6 +238,9 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/shipment", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseShipment")
     public void saveShipment(@RequestBody TsmKWarehouseShipmentDto shipment) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
         if (shipment == null || shipment.getReference() == null){
             throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
         }
@@ -238,10 +250,21 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS); // should be TsmKStore not exists
         }
 
+        TsmKStoreDto storeDto = tsmKStoreService.find(shipment.getStore().getId());
+        if (storeDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_STORE_NOT_EXISTS);
+        }
+
+        shipmentDto.setStore(storeDto);
+        shipmentDto.setStore_Name(storeDto.getName());
+        shipmentDto.setUser(kUserDto.getId());
+        shipmentDto.setDocumentNumber(shipment.getDocumentNumber() != null ? shipment.getDocumentNumber() : "");
+        shipmentDto.setShipmentDate(shipment.getShipmentDate()); // set as present at default
         shipmentDto.setLineCount(shipment.getLineCount());
         shipmentDto.setLines(shipment.getLines());
         shipmentDto.setComplete(shipment.getComplete() != null ? shipment.getComplete() : 0);
         shipmentDto.setActive(1);
+        shipmentDto.setMade(shipment.getMade() != null ? shipment.getMade() : 0);
 
         shipmentDto = tsmKWarehouseShipmentService.save(shipmentDto);
         // return
@@ -347,6 +370,8 @@ public class TsmKStockEndpoint {
     @RequestMapping(value = "/movement", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseMovement")
     public void saveMovement(@RequestBody TsmKWarehouseMovementDto movement) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
         if (movement == null || movement.getReference() == null) {
             throw new TsmException(TsmErrors.TSM_K_MOVEMENT_NOT_EXISTS); // invalid input
@@ -362,6 +387,7 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
         }
 
+        movementDto.setUser(kUserDto.getId());
         movementDto.setLineCount(movement.getLineCount());
         movementDto.setLines(movement.getLines());
         movementDto.setInLines(movement.getInLines());
