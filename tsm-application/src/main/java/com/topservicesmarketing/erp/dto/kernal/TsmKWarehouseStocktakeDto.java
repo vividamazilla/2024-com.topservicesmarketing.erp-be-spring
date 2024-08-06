@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
 import java.sql.Date;
+import java.util.List;
 import javax.validation.constraints.NotNull;
 
 /**
@@ -16,6 +17,7 @@ public class TsmKWarehouseStocktakeDto {
     private Integer lineCount;
     private TsmKWarehouseDto warehouse;
     private String warehouse_Name;
+    private List<TsmKWarehouseStocktakeDto> lines;
     private Integer complete;
     private String altText;
     private Integer user;
@@ -78,6 +80,14 @@ public class TsmKWarehouseStocktakeDto {
 
     public void setWarehouse_Name(String warehouse_Name) {
         this.warehouse_Name = warehouse_Name;
+    }
+
+    public List<TsmKWarehouseStocktakeDto> getLines() {
+        return lines;
+    }
+
+    public void setLines(List<TsmKWarehouseStocktakeDto> lines) {
+        this.lines = lines;
     }
 
     public Integer getComplete() {

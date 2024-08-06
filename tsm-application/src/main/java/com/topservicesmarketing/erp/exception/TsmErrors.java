@@ -38,6 +38,7 @@ public enum TsmErrors {
     TSM_K_STOCKTAKE_NOT_EXISTS(8029),
     TSM_K_STOCKTAKE_ALREADY_COMPLETED(8030),
     TSM_K_CLIENT_NOT_EXISTS(8031),
+    TSM_K_STORE_NOT_EXISTS(8032)
     ;
 
     private Integer code;
