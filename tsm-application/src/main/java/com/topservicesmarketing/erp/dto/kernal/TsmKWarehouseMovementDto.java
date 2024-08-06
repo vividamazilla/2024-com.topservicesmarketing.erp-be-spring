@@ -115,7 +115,7 @@ public class TsmKWarehouseMovementDto {
         this.lines = lines;
         this.inLines = new ArrayList<>();
         this.outLines = new ArrayList<>();
-        for (TsmKWarehouseMovementLineDto dto: lines) {
+        if (lines != null) for (TsmKWarehouseMovementLineDto dto: lines) {
             if (dto.getQuantityIn() != null && dto.getQuantityIn() > 0) {
                 inLines.add(dto);
             } else if (dto.getQuantityOut() != null && dto.getQuantityOut() > 0) {

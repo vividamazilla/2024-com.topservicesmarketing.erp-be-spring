@@ -142,7 +142,7 @@ public class TsmKStockEndpoint {
         //set up the receipt to be saved
         TsmKClientDto clientDto = tsmKClientService.find(receiptDto.getClient().getId());
         if (clientDto == null){
-            throw new TsmException(TsmErrors.TSM_K_Client_NOT_EXISTS); // Client not exists
+            throw new TsmException(TsmErrors.TSM_K_CLIENT_NOT_EXISTS); // Client not exists
         }
         receiptDto.setClient(clientDto);
         receiptDto.setClient_Name(clientDto.getName());
