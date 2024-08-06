@@ -159,6 +159,30 @@ public class TsmKStockEndpoint {
         receiptDto.setActive(1);
         receiptDto.setMade(receipt.getMade());
 
+        /// Debugging: Log the values before saving
+        System.out.println("The receiptDto to be saved:");
+        System.out.println("ID: " + receiptDto.getId());
+        System.out.println("Reference: " + receiptDto.getReference());
+        System.out.println("Document Number: " + receiptDto.getDocumentNumber());
+        System.out.println("Receipt Date: " + receiptDto.getReceiptDate());
+        System.out.println("Line Count: " + receiptDto.getLineCount());
+        System.out.println("Client: " + receiptDto.getClient().getId() + " - " + receiptDto.getClient().getName());
+        System.out.println("User ID: " + receiptDto.getUser());
+        System.out.println("Client Name: " + receiptDto.getClient_Name());
+        System.out.println("Active: " + receiptDto.getActive());
+        System.out.println("Lines: " + receiptDto.getLines());
+
+        for (TsmKWarehouseReceiptLineDto line : receiptDto.getLines()) {
+            System.out.println("Line ID: " + line.getId());
+            System.out.println("Line Reference: " + line.getReference());
+            System.out.println("Receipt ID: " + line.getReceipt());
+            System.out.println("Product: " + line.getProduct().getId() + " - " + line.getProduct().getName());
+            System.out.println("Locator: " + line.getLocator().getId() + " - " + line.getLocator().getName());
+            System.out.println("Quantity Expected: " + line.getQuantityExpected());
+            System.out.println("Quantity Scanned: " + line.getQuantityScanned());
+            System.out.println("Line number: " + line.getLineNumber());
+        }
+
         receiptDto = tsmKWarehouseReceiptService.save(receipt);
         // return
     }
