@@ -62,7 +62,7 @@ public class TsmKWarehouseMovementLineEntity {
     }
 
     @OneToOne
-    @Column(name = "product")
+    @JoinColumn(name = "product")
     public TsmKProductEntity getProduct() {
         return product;
     }
