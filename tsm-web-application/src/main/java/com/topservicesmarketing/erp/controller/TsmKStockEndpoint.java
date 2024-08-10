@@ -129,7 +129,7 @@ public class TsmKStockEndpoint {
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
     @RequestMapping(value = "/receipt", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseReceipt")
-    public void saveReceipt(@RequestBody TsmKWarehouseReceiptDto receipt) {
+    public TsmKWarehouseReceiptDto saveReceipt(@RequestBody TsmKWarehouseReceiptDto receipt) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
@@ -155,36 +155,24 @@ public class TsmKStockEndpoint {
         receiptDto.setReceiptDate(receipt.getReceiptDate()); // set as present at default
         receiptDto.setLineCount(receipt.getLineCount());
         receiptDto.setLines(receipt.getLines());
-        receiptDto.setComplete(receipt.getComplete() != null ? receipt.getComplete() : 0);
-        receiptDto.setActive(1);
-        receiptDto.setMade(receipt.getMade());
+//        receiptDto.setComplete(receipt.getComplete() != null ? receipt.getComplete() : 0);
+//        receiptDto.setActive(1);
+//        receiptDto.setMade(receipt.getMade());
 
-        /// Debugging: Log the values before saving
-        System.out.println("The receiptDto to be saved:");
-        System.out.println("ID: " + receiptDto.getId());
-        System.out.println("Reference: " + receiptDto.getReference());
-        System.out.println("Document Number: " + receiptDto.getDocumentNumber());
-        System.out.println("Receipt Date: " + receiptDto.getReceiptDate());
-        System.out.println("Line Count: " + receiptDto.getLineCount());
-        System.out.println("Client: " + receiptDto.getClient().getId() + " - " + receiptDto.getClient().getName());
-        System.out.println("User ID: " + receiptDto.getUser());
-        System.out.println("Client Name: " + receiptDto.getClient_Name());
-        System.out.println("Active: " + receiptDto.getActive());
-        System.out.println("Lines: " + receiptDto.getLines());
-
-        for (TsmKWarehouseReceiptLineDto line : receiptDto.getLines()) {
-            System.out.println("Line ID: " + line.getId());
-            System.out.println("Line Reference: " + line.getReference());
-            System.out.println("Receipt ID: " + line.getReceipt());
-            System.out.println("Product: " + line.getProduct().getId() + " - " + line.getProduct().getName());
-            System.out.println("Locator: " + line.getLocator().getId() + " - " + line.getLocator().getName());
-            System.out.println("Quantity Expected: " + line.getQuantityExpected());
-            System.out.println("Quantity Scanned: " + line.getQuantityScanned());
-            System.out.println("Line number: " + line.getLineNumber());
+        List<TsmKWarehouseReceiptLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseReceiptLineDto lineDto: receiptDto.getLines()) {
+            TsmKWarehouseReceiptLineDto tmp = tsmKWarehouseReceiptLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
         }
-
-        receiptDto = tsmKWarehouseReceiptService.save(receipt);
-        // return
+        receiptDto.setLines(null);
+        tsmKWarehouseReceiptService.save(receiptDto);
+        tsmKWarehouseReceiptLineService.save(newList);
+        return tsmKWarehouseReceiptService.find(receiptDto.getReference());
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")

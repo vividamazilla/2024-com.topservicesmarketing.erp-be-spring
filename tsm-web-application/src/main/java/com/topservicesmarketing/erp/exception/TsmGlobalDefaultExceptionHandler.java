@@ -96,7 +96,7 @@ public class TsmGlobalDefaultExceptionHandler {
         TsmXExceptionDto response = new TsmXExceptionDto();
         response.setSeverity(TsmXExceptionEntity.Severity.MAJOR);
         response.setCode(TsmErrors.TSM_INTERNAL_SERVER_ERROR.getCode());
-        response.setMessage(ex.getMessage());
+        response.setMessage(ex.getMessage() != null ? ex.getMessage() : "");
         response.setLocalized(ex.getLocalizedMessage());
         response.setStacktrace(ExceptionUtils.getStackTrace(ex));
         response.setEndpoint(request.getServletPath());
