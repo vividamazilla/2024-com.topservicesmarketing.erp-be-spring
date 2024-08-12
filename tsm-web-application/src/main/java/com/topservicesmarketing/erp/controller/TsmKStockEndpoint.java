@@ -199,10 +199,11 @@ public class TsmKStockEndpoint {
             stockDto.setProduct(lineDto.getProduct());
             stockDto.setProduct_Name(lineDto.getProduct_Name());
             stockDto.setQuantity(lineDto.getQuantityScanned() != null ? lineDto.getQuantityScanned():lineDto.getQuantityExpected()); // QuantityScanned
-            stockDto.setActive(lineDto.getActive());
+            stockDto.setActive(1);
             tsmKWarehouseStockService.save(stockDto);
         }
 
+        receiptDto.setLines(null);
         receiptDto.setComplete(1);
         tsmKWarehouseReceiptService.save(receiptDto);
     }
@@ -249,7 +250,7 @@ public class TsmKStockEndpoint {
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
     @RequestMapping(value = "/shipment", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseShipment")
-    public void saveShipment(@RequestBody TsmKWarehouseShipmentDto shipment) {
+    public TsmKWarehouseShipmentDto saveShipment(@RequestBody TsmKWarehouseShipmentDto shipment) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
@@ -274,12 +275,25 @@ public class TsmKStockEndpoint {
         shipmentDto.setShipmentDate(shipment.getShipmentDate()); // set as present at default
         shipmentDto.setLineCount(shipment.getLineCount());
         shipmentDto.setLines(shipment.getLines());
-        shipmentDto.setComplete(shipment.getComplete() != null ? shipment.getComplete() : 0);
-        shipmentDto.setActive(1);
-        shipmentDto.setMade(shipment.getMade() != null ? shipment.getMade() : 0);
+//        shipmentDto.setComplete(shipment.getComplete() != null ? shipment.getComplete() : 0);
+//        shipmentDto.setActive(1);
+//        shipmentDto.setMade(shipment.getMade() != null ? shipment.getMade() : 0);
 
-        shipmentDto = tsmKWarehouseShipmentService.save(shipmentDto);
-        // return
+        List<TsmKWarehouseShipmentLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseShipmentLineDto lineDto: shipmentDto.getLines()) {
+            TsmKWarehouseShipmentLineDto tmp = tsmKWarehouseShipmentLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+        shipmentDto.setLines(null);
+        tsmKWarehouseShipmentService.save(shipmentDto);
+        tsmKWarehouseShipmentLineService.save(newList);
+
+        return tsmKWarehouseShipmentService.find(shipmentDto.getReference());
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
@@ -305,12 +319,12 @@ public class TsmKStockEndpoint {
             stockDto.setLocator(lineDto.getLocator());
             stockDto.setProduct(lineDto.getProduct());
             stockDto.setProduct_Name(lineDto.getProduct_Name());
-            stockDto.setQuantity(-lineDto.getQuantityExcepted()); // QuantityScanned
-            stockDto.setActive(lineDto.getActive());
+            stockDto.setQuantity(lineDto.getQuantityScanned() != null ? -lineDto.getQuantityScanned(): -lineDto.getQuantityExcepted()); // QuantityScanned
+            stockDto.setActive(1);
             tsmKWarehouseStockService.save(stockDto);
         }
 
-
+        shipmentDto.setLines(null);
         shipmentDto.setComplete(1);
         tsmKWarehouseShipmentService.save(shipmentDto);
     }
@@ -381,7 +395,7 @@ public class TsmKStockEndpoint {
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
     @RequestMapping(value = "/movement", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseMovement")
-    public void saveMovement(@RequestBody TsmKWarehouseMovementDto movement) {
+    public TsmKWarehouseMovementDto saveMovement(@RequestBody TsmKWarehouseMovementDto movement) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
@@ -394,21 +408,31 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_K_MOVEMENT_NOT_EXISTS);
         }
 
-        movementDto.setDocumentNumber(movement.getDocumentNumber() != null ? movement.getDocumentNumber() : "");
-        if (movementDto.getMovementDate() == null) {
-            throw new TsmException(TsmErrors.TSM_INPUT_INVALID);
-        }
-
         movementDto.setUser(kUserDto.getId());
         movementDto.setLineCount(movement.getLineCount());
         movementDto.setLines(movement.getLines());
-        movementDto.setInLines(movement.getInLines());
-        movementDto.setOutLines(movement.getOutLines());
-        movementDto.setComplete(movement.getComplete() != null ? movement.getComplete() : 0);
-        movementDto.setActive(1);
+//        movementDto.setInLines(movement.getInLines());
+//        movementDto.setOutLines(movement.getOutLines());
+//        movementDto.setComplete(movement.getComplete() != null ? movement.getComplete() : 0);
+//        movementDto.setActive(1);
 
-        movementDto = tsmKWarehouseMovementService.save(movementDto);
-        // return
+        List<TsmKWarehouseMovementLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseMovementLineDto lineDto: movementDto.getLines()) {
+            TsmKWarehouseMovementLineDto tmp = tsmKWarehouseMovementLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+        movementDto.setLines(null);
+        movementDto.setInLines(null);
+        movementDto.setOutLines(null);
+        tsmKWarehouseMovementService.save(movementDto);
+        tsmKWarehouseMovementLineService.save(newList);
+
+        return tsmKWarehouseMovementService.find(movementDto.getReference());
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
@@ -422,6 +446,29 @@ public class TsmKStockEndpoint {
         if (movementDto.getComplete() == 1) {
             throw new TsmException(TsmErrors.TSM_K_MOVEMENT_ALREADY_COMPLETED);
         }
+
+        for(TsmKWarehouseMovementLineDto inlineDto: movementDto.getInLines()) {
+            // To be added: consider the case of invalid input and throw an exception
+            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
+            stockDto.setLocator(inlineDto.getLocator());
+            stockDto.setProduct(inlineDto.getProduct());
+            stockDto.setProduct_Name(inlineDto.getProduct_Name());
+            stockDto.setQuantity(inlineDto.getQuantityIn()); // QuantityScanned
+            stockDto.setActive(1);
+            tsmKWarehouseStockService.save(stockDto);
+        }
+
+        for(TsmKWarehouseMovementLineDto outlineDto: movementDto.getOutLines()) {
+            // To be added: consider the case of invalid input and throw an exception
+            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
+            stockDto.setLocator(outlineDto.getLocator());
+            stockDto.setProduct(outlineDto.getProduct());
+            stockDto.setProduct_Name(outlineDto.getProduct_Name());
+            stockDto.setQuantity(-outlineDto.getQuantityOut()); // QuantityScanned
+            stockDto.setActive(1);
+            tsmKWarehouseStockService.save(stockDto);
+        }
+
         movementDto.setComplete(1);
         tsmKWarehouseMovementService.save(movementDto);
     }
@@ -429,7 +476,7 @@ public class TsmKStockEndpoint {
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
     @RequestMapping(value = "/stocktakes", method = RequestMethod.POST)
     @ApiOperation("Find all the TsmKWarehouseStocktake")
-    public List<TsmKWarehouseStocktakeDto> findMovements(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseStocktakeDto stocktakeDto) throws ParseException {
+    public List<TsmKWarehouseStocktakeDto> findStocktakes(@RequestParam String date_from, @RequestParam String date_to, @RequestBody TsmKWarehouseStocktakeDto stocktakeDto) throws ParseException {
         if (date_from != null && date_from.length() == 0) {
             date_from = null;
         }
@@ -507,7 +554,7 @@ public class TsmKStockEndpoint {
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
     @RequestMapping(value = "/stocktake", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKWarehouseStocktake")
-    public void saveStocktake(@RequestBody TsmKWarehouseStocktakeDto stocktake) {
+    public TsmKWarehouseStocktakeDto saveStocktake(@RequestBody TsmKWarehouseStocktakeDto stocktake) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         TsmKUserDto kUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
@@ -522,19 +569,33 @@ public class TsmKStockEndpoint {
         // save the stocktakeDto
         TsmKWarehouseDto warehouseDto = tsmKWarehouseService.find(stocktakeDto.getWarehouse().getId());
         if (warehouseDto == null) {
-//            throw new TsmException(TsmErrors.TSM_K_Warehouse_NOT_EXISTS);
+//            throw new TsmException(TsmErrors.TSM_K_WAREHOUSE_NOT_EXISTS);
         }
-//        stocktakeDto.setWarehouse(warehouseDto);
-//        stocktakeDto.setWarehouse_Name(warehouseDto.getName());
-//        stocktakeDto.setDocumentNumber(stocktakeDto.getDocumentNumber() != null ? stocktakeDto.getDocumentNumber() : "");
+
+        stocktakeDto.setWarehouse(warehouseDto);
+        stocktakeDto.setWarehouse_Name(warehouseDto.getName());
+        stocktakeDto.setDocumentNumber(stocktakeDto.getDocumentNumber() != null ? stocktakeDto.getDocumentNumber() : "");
         stocktakeDto.setLineCount(stocktakeDto.getLineCount() != null ? stocktakeDto.getLineCount() : 0);
         stocktakeDto.setLines(stocktake.getLines());
-        stocktakeDto.setComplete(stocktakeDto.getComplete() != null ? stocktakeDto.getComplete() : 0);
+//        stocktakeDto.setComplete(stocktakeDto.getComplete() != null ? stocktakeDto.getComplete() : 0);
         stocktakeDto.setUser(kUserDto.getId());
-        stocktakeDto.setActive(1);
+//        stocktakeDto.setActive(1);
 
-        stocktakeDto = tsmKWarehouseStocktakeService.save(stocktakeDto);
-        // return
+        List<TsmKWarehouseStocktakeLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseStocktakeLineDto lineDto: stocktakeDto.getLines()) {
+            TsmKWarehouseStocktakeLineDto tmp = tsmKWarehouseStocktakeLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+        stocktakeDto.setLines(null);
+        tsmKWarehouseStocktakeService.save(stocktakeDto);
+        tsmKWarehouseStocktakeLineService.save(newList);
+
+        return tsmKWarehouseStocktakeService.find(stocktakeDto.getReference());
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")

@@ -17,7 +17,7 @@ public class TsmKWarehouseStocktakeDto {
     private Integer lineCount;
     private TsmKWarehouseDto warehouse;
     private String warehouse_Name;
-    private List<TsmKWarehouseStocktakeDto> lines;
+    private List<TsmKWarehouseStocktakeLineDto> lines;
     private Integer complete;
     private String altText;
     private Integer user;
@@ -82,11 +82,11 @@ public class TsmKWarehouseStocktakeDto {
         this.warehouse_Name = warehouse_Name;
     }
 
-    public List<TsmKWarehouseStocktakeDto> getLines() {
+    public List<TsmKWarehouseStocktakeLineDto> getLines() {
         return lines;
     }
 
-    public void setLines(List<TsmKWarehouseStocktakeDto> lines) {
+    public void setLines(List<TsmKWarehouseStocktakeLineDto> lines) {
         this.lines = lines;
     }
 
