@@ -120,7 +120,7 @@ public class TsmKWarehouseShipmentServiceImpl implements TsmKWarehouseShipmentSe
     }
 
     @Override
-    public List<TsmKWarehouseShipmentDto> findAllByDocumentNumberStore_NameReceiptDateBetween(TsmKWarehouseShipmentDto tsmKWarehouseShipmentDto, String dateFrom, String dateTo) throws ParseException {
+    public List<TsmKWarehouseShipmentDto> findAllByDocumentNumberStore_NameShipmentDateBetween(TsmKWarehouseShipmentDto tsmKWarehouseShipmentDto, String dateFrom, String dateTo) throws ParseException {
         if (dateFrom == null || dateFrom.length() == 0) dateFrom = "1970-01-01";
         if (dateTo == null || dateTo.length() == 0) dateTo = "2099-12-31";
         String param1 = tsmKWarehouseShipmentDto.getDocumentNumber();

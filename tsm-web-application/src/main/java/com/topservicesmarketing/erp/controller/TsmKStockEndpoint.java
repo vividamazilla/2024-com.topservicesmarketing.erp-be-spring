@@ -104,7 +104,8 @@ public class TsmKStockEndpoint {
         for (TsmKWarehouseReceiptDto dto: dtoList) {
             dto.setClient(null);
             dto.setUser(null);
-            rtnList.add(dto);
+            if(dto.getComplete().equals(receiptDto.getComplete()))
+                rtnList.add(dto);
         }
         return rtnList;
     }
@@ -203,9 +204,21 @@ public class TsmKStockEndpoint {
             tsmKWarehouseStockService.save(stockDto);
         }
 
+        List<TsmKWarehouseReceiptLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseReceiptLineDto lineDto: receiptLineDtoList) {
+            TsmKWarehouseReceiptLineDto tmp = tsmKWarehouseReceiptLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+
         receiptDto.setLines(null);
         receiptDto.setComplete(1);
         tsmKWarehouseReceiptService.save(receiptDto);
+        tsmKWarehouseReceiptLineService.save(newList);
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
@@ -218,12 +231,13 @@ public class TsmKStockEndpoint {
         if (date_to != null && date_to.length() == 0) {
             date_to = null;
         }
-        List<TsmKWarehouseShipmentDto> dtoList = tsmKWarehouseShipmentService.findAllByDocumentNumberStore_NameReceiptDateBetween(shipmentDto, date_from, date_to);
+        List<TsmKWarehouseShipmentDto> dtoList = tsmKWarehouseShipmentService.findAllByDocumentNumberStore_NameShipmentDateBetween(shipmentDto, date_from, date_to);
         List<TsmKWarehouseShipmentDto> rtnList = new ArrayList<>();
         for (TsmKWarehouseShipmentDto dto: dtoList) {
             dto.getStore().setMerchant(null);
             dto.setUser(null);
-            rtnList.add(dto);
+            if(dto.getComplete().equals(shipmentDto.getComplete()))
+                rtnList.add(dto);
         }
         return rtnList;
     }
@@ -324,9 +338,21 @@ public class TsmKStockEndpoint {
             tsmKWarehouseStockService.save(stockDto);
         }
 
+        List<TsmKWarehouseShipmentLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseShipmentLineDto lineDto: shipmentLineDtoList) {
+            TsmKWarehouseShipmentLineDto tmp = tsmKWarehouseShipmentLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+
         shipmentDto.setLines(null);
         shipmentDto.setComplete(1);
         tsmKWarehouseShipmentService.save(shipmentDto);
+        tsmKWarehouseShipmentLineService.save(newList);
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
@@ -343,7 +369,8 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseMovementDto> rtnList = new ArrayList<>();
         for (TsmKWarehouseMovementDto dto: dtoList) {
             dto.setUser(null);
-            rtnList.add(dto);
+            if(dto.getComplete().equals(movementDto.getComplete()))
+                rtnList.add(dto);
         }
         return rtnList;
     }
@@ -469,8 +496,23 @@ public class TsmKStockEndpoint {
             tsmKWarehouseStockService.save(stockDto);
         }
 
+        List<TsmKWarehouseMovementLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseMovementLineDto lineDto: movementDto.getLines()) {
+            TsmKWarehouseMovementLineDto tmp = tsmKWarehouseMovementLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+
+        movementDto.setLines(null);
+        movementDto.setInLines(null);
+        movementDto.setOutLines(null);
         movementDto.setComplete(1);
         tsmKWarehouseMovementService.save(movementDto);
+        tsmKWarehouseMovementLineService.save(newList);
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_STAFF', 'TSM_ROLE_DRIVER', 'TSM_ROLE_WAREHOUSE')")
@@ -487,7 +529,8 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseStocktakeDto> rtnList = new ArrayList<>();
         for (TsmKWarehouseStocktakeDto dto: dtoList) {
             dto.setUser(null);
-            rtnList.add(dto);
+            if(dto.getComplete().equals(stocktakeDto.getComplete()))
+                rtnList.add(dto);
         }
         return rtnList;
     }
