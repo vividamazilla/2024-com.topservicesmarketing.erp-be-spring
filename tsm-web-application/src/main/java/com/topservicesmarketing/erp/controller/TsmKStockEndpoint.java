@@ -167,6 +167,7 @@ public class TsmKStockEndpoint {
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
         }
@@ -193,26 +194,25 @@ public class TsmKStockEndpoint {
 
         List<TsmKWarehouseReceiptLineDto> receiptLineDtoList = tsmKWarehouseReceiptLineService.findAllByReceipt(receiptDto);
 
-        for(TsmKWarehouseReceiptLineDto lineDto: receiptLineDtoList) {
-            // To be added: consider the case of invalid input and throw an exception
-            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
-            stockDto.setLocator(lineDto.getLocator());
-            stockDto.setProduct(lineDto.getProduct());
-            stockDto.setProduct_Name(lineDto.getProduct_Name());
-            stockDto.setQuantity(lineDto.getQuantityScanned() != null ? lineDto.getQuantityScanned():lineDto.getQuantityExpected()); // QuantityScanned
-            stockDto.setActive(1);
-            tsmKWarehouseStockService.save(stockDto);
-        }
-
         List<TsmKWarehouseReceiptLineDto> newList = new ArrayList<>();
-        for (TsmKWarehouseReceiptLineDto lineDto: receiptLineDtoList) {
+        for(TsmKWarehouseReceiptLineDto lineDto: receiptLineDtoList) {
+
             TsmKWarehouseReceiptLineDto tmp = tsmKWarehouseReceiptLineService.find(lineDto.getReference());
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
+
+            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
+            stockDto.setLocator(tmp.getLocator());
+            stockDto.setProduct(tmp.getProduct());
+            stockDto.setProduct_Name(tmp.getProduct_Name());
+            stockDto.setQuantity(tmp.getQuantityScanned() != null ? tmp.getQuantityScanned():tmp.getQuantityExpected()); // QuantityScanned
+            stockDto.setActive(1);
+            tsmKWarehouseStockService.save(stockDto);
         }
 
         receiptDto.setLines(null);
@@ -300,6 +300,7 @@ public class TsmKStockEndpoint {
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
         }
@@ -328,25 +329,25 @@ public class TsmKStockEndpoint {
             throw new TsmException(TsmErrors.TSM_K_SHIPMENT_NOT_EXISTS);
         }
 
-        for (TsmKWarehouseShipmentLineDto lineDto: shipmentLineDtoList) {
-            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
-            stockDto.setLocator(lineDto.getLocator());
-            stockDto.setProduct(lineDto.getProduct());
-            stockDto.setProduct_Name(lineDto.getProduct_Name());
-            stockDto.setQuantity(lineDto.getQuantityScanned() != null ? -lineDto.getQuantityScanned(): -lineDto.getQuantityExcepted()); // QuantityScanned
-            stockDto.setActive(1);
-            tsmKWarehouseStockService.save(stockDto);
-        }
-
         List<TsmKWarehouseShipmentLineDto> newList = new ArrayList<>();
         for (TsmKWarehouseShipmentLineDto lineDto: shipmentLineDtoList) {
+
             TsmKWarehouseShipmentLineDto tmp = tsmKWarehouseShipmentLineService.find(lineDto.getReference());
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
+
+            TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
+            stockDto.setLocator(tmp.getLocator());
+            stockDto.setProduct(tmp.getProduct());
+            stockDto.setProduct_Name(tmp.getProduct_Name());
+            stockDto.setQuantity(tmp.getQuantityScanned() != null ? -tmp.getQuantityScanned(): -tmp.getQuantityExcepted()); // QuantityScanned
+            stockDto.setActive(1);
+            tsmKWarehouseStockService.save(stockDto);
         }
 
         shipmentDto.setLines(null);
@@ -450,6 +451,7 @@ public class TsmKStockEndpoint {
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
         }
@@ -503,6 +505,7 @@ public class TsmKStockEndpoint {
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
         }
@@ -631,6 +634,7 @@ public class TsmKStockEndpoint {
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
             TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
             tmp.setLocator(locatorDto);
         }
