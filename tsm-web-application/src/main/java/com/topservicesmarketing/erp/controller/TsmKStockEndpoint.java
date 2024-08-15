@@ -452,8 +452,15 @@ public class TsmKStockEndpoint {
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
             tmp.setProduct_Name(productDto.getName());
-            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
-            tmp.setLocator(locatorDto);
+            if (lineDto.getLocator() != null) {
+                TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+                tmp.setLocator(locatorDto);
+                tmp.setLocator_Name(locatorDto.getName());
+            }else{
+                TsmKWarehouseLocatorDto locatorToDto = tsmKWarehouseLocatorService.find(lineDto.getLocatorTo().getReference());
+                tmp.setLocatorTo(locatorToDto);
+                tmp.setLocatorTo_Name(locatorToDto.getName());
+            }
         }
         movementDto.setLines(null);
         movementDto.setInLines(null);
@@ -479,7 +486,7 @@ public class TsmKStockEndpoint {
         for(TsmKWarehouseMovementLineDto inlineDto: movementDto.getInLines()) {
             // To be added: consider the case of invalid input and throw an exception
             TsmKWarehouseStockDto stockDto = new TsmKWarehouseStockDto();
-            stockDto.setLocator(inlineDto.getLocator());
+            stockDto.setLocator(inlineDto.getLocatorTo());
             stockDto.setProduct(inlineDto.getProduct());
             stockDto.setProduct_Name(inlineDto.getProduct_Name());
             stockDto.setQuantity(inlineDto.getQuantityIn()); // QuantityScanned
@@ -506,8 +513,15 @@ public class TsmKStockEndpoint {
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
             tmp.setProduct(productDto);
             tmp.setProduct_Name(productDto.getName());
-            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
-            tmp.setLocator(locatorDto);
+            if (lineDto.getLocator() != null) {
+                TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+                tmp.setLocator(locatorDto);
+                tmp.setLocator_Name(locatorDto.getName());
+            }else{
+                TsmKWarehouseLocatorDto locatorToDto = tsmKWarehouseLocatorService.find(lineDto.getLocatorTo().getReference());
+                tmp.setLocatorTo(locatorToDto);
+                tmp.setLocatorTo_Name(locatorToDto.getName());
+            }
         }
 
         movementDto.setLines(null);
@@ -656,7 +670,21 @@ public class TsmKStockEndpoint {
         if (stocktakeDto.getComplete() == 1) {
             throw new TsmException(TsmErrors.TSM_K_STOCKTAKE_ALREADY_COMPLETED);
         }
+
+        List<TsmKWarehouseStocktakeLineDto> newList = new ArrayList<>();
+        for (TsmKWarehouseStocktakeLineDto lineDto: stocktakeDto.getLines()) {
+            TsmKWarehouseStocktakeLineDto tmp = tsmKWarehouseStocktakeLineService.find(lineDto.getReference());
+            new ModelMapper().map(lineDto, tmp);
+            newList.add(tmp);
+            TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
+            tmp.setProduct(productDto);
+            tmp.setProduct_Name(productDto.getName());
+            TsmKWarehouseLocatorDto locatorDto = tsmKWarehouseLocatorService.find(lineDto.getLocator().getReference());
+            tmp.setLocator(locatorDto);
+        }
+        stocktakeDto.setLines(null);
         stocktakeDto.setComplete(1);
         tsmKWarehouseStocktakeService.save(stocktakeDto);
+        tsmKWarehouseStocktakeLineService.save(newList);
     }
 }
