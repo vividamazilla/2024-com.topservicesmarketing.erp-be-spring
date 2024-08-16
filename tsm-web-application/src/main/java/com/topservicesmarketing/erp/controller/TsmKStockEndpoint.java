@@ -163,6 +163,9 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseReceiptLineDto> newList = new ArrayList<>();
         for (TsmKWarehouseReceiptLineDto lineDto: receiptDto.getLines()) {
             TsmKWarehouseReceiptLineDto tmp = tsmKWarehouseReceiptLineService.find(lineDto.getReference());
+            if(tmp == null){
+                tmp = new TsmKWarehouseReceiptLineDto();
+            }
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
@@ -296,6 +299,9 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseShipmentLineDto> newList = new ArrayList<>();
         for (TsmKWarehouseShipmentLineDto lineDto: shipmentDto.getLines()) {
             TsmKWarehouseShipmentLineDto tmp = tsmKWarehouseShipmentLineService.find(lineDto.getReference());
+            if(tmp == null){
+                tmp = new TsmKWarehouseShipmentLineDto();
+            }
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
@@ -447,6 +453,9 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseMovementLineDto> newList = new ArrayList<>();
         for (TsmKWarehouseMovementLineDto lineDto: movementDto.getLines()) {
             TsmKWarehouseMovementLineDto tmp = tsmKWarehouseMovementLineService.find(lineDto.getReference());
+            if(tmp == null){
+                tmp = new TsmKWarehouseMovementLineDto();
+            }
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());
@@ -644,6 +653,9 @@ public class TsmKStockEndpoint {
         List<TsmKWarehouseStocktakeLineDto> newList = new ArrayList<>();
         for (TsmKWarehouseStocktakeLineDto lineDto: stocktakeDto.getLines()) {
             TsmKWarehouseStocktakeLineDto tmp = tsmKWarehouseStocktakeLineService.find(lineDto.getReference());
+            if(tmp == null) {
+                tmp = new TsmKWarehouseStocktakeLineDto();
+            }
             new ModelMapper().map(lineDto, tmp);
             newList.add(tmp);
             TsmKProductDto productDto = tsmKProductService.find(lineDto.getProduct().getReference());

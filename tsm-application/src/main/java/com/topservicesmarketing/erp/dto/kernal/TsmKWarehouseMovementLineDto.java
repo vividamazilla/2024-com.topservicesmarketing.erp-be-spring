@@ -1,6 +1,8 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
 import javax.validation.constraints.NotNull;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  * Created by Tree.Yip on 19/06/2024 19:19:32.
@@ -160,5 +162,29 @@ public class TsmKWarehouseMovementLineDto {
 
     public void setPurged(Long purged) {
         this.purged = purged;
+    }
+
+    @Override
+    public String toString() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ"); // ISO 8601 format
+        return "{"
+                + "\"id\": " + id + ", "
+                + "\"reference\": \"" + reference + "\", "
+                + "\"movement\": " + movement + ", "
+                + "\"product\": " + (product != null ? product.toString() : "null") + ", "
+                + "\"product_Name\": \"" + product_Name + "\", "
+                + "\"quantityIn\": " + quantityIn + ", "
+                + "\"quantityOut\": " + quantityOut + ", "
+                + "\"quantity\": " + quantity + ", "
+                + "\"locator\": " + (locator != null ? locator.toString() : "null") + ", "
+                + "\"locator_Name\": \"" + locator_Name + "\", "
+                + "\"locatorTo\": " + (locatorTo != null ? locatorTo.toString() : "null") + ", "
+                + "\"locatorTo_Name\": \"" + locatorTo_Name + "\", "
+                + "\"altText\": \"" + altText + "\", "
+                + "\"active\": " + active + ", "
+                + "\"made\": " + (made != null ? "\"" + sdf.format(new Date(made)) + "\"" : "null") + ", "
+                + "\"revised\": " + (revised != null ? "\"" + sdf.format(new Date(revised)) + "\"" : "null") + ", "
+                + "\"purged\": " + (purged != null ? purged : "null")
+                + "}";
     }
 }
