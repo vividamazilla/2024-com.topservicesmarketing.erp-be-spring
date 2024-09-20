@@ -75,11 +75,14 @@ public class TsmKStaffEndpoint {
         TsmKUserDto thatUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
         TsmKStaffRosterDto staffRosterDto = tsmKStaffRosterService.findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(thatUserDto, new Date(System.currentTimeMillis()));
-        staffRosterDto.setUser(null);
-        staffRosterDto.getCampaignZone().setProduct(null);
-        staffRosterDto.getCampaignZone().setClient(null);
-        staffRosterDto.getCampaignZone().setClientAgent(null);
-        return staffRosterDto;
+        if (staffRosterDto != null) {
+            staffRosterDto.setUser(null);
+            staffRosterDto.getCampaignZone().setProduct(null);
+            staffRosterDto.getCampaignZone().setClient(null);
+            staffRosterDto.getCampaignZone().setClientAgent(null);
+            return staffRosterDto;
+        }
+        return null;
     }
 
     @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
