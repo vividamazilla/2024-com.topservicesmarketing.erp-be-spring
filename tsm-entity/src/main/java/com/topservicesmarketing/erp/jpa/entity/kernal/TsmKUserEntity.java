@@ -15,7 +15,7 @@ import java.util.Objects;
 public class TsmKUserEntity implements TsmKUserVisitable {
 
     public enum Identity {
-        ADMIN, CLIENT , STAFF, SALES, DRIVER, WAREHOUSE, FM;
+        ADMIN, CLIENT , STAFF, SALES, PROMOTER, DRIVER, WAREHOUSE, FM;
     }
 
     private Integer id;
@@ -78,7 +78,7 @@ public class TsmKUserEntity implements TsmKUserVisitable {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "identity", columnDefinition = "enum('ADMIN','CLIENT','STAFF','SALES','DRIVER','WAREHOUSE','FM')")
+    @Column(name = "identity", columnDefinition = "enum('ADMIN','CLIENT','STAFF','SALES','PROMOTER','DRIVER','WAREHOUSE','FM')")
     public Identity getIdentity() {
       return identity;
     }

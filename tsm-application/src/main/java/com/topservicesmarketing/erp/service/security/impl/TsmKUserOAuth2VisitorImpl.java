@@ -33,6 +33,9 @@ public class TsmKUserOAuth2VisitorImpl implements TsmKUserVisitor<User, RuntimeE
         if (account.getIdentity().equals(TsmKUserEntity.Identity.SALES)) {
             grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_SALES.getAuthority());
         }
+        if (account.getIdentity().equals(TsmKUserEntity.Identity.PROMOTER)) {
+            grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_PROMOTER.getAuthority());
+        }
         if (account.getIdentity().equals(TsmKUserEntity.Identity.DRIVER)) {
             grantedAuthorities.add(TsmOAuth2Role.TSM_ROLE_DRIVER.getAuthority());
         }

@@ -1,5 +1,7 @@
 package com.topservicesmarketing.erp.dto.kernal;
 
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffRosterEntity;
+
 import javax.validation.constraints.NotNull;
 import java.sql.Date;
 import java.sql.Time;
@@ -18,6 +20,7 @@ public class TsmKStaffRosterDto {
     private Date dutyDate;
     private Time dutyTimeFrom;
     private Time dutyTimeTil;
+    private TsmKStaffRosterEntity.Duty duty;
     private Integer active;
     private Long made;
     private Long revised;
@@ -85,6 +88,14 @@ public class TsmKStaffRosterDto {
 
     public void setDutyTimeTil(Time dutyTimeTil) {
       this.dutyTimeTil = dutyTimeTil;
+    }
+
+    public TsmKStaffRosterEntity.Duty getDuty() {
+        return duty;
+    }
+
+    public void setDuty(TsmKStaffRosterEntity.Duty duty) {
+        this.duty = duty;
     }
 
     public Integer getActive() {
