@@ -1,7 +1,8 @@
 package com.topservicesmarketing.erp.service.kernal;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKProductPhotoDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
+import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendanceDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendancePhotoDto;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendancePhotoEntity;
 import org.springframework.data.domain.Page;
 
 import java.text.ParseException;
@@ -9,44 +10,46 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Tree.Yip on 11/06/2024 08:46:18.
+ * Created by Tree.Yip on 03/11/2024 22:01:18.
  */
-public interface TsmKProductPhotoService {
+public interface TsmKStaffAttendancePhotoService {
 
-    TsmKProductPhotoDto save(TsmKProductPhotoDto dto);
+    TsmKStaffAttendancePhotoDto save(TsmKStaffAttendancePhotoDto dto);
 
-    TsmKProductPhotoDto remove(Integer id);
+    TsmKStaffAttendancePhotoDto remove(Integer id);
 
-    TsmKProductPhotoDto remove(String reference);
+    TsmKStaffAttendancePhotoDto remove(String reference);
 
-    TsmKProductPhotoDto remove(TsmKProductPhotoDto dto);
+    TsmKStaffAttendancePhotoDto remove(TsmKStaffAttendancePhotoDto dto);
 
-    TsmKProductPhotoDto find(Integer id);
+    TsmKStaffAttendancePhotoDto find(Integer id);
 
-    TsmKProductPhotoDto find(String reference);
+    TsmKStaffAttendancePhotoDto find(String reference);
 
-    List<TsmKProductPhotoDto> save(List<TsmKProductPhotoDto> dto);
+    List<TsmKStaffAttendancePhotoDto> save(List<TsmKStaffAttendancePhotoDto> dto);
 
-    List<TsmKProductPhotoDto> remove(List<TsmKProductPhotoDto> dto);
+    List<TsmKStaffAttendancePhotoDto> remove(List<TsmKStaffAttendancePhotoDto> dto);
 
-    List<TsmKProductPhotoDto> findByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStaffAttendancePhotoDto> findByIdInOrderByIdDesc(Set<Integer> set);
 
-    List<TsmKProductPhotoDto> findByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStaffAttendancePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set);
 
-//      Page<TsmKProductPhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
+    List<TsmKStaffAttendancePhotoDto> findByStaffAttendanceOrderByIdDesc(TsmKStaffAttendanceDto dto);
+
+//      Page<TsmKStaffAttendancePhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size);
 //
-//      Page<TsmKProductPhotoDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
+//      Page<TsmKStaffAttendancePhotoDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size);
 
-    Page<TsmKProductPhotoDto> findByExampleOrderByIdDesc(TsmKProductPhotoDto tsmKProductPhotoDto, Integer page, Integer size);
+    Page<TsmKStaffAttendancePhotoDto> findByExampleOrderByIdDesc(TsmKStaffAttendancePhotoDto tsmKStaffAttendancePhotoDto, Integer page, Integer size);
 
-    Page<TsmKProductPhotoDto> findByExampleOrderByIdDesc(TsmKProductPhotoDto tsmKProductPhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
+    Page<TsmKStaffAttendancePhotoDto> findByExampleOrderByIdDesc(TsmKStaffAttendancePhotoDto tsmKStaffAttendancePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException;
 
-    List<TsmKProductPhotoDto> map(List<TsmKProductPhotoEntity> source);
+    List<TsmKStaffAttendancePhotoDto> map(List<TsmKStaffAttendancePhotoEntity> source);
 
-    Page<TsmKProductPhotoDto> map(Page<TsmKProductPhotoEntity> source);
+    Page<TsmKStaffAttendancePhotoDto> map(Page<TsmKStaffAttendancePhotoEntity> source);
 
-    List<TsmKProductPhotoEntity> mapReversed(List<TsmKProductPhotoDto> source);
+    List<TsmKStaffAttendancePhotoEntity> mapReversed(List<TsmKStaffAttendancePhotoDto> source);
 
-    Page<TsmKProductPhotoEntity> mapReversed(Page<TsmKProductPhotoDto> source);
+    Page<TsmKStaffAttendancePhotoEntity> mapReversed(Page<TsmKStaffAttendancePhotoDto> source);
 
 }

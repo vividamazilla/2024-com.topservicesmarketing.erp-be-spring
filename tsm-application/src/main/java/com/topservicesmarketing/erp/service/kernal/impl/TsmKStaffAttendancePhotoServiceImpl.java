@@ -1,10 +1,12 @@
 package com.topservicesmarketing.erp.service.kernal.impl;
 
-import com.topservicesmarketing.erp.dto.kernal.TsmKProductPhotoDto;
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
-import com.topservicesmarketing.erp.repository.kernal.TsmKProductPhotoRepository;
+import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendanceDto;
+import com.topservicesmarketing.erp.dto.kernal.TsmKStaffAttendancePhotoDto;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendancePhotoEntity;
+import com.topservicesmarketing.erp.repository.kernal.TsmKStaffAttendancePhotoRepository;
 import com.topservicesmarketing.erp.repository.xtras.specifications.TsmXFieldRange;
-import com.topservicesmarketing.erp.service.kernal.TsmKProductPhotoService;
+import com.topservicesmarketing.erp.service.kernal.TsmKStaffAttendancePhotoService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
@@ -19,30 +21,30 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Created by Tree.Yip on 11/06/2024 08:45:59.
+ * Created by Tree.Yip on 03/11/2024 22:03:59.
  */
 @Service
-public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
+public class TsmKStaffAttendancePhotoServiceImpl implements TsmKStaffAttendancePhotoService {
 
     @Autowired
-    private TsmKProductPhotoRepository repository;
+    private TsmKStaffAttendancePhotoRepository repository;
 
     @Override
-    public TsmKProductPhotoDto save(TsmKProductPhotoDto dto) {
+    public TsmKStaffAttendancePhotoDto save(TsmKStaffAttendancePhotoDto dto) {
       ModelMapper mapper = new ModelMapper();
-      TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
+      TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
       mapper.map(dto, entity);
       mapper.map(repository.save(entity), dto);
       return dto;
     }
 
     @Override
-    public TsmKProductPhotoDto remove(Integer id) {
-      Optional<TsmKProductPhotoEntity> entity = repository.findById(id);
+    public TsmKStaffAttendancePhotoDto remove(Integer id) {
+      Optional<TsmKStaffAttendancePhotoEntity> entity = repository.findById(id);
       if (entity.orElse(null) != null) {
 //            entity.get().setActive(0);
           entity.get().setPurged(new Timestamp(System.currentTimeMillis()));
-          TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+          TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
           new ModelMapper().map(repository.save(entity.get()), dto);
           return dto;
       }
@@ -50,19 +52,19 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public TsmKProductPhotoDto remove(String reference) {
-      TsmKProductPhotoEntity entity = repository.findByReference(reference);
+    public TsmKStaffAttendancePhotoDto remove(String reference) {
+      TsmKStaffAttendancePhotoEntity entity = repository.findByReference(reference);
       // entity.setActive(0);
       entity.setPurged(new Timestamp(System.currentTimeMillis()));
       ModelMapper mapper = new ModelMapper();
-      TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+      TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
       mapper.map(repository.save(entity), dto);
       return dto;
     }
 
     @Override
-    public TsmKProductPhotoDto remove(TsmKProductPhotoDto dto) {
-      TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
+    public TsmKStaffAttendancePhotoDto remove(TsmKStaffAttendancePhotoDto dto) {
+      TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
       ModelMapper mapper = new ModelMapper();
       mapper.map(dto, entity);
 //        entity.setActive(0);
@@ -72,10 +74,10 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public TsmKProductPhotoDto find(String reference) {
-      TsmKProductPhotoEntity entity = repository.findByReference(reference);
+    public TsmKStaffAttendancePhotoDto find(String reference) {
+      TsmKStaffAttendancePhotoEntity entity = repository.findByReference(reference);
       if (entity != null) {
-          TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+          TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
           new ModelMapper().map(entity, dto);
           return dto;
       }
@@ -83,10 +85,10 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public TsmKProductPhotoDto find(Integer id) {
-      Optional<TsmKProductPhotoEntity> entity = repository.findById(id);
+    public TsmKStaffAttendancePhotoDto find(Integer id) {
+      Optional<TsmKStaffAttendancePhotoEntity> entity = repository.findById(id);
       if (entity.orElse(null) != null) {
-          TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+          TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
           new ModelMapper().map(entity.get(), dto);
           return dto;
       }
@@ -94,54 +96,62 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public List<TsmKProductPhotoDto> save(List<TsmKProductPhotoDto> dto) {
-      List<TsmKProductPhotoEntity> entity = mapReversed(dto);
+    public List<TsmKStaffAttendancePhotoDto> save(List<TsmKStaffAttendancePhotoDto> dto) {
+      List<TsmKStaffAttendancePhotoEntity> entity = mapReversed(dto);
       return map(repository.saveAll(entity));
     }
 
     @Override
-    public List<TsmKProductPhotoDto> remove(List<TsmKProductPhotoDto> dto) {
-      for (TsmKProductPhotoDto i:dto) {
+    public List<TsmKStaffAttendancePhotoDto> remove(List<TsmKStaffAttendancePhotoDto> dto) {
+      for (TsmKStaffAttendancePhotoDto i:dto) {
 //            i.setActive(0);
           i.setPurged(System.currentTimeMillis());
       }
-      List<TsmKProductPhotoEntity> entity = mapReversed(dto);
+      List<TsmKStaffAttendancePhotoEntity> entity = mapReversed(dto);
       return map(repository.saveAll(entity));
     }
 
     @Override
-    public List<TsmKProductPhotoDto> findByIdInOrderByIdDesc(Set<Integer> set) {
+    public List<TsmKStaffAttendancePhotoDto> findByIdInOrderByIdDesc(Set<Integer> set) {
       return map(repository.findAllById(set));
     }
 
     @Override
-    public List<TsmKProductPhotoDto> findByReferenceInOrderByIdDesc(Set<String> set) {
+    public List<TsmKStaffAttendancePhotoDto> findByReferenceInOrderByIdDesc(Set<String> set) {
       return map(repository.findAllByReferenceInOrderByIdDesc(set));
     }
 
+    @Override
+    public List<TsmKStaffAttendancePhotoDto> findByStaffAttendanceOrderByIdDesc(TsmKStaffAttendanceDto dto) {
+//        TsmKStaffAttendanceEntity entity = new TsmKStaffAttendanceEntity();
+//        ModelMapper mapper = new ModelMapper();
+//        mapper.map(dto, entity);
+        return map(repository.findAllByStaffAttendanceEqualsAndPurgedIsNullOrderByIdDesc(dto.getId()));
+    }
+
 //    @Override
-//    public Page<TsmKProductPhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
+//    public Page<TsmKStaffAttendancePhotoDto> findByActivePurgedIsNullOrderByIdDesc(Integer active, Integer page, Integer size) {
 //        return map(repository.findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(active, new PageRequest(page, size)));
 //    }
 
 //    @Override
-//    public Page<TsmKProductPhotoDto> findByProductActivePurgedIsNullOrderByIdDesc(TsmKProductDto product, Integer active, Integer page, Integer size) {
-//        TsmKProductEntity entity = new TsmKProductEntity();
-//        new ModelMapper().map(product, entity);
-//        return map(repository.findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
+//    public Page<TsmKStaffAttendancePhotoDto> findByStaffAttendanceActivePurgedIsNullOrderByIdDesc(TsmKStaffAttendanceDto StaffAttendance, Integer active, Integer page, Integer size) {
+//        TsmKStaffAttendanceEntity entity = new TsmKStaffAttendanceEntity();
+//        new ModelMapper().map(StaffAttendance, entity);
+//        return map(repository.findAllByStaffAttendanceEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(entity, active, new PageRequest(page, size)));
 //    }
 
     @Override
-    public Page<TsmKProductPhotoDto> findByExampleOrderByIdDesc(TsmKProductPhotoDto tsmKProductPhotoDto, Integer page, Integer size) {
-      TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
-      new ModelMapper().map(tsmKProductPhotoDto, entity);
-      return map(repository.findAllByOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
+    public Page<TsmKStaffAttendancePhotoDto> findByExampleOrderByIdDesc(TsmKStaffAttendancePhotoDto tsmKStaffAttendancePhotoDto, Integer page, Integer size) {
+      TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
+      new ModelMapper().map(tsmKStaffAttendancePhotoDto, entity);
+      return map(repository.findAllByAndPurgedIsNullOrderByIdDesc(Example.of(entity), new PageRequest(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @Override
-    public Page<TsmKProductPhotoDto> findByExampleOrderByIdDesc(TsmKProductPhotoDto tsmKProductPhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException {
-      TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
-      new ModelMapper().map(tsmKProductPhotoDto, entity);
+    public Page<TsmKStaffAttendancePhotoDto> findByExampleOrderByIdDesc(TsmKStaffAttendancePhotoDto tsmKStaffAttendancePhotoDto, String dateFrom, String dateTo, Integer page, Integer size) throws ParseException {
+      TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
+      new ModelMapper().map(tsmKStaffAttendancePhotoDto, entity);
       if (dateFrom == null) dateFrom = "1970-01-01";
       if (dateTo == null) dateTo = "2099-12-31";
       List<TsmXFieldRange<? extends Comparable>> fieldRanges = new ArrayList<>();
@@ -150,11 +160,11 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public List<TsmKProductPhotoDto> map(List<TsmKProductPhotoEntity> source) {
+    public List<TsmKStaffAttendancePhotoDto> map(List<TsmKStaffAttendancePhotoEntity> source) {
       ModelMapper mapper = new ModelMapper();
-      ArrayList<TsmKProductPhotoDto> rtn = new ArrayList<>();
-      for (TsmKProductPhotoEntity entity: source) {
-          TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+      ArrayList<TsmKStaffAttendancePhotoDto> rtn = new ArrayList<>();
+      for (TsmKStaffAttendancePhotoEntity entity: source) {
+          TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
           mapper.map(entity, dto);
           rtn.add(dto);
       }
@@ -162,11 +172,11 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public Page<TsmKProductPhotoDto> map(Page<TsmKProductPhotoEntity> source) {
+    public Page<TsmKStaffAttendancePhotoDto> map(Page<TsmKStaffAttendancePhotoEntity> source) {
       ModelMapper mapper = new ModelMapper();
-      ArrayList<TsmKProductPhotoDto> rtn = new ArrayList<>();
-      for (TsmKProductPhotoEntity entity: source) {
-          TsmKProductPhotoDto dto = new TsmKProductPhotoDto();
+      ArrayList<TsmKStaffAttendancePhotoDto> rtn = new ArrayList<>();
+      for (TsmKStaffAttendancePhotoEntity entity: source) {
+          TsmKStaffAttendancePhotoDto dto = new TsmKStaffAttendancePhotoDto();
           mapper.map(entity, dto);
           rtn.add(dto);
       }
@@ -174,11 +184,11 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public List<TsmKProductPhotoEntity> mapReversed(List<TsmKProductPhotoDto> source) {
+    public List<TsmKStaffAttendancePhotoEntity> mapReversed(List<TsmKStaffAttendancePhotoDto> source) {
       ModelMapper mapper = new ModelMapper();
-      ArrayList<TsmKProductPhotoEntity> rtn = new ArrayList<>();
-      for (TsmKProductPhotoDto dto: source) {
-          TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
+      ArrayList<TsmKStaffAttendancePhotoEntity> rtn = new ArrayList<>();
+      for (TsmKStaffAttendancePhotoDto dto: source) {
+          TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
           mapper.map(dto, entity);
           rtn.add(entity);
       }
@@ -186,11 +196,11 @@ public class TsmKProductPhotoServiceImpl implements TsmKProductPhotoService {
     }
 
     @Override
-    public Page<TsmKProductPhotoEntity> mapReversed(Page<TsmKProductPhotoDto> source) {
+    public Page<TsmKStaffAttendancePhotoEntity> mapReversed(Page<TsmKStaffAttendancePhotoDto> source) {
       ModelMapper mapper = new ModelMapper();
-      ArrayList<TsmKProductPhotoEntity> rtn = new ArrayList<>();
-      for (TsmKProductPhotoDto dto: source) {
-          TsmKProductPhotoEntity entity = new TsmKProductPhotoEntity();
+      ArrayList<TsmKStaffAttendancePhotoEntity> rtn = new ArrayList<>();
+      for (TsmKStaffAttendancePhotoDto dto: source) {
+          TsmKStaffAttendancePhotoEntity entity = new TsmKStaffAttendancePhotoEntity();
           mapper.map(dto, entity);
           rtn.add(entity);
       }

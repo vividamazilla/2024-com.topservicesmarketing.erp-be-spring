@@ -17,7 +17,7 @@ public interface TsmKStaffRosterRepository extends TsmXJpaRangeRepository<TsmKSt
 
     TsmKStaffRosterEntity findByReference(String reference);
 
-    TsmKStaffRosterEntity findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateDesc(TsmKUserEntity user, Date date);
+    TsmKStaffRosterEntity findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateAsc(TsmKUserEntity user, Date date);
 
     List<TsmKStaffRosterEntity> findByUserAndDutyDateBetweenOrderByDutyDateDesc(TsmKUserEntity user, Date from, Date to);
 

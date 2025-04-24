@@ -1,6 +1,7 @@
 package com.topservicesmarketing.erp.repository.kernal;
 
-import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKProductPhotoEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendancePhotoEntity;
 import com.topservicesmarketing.erp.repository.xtras.TsmXJpaRangeRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -10,20 +11,22 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:08:09.
+ * Created by Tree.Yip on 03/11/2024 22:00:09.
  */
-public interface TsmKProductPhotoRepository extends TsmXJpaRangeRepository<TsmKProductPhotoEntity, Integer> {
+public interface TsmKStaffAttendancePhotoRepository extends TsmXJpaRangeRepository<TsmKStaffAttendancePhotoEntity, Integer> {
 
-    TsmKProductPhotoEntity findByReference(String reference);
+    TsmKStaffAttendancePhotoEntity findByReference(String reference);
 
-    List<TsmKProductPhotoEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
+    List<TsmKStaffAttendancePhotoEntity> findAllByIdInOrderByIdDesc(Set<Integer> set);
 
-    List<TsmKProductPhotoEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
+    List<TsmKStaffAttendancePhotoEntity> findAllByReferenceInOrderByIdDesc(Set<String> set);
 
-//    Page<TsmKProductPhotoEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
+    List<TsmKStaffAttendancePhotoEntity> findAllByStaffAttendanceEqualsAndPurgedIsNullOrderByIdDesc(Integer entity);
+
+//    Page<TsmKStaffAttendancePhotoEntity> findAllByActiveEqualsAndPurgedIsNullOrderByIdDesc(Integer active, Pageable pageable);
 //
-//    Page<TsmKProductPhotoEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
+//    Page<TsmKStaffAttendancePhotoEntity> findAllByProductEqualsAndActiveEqualsAndPurgedIsNullOrderByIdDesc(TsmKProductEntity product, Integer active, Pageable pageable);
 
-    Page<TsmKProductPhotoEntity> findAllByOrderByIdDesc(Example<TsmKProductPhotoEntity> example, Pageable pageable);
+    Page<TsmKStaffAttendancePhotoEntity> findAllByAndPurgedIsNullOrderByIdDesc(Example<TsmKStaffAttendancePhotoEntity> example, Pageable pageable);
 
 }
