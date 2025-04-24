@@ -13,7 +13,7 @@ import java.util.Objects;
 public class TsmKStaffAttendanceEntity {
 
     public enum ClockType {
-      CLOCK_IN , CLOCK_OUT ;
+      CLOCK_IN , CLOCK_OUT , SETUP_DISPLAY , LUNCH_BEFORE, LUNCH_AFTER ;
     }
 
     public enum GeoSystem {
@@ -108,7 +108,7 @@ public class TsmKStaffAttendanceEntity {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "clock_type", columnDefinition = "enum('CLOCK_IN','CLOCK_OUT')")
+    @Column(name = "clock_type", columnDefinition = "enum('CLOCK_IN','CLOCK_OUT','SETUP_DISPLAY','LUNCH_BEFORE','LUNCH_AFTER')")
     public ClockType getClockType() {
       return clockType;
     }
