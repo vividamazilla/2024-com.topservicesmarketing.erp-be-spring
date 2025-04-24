@@ -16,6 +16,7 @@ public class TsmKCampaignZoneDto {
     private Integer merchant;
     private TsmKStoreDto store;
     private TsmKStoreZoneDto storeZone;
+    private Integer posDisplay;
     private TsmKProductDto product;
     private Integer client;
     private Integer clientAgent;
@@ -82,6 +83,14 @@ public class TsmKCampaignZoneDto {
 
     public void setStoreZone(TsmKStoreZoneDto storeZone) {
       this.storeZone = storeZone;
+    }
+
+    public Integer getPosDisplay() {
+        return posDisplay;
+    }
+
+    public void setPosDisplay(Integer posDisplay) {
+        this.posDisplay = posDisplay;
     }
 
     public TsmKProductDto getProduct() {

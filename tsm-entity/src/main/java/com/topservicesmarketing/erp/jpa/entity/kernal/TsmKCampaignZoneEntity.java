@@ -18,6 +18,7 @@ public class TsmKCampaignZoneEntity {
     private Integer merchant;
     private TsmKStoreEntity store;
     private TsmKStoreZoneEntity storeZone;
+    private Integer posDisplay;
     private TsmKProductEntity product;
     private Integer client;
     private Integer clientAgent;
@@ -98,6 +99,16 @@ public class TsmKCampaignZoneEntity {
 
     public void setStoreZone(TsmKStoreZoneEntity storeZone) {
       this.storeZone = storeZone;
+    }
+
+    @Basic
+    @Column(name = "pos_display")
+    public Integer getPosDisplay() {
+        return posDisplay;
+    }
+
+    public void setPosDisplay(Integer posDisplay) {
+        this.posDisplay = posDisplay;
     }
 
     @OneToOne
