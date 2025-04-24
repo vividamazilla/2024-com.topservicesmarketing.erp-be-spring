@@ -43,7 +43,7 @@ public class TsmKCampaignEndpoint {
     @Autowired
     TsmKUserService tsmKUserService;
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/products", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKCampaignProduct")
     public List<TsmKProductDto> findProducts(@PathVariable String reference) {
@@ -68,7 +68,7 @@ public class TsmKCampaignEndpoint {
         return dtoList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/gifts", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKCampaignGift")
     public List<TsmKCampaignGiftDto> findGifts(@PathVariable String reference) {

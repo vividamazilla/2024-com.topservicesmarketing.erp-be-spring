@@ -13,6 +13,10 @@ import java.util.Objects;
 @Table(name = "tsm_kStaffRoster")
 public class TsmKStaffRosterEntity {
 
+    public enum Duty {
+        PROMOTION , SETUP_DISPLAY ;
+    }
+
     private Integer id;
     private String reference;
     private TsmKUserEntity user;
@@ -21,6 +25,7 @@ public class TsmKStaffRosterEntity {
     private Date dutyDate;
     private Time dutyTimeFrom;
     private Time dutyTimeTil;
+    private Duty duty;
     private Integer active;
     private Timestamp made;
     private Timestamp revised;
@@ -104,6 +109,16 @@ public class TsmKStaffRosterEntity {
 
     public void setDutyTimeTil(Time dutyTimeTil) {
       this.dutyTimeTil = dutyTimeTil;
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "duty", columnDefinition = "enum('PROMOTION','SETUP_DISPLAY')")
+    public Duty getDuty() {
+        return duty;
+    }
+
+    public void setDuty(Duty duty) {
+        this.duty = duty;
     }
 
     @Basic

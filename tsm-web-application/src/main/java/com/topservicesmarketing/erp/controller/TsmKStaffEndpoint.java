@@ -3,6 +3,7 @@ package com.topservicesmarketing.erp.controller;
 import com.topservicesmarketing.erp.dto.kernal.*;
 import com.topservicesmarketing.erp.exception.TsmErrors;
 import com.topservicesmarketing.erp.exception.TsmException;
+import com.topservicesmarketing.erp.jpa.entity.kernal.TsmKStaffAttendanceEntity;
 import com.topservicesmarketing.erp.service.kernal.*;
 import com.topservicesmarketing.erp.service.kernal.user.TsmKUserService;
 import io.swagger.annotations.Api;
@@ -36,7 +37,10 @@ public class TsmKStaffEndpoint {
     @Autowired
     TsmKStaffAttendanceService tsmKStaffAttendanceService;
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @Autowired
+    TsmKStaffAttendancePhotoService tsmKStaffAttendancePhotoService;
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKStaff")
     public TsmKUserDto find() {
@@ -45,7 +49,7 @@ public class TsmKStaffEndpoint {
         return kUserDto;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "", method = RequestMethod.PUT)
     @ApiOperation("Find the TsmKStaff")
     public TsmKUserDto save(@RequestBody TsmKUserDto userDto) {
@@ -67,14 +71,14 @@ public class TsmKStaffEndpoint {
         return thatUserDto;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "/roster", method = RequestMethod.GET)
     @ApiOperation("Find the Current TsmKStaffRoster")
     public TsmKStaffRosterDto findStaffRoster() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         TsmKUserDto thatUserDto = tsmKUserService.findByIdentifier(auth.getName());
 
-        TsmKStaffRosterDto staffRosterDto = tsmKStaffRosterService.findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(thatUserDto, new Date(System.currentTimeMillis()));
+        TsmKStaffRosterDto staffRosterDto = tsmKStaffRosterService.findFirstByDutyDateGreaterThanEqualOOrderByDutyDateAsc(thatUserDto, new Date(System.currentTimeMillis()));
         if (staffRosterDto != null) {
             staffRosterDto.setUser(null);
             staffRosterDto.getCampaignZone().setProduct(null);
@@ -85,7 +89,7 @@ public class TsmKStaffEndpoint {
         return null;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "/roster/from/{from_timestamp}/to/{to_timestamp}", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKStaffRoster")
     public List<TsmKStaffRosterDto> findStaffRoster(@PathVariable Long from_timestamp, @PathVariable Long to_timestamp) {
@@ -102,7 +106,7 @@ public class TsmKStaffEndpoint {
         return staffRosterDtoList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "/attendance", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKStaffAttendance")
     public TsmKStaffAttendanceDto saveStaffAttendance(@RequestBody TsmKStaffAttendanceDto attendanceDto) {
@@ -122,6 +126,8 @@ public class TsmKStaffEndpoint {
         attendanceDto.setCampaign(rosterDto.getCampaign());
         attendanceDto.setCampaignZone(rosterDto.getCampaignZone());
         attendanceDto.setClock(System.currentTimeMillis());
+        attendanceDto.setGeoSystem(TsmKStaffAttendanceEntity.GeoSystem.GOOGLE);
+        attendanceDto.setMade(System.currentTimeMillis());
         attendanceDto.setActive(1);
         attendanceDto = tsmKStaffAttendanceService.save(attendanceDto);
         attendanceDto = tsmKStaffAttendanceService.find(attendanceDto.getId());
@@ -129,7 +135,7 @@ public class TsmKStaffEndpoint {
         return attendanceDto;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
     @RequestMapping(value = "/attendance/from/{from_timestamp}/to/{to_timestamp}", method = RequestMethod.GET)
     @ApiOperation("Find the StaffAttendance")
     public List<TsmKStaffAttendanceDto> saveStaffAttendance(@PathVariable Long from_timestamp, @PathVariable Long to_timestamp) {
@@ -143,5 +149,52 @@ public class TsmKStaffEndpoint {
             attendanceDto.getCampaignZone().setProduct(null);
         }
         return attendanceDtoList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
+    @RequestMapping(value = "/attendance/{reference}/photo", method = RequestMethod.GET)
+    @ApiOperation("Find the StaffAttendance Extra Photo")
+    public List<TsmKStaffAttendancePhotoDto> saveStaffAttendancePhoto(@PathVariable String reference) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto thatUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
+        TsmKStaffAttendanceDto attendanceDto = tsmKStaffAttendanceService.find(reference);
+        if (attendanceDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_STAFF_ATTENDANCE_NOT_EXISTS);
+        }
+        if (attendanceDto.getUser().getId().intValue() != thatUserDto.getId().intValue()) {
+            throw new TsmException(TsmErrors.TSM_ACCESS_IS_DENIED);
+        }
+
+        List<TsmKStaffAttendancePhotoDto> photoDtoList = tsmKStaffAttendancePhotoService.findByStaffAttendanceOrderByIdDesc(attendanceDto);
+        return photoDtoList;
+    }
+
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER', 'TSM_ROLE_FM')")
+    @RequestMapping(value = "/attendance/{reference}/photo", method = RequestMethod.PUT)
+    @ApiOperation("Replace the StaffAttendance Extra Photo")
+    public List<TsmKStaffAttendancePhotoDto> saveStaffAttendancePhoto(@PathVariable String reference, @RequestBody List<TsmKStaffAttendancePhotoDto> staffAttendancePhotoDtoList) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        TsmKUserDto thatUserDto = tsmKUserService.findByIdentifier(auth.getName());
+
+        TsmKStaffAttendanceDto attendanceDto = tsmKStaffAttendanceService.find(reference);
+        if (attendanceDto == null) {
+            throw new TsmException(TsmErrors.TSM_K_STAFF_ROSTER_NOT_EXISTS);
+        }
+        if (attendanceDto.getUser().getId().intValue() != thatUserDto.getId().intValue()) {
+            throw new TsmException(TsmErrors.TSM_ACCESS_IS_DENIED);
+        }
+
+        for (TsmKStaffAttendancePhotoDto dto: staffAttendancePhotoDtoList) {
+            dto.setStaffAttendance(attendanceDto.getId());
+            dto.setMade(System.currentTimeMillis());
+        }
+
+        List<TsmKStaffAttendancePhotoDto> photoDtoList = tsmKStaffAttendancePhotoService.findByStaffAttendanceOrderByIdDesc(attendanceDto);
+        tsmKStaffAttendancePhotoService.remove(photoDtoList);
+        tsmKStaffAttendancePhotoService.save(staffAttendancePhotoDtoList);
+        staffAttendancePhotoDtoList = tsmKStaffAttendancePhotoService.findByStaffAttendanceOrderByIdDesc(attendanceDto);
+
+        return staffAttendancePhotoDtoList;
     }
 }

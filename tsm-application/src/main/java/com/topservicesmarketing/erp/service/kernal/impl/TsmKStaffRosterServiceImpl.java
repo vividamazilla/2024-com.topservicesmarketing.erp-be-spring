@@ -101,10 +101,10 @@ public class TsmKStaffRosterServiceImpl implements TsmKStaffRosterService {
     }
 
     @Override
-    public TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(TsmKUserDto user, Date date) {
+    public TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateAsc(TsmKUserDto user, Date date) {
         TsmKUserEntity userEntity = new TsmKUserEntity();
         new ModelMapper().map(user, userEntity);
-        TsmKStaffRosterEntity entity = repository.findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateDesc(userEntity, date);
+        TsmKStaffRosterEntity entity = repository.findFirstByUserAndDutyDateGreaterThanEqualOrderByDutyDateAsc(userEntity, date);
         if (entity != null) {
             TsmKStaffRosterDto dto = new TsmKStaffRosterDto();
             new ModelMapper().map(entity, dto);

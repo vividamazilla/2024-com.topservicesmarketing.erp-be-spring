@@ -68,7 +68,7 @@ public class TsmKCampaignZoneEndpoint {
     @Autowired
     TsmKUserService tsmKUserService;
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKCampaignZone")
     public TsmKCampaignZoneDto find(@PathVariable String reference) {
@@ -87,7 +87,7 @@ public class TsmKCampaignZoneEndpoint {
         return staffRosterDtoList.get(0).getCampaignZone();
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/photos", method = RequestMethod.GET)
     @ApiOperation("Find the TsmkStoreZonePhotos")
     public List<TsmKStoreZonePhotoDto> findTsmKStoreZonePhotoDtos(@PathVariable String reference) {
@@ -106,7 +106,7 @@ public class TsmKCampaignZoneEndpoint {
         return tsmKStoreZonePhotoService.findAllByStoreZoneEqualsAndPurgedIsNullOrderByIdDesc(campaignZoneDto.getStoreZone());
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/products", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKCampaignProduct List")
     public List<TsmKCampaignStocktakeDto> saveCampaignStocktakes(@PathVariable String reference, @RequestBody List<TsmKCampaignStocktakeDto> stocktakeDtoList) {
@@ -152,7 +152,7 @@ public class TsmKCampaignZoneEndpoint {
         return rtnList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/gifts", method = RequestMethod.POST)
     @ApiOperation("Save the TsmKStaffGiftGift List")
     public List<TsmKStaffGiftGiftDto> saveGiftGifts(@PathVariable String reference, @RequestBody List<TsmKStaffGiftGiftDto> giftGiftDtoList) {
@@ -199,7 +199,7 @@ public class TsmKCampaignZoneEndpoint {
         return rtnList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/shipment/plan", method = RequestMethod.GET)
     @ApiOperation("Find the TsmKShipmentPlan List")
     public List<TsmKShipmentPlanDto> findShipmentPlans(@PathVariable String reference) {
@@ -229,7 +229,7 @@ public class TsmKCampaignZoneEndpoint {
         return rtnList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/shipment/plan", method = RequestMethod.PUT)
     @ApiOperation("Replace the TsmKShipmentPlan List")
     public List<TsmKShipmentPlanDto> saveShipmentPlans(@PathVariable String reference, @RequestBody List<TsmKShipmentPlanDto> shipmentPlanDtoList) {
@@ -278,7 +278,7 @@ public class TsmKCampaignZoneEndpoint {
         return rtnList;
     }
 
-    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_FM')")
+    @PreAuthorize("hasAnyRole('TSM_ROLE_ADMIN', 'TSM_ROLE_PROMOTER')")
     @RequestMapping(value = "/{reference}/shipment/request", method = RequestMethod.POST)
     @ApiOperation("Save to TsmKShipmentRequset")
     public void saveShipmentRequest(@PathVariable String reference) {

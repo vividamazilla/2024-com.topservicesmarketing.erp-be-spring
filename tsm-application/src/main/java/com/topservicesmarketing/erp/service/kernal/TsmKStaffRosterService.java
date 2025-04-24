@@ -29,7 +29,7 @@ public interface TsmKStaffRosterService {
 
     TsmKStaffRosterDto find(String reference);
 
-    TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateDesc(TsmKUserDto user, Date date);
+    TsmKStaffRosterDto findFirstByDutyDateGreaterThanEqualOOrderByDutyDateAsc(TsmKUserDto user, Date date);
 
     List<TsmKStaffRosterDto> findByDutyDateBetweenOrderByDutyDateDesc(TsmKUserDto user, Date from, Date to);
 

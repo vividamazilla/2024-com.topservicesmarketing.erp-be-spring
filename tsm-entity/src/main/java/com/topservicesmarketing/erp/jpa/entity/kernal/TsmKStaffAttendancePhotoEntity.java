@@ -1,19 +1,19 @@
 package com.topservicesmarketing.erp.jpa.entity.kernal;
 
 import javax.persistence.*;
-import java.sql.*;
+import java.sql.Timestamp;
 import java.util.Objects;
 
 /**
- * Created by Tree.Yip on 24/04/2024 06:05:45.
+ * Created by Tree.Yip on 03/11/2024 21:58:05.
  */
 @Entity
-@Table(name = "tsm_kProductPhoto")
-public class TsmKProductPhotoEntity {
+@Table(name = "tsm_kStaffAttendancePhoto")
+public class TsmKStaffAttendancePhotoEntity {
 
     private Integer id;
     private String reference;
-    private TsmKProductEntity product;
+    private Integer staffAttendance;
     private String photo;
     private Timestamp made;
     private Timestamp revised;
@@ -39,14 +39,14 @@ public class TsmKProductPhotoEntity {
       this.reference = reference;
     }
 
-    @OneToOne
-    @JoinColumn(name = "product")
-    public TsmKProductEntity getProduct() {
-      return product;
+    @Basic
+    @Column(name = "staff_attendance")
+    public Integer getStaffAttendance() {
+        return staffAttendance;
     }
 
-    public void setProduct(TsmKProductEntity product) {
-      this.product = product;
+    public void setStaffAttendance(Integer staffAttendance) {
+        this.staffAttendance = staffAttendance;
     }
 
     @Basic
@@ -93,11 +93,11 @@ public class TsmKProductPhotoEntity {
     public boolean equals(Object o) {
       if (this == o) return true;
       if (o == null || getClass() != o.getClass()) return false;
-      TsmKProductPhotoEntity that = (TsmKProductPhotoEntity) o;
+      TsmKStaffAttendancePhotoEntity that = (TsmKStaffAttendancePhotoEntity) o;
       return
               Objects.equals(id, that.id) &&
               Objects.equals(reference, that.reference) &&
-              Objects.equals(product, that.product) &&
+              Objects.equals(staffAttendance, that.staffAttendance) &&
               Objects.equals(photo, that.photo) &&
               Objects.equals(made, that.made) &&
               Objects.equals(revised, that.revised) &&
@@ -107,6 +107,6 @@ public class TsmKProductPhotoEntity {
 
     @Override
     public int hashCode() {
-      return Objects.hash(id, reference, product, photo, made, revised, purged);
+      return Objects.hash(id, reference, staffAttendance, photo, made, revised, purged);
     }
 }
